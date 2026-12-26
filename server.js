@@ -1974,12 +1974,24 @@ initMessagingDb()
     setInterval(() => queueBirthdayBonuses().catch((error) => console.error("Не удалось начислить birthday-бонусы", error)), 60 * 1000);
   })
   .catch((err) => {
-    console.error(
-      "Ошибка запуска:",
-      err.code === "DEPTH_ZERO_SELF_SIGNED_CERT"
-        ? "PostgreSQL использует самоподписанный сертификат. Задайте PG_CA или явно PGSSL=allow."
-        : err.code ||
-          (err.message.includes("ADMIN_") ? err.message : "Проверьте подключение к PostgreSQL и настройки.")
-    );
+    // Не выводим DATABASE_URL целиком: в нём находятся логин и пароль.
+    if (err?.code === "ENOTFOUND") {
+      console.error(
+        "Ошибка запуска: DNS не нашёл hostname PostgreSQL.",
+        `Hostname из DATABASE_URL: ${databaseHost || "(не задан)"}.`,
+        "Сверьте его с полем Hostname в Render → PostgreSQL → Connections."
+      );
+    } else if (err?.code === "DEPTH_ZERO_SELF_SIGNED_CERT") {
+      console.error(
+        "Ошибка запуска: PostgreSQL использует самоподписанный сертификат. Задайте PG_CA или явно PGSSL=allow."
+      );
+    } else {
+      console.error(
+        "Ошибка запуска:",
+        err?.message?.includes("ADMIN_") || err?.message?.includes("ADMIN_PASSWORD")
+          ? err.message
+          : err?.code || err?.message || "Проверьте подключение к PostgreSQL и настройки."
+      );
+    }
     process.exit(1);
   });
