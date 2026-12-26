@@ -1,0 +1,2166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Макошь — кафе в Зернограде</title>
+<meta name="description" content="Кафе «Макошь» в Зернограде: пицца, стрит-фуд, WOK, закуски и доставка. Карла Маркса, 21. Ежедневно 10:00–22:00.">
+<meta name="theme-color" content="#21170f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{--bg:#17110c;--panel:#211811;--panel2:#2b2017;--cream:#f4ead9;--muted:#b9a58e;--gold:#d8aa70;--gold2:#f0c58d;--line:#4b3828;--rust:#9e4f32;--white:#fffaf1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+header{height:82px;position:sticky;top:0;z-index:30;background:#17110cf2;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}.head{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}.logo{display:flex;align-items:center;gap:12px;font:30px Georgia,serif;letter-spacing:-1px;white-space:nowrap}.logo-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:23px Georgia,serif}.logo small{display:block;font:9px Arial,sans-serif;letter-spacing:.24em;color:var(--muted);margin-top:-3px}.head-actions{display:flex;align-items:center;gap:10px}.desktop-nav{display:flex;align-items:center;gap:24px;margin-left:auto;margin-right:18px}.desktop-nav a{font-size:12px;font-weight:800;color:#e5d3bc;white-space:nowrap;transition:.2s}.desktop-nav a:hover,.desktop-nav a.active{color:var(--gold2)}.head-link,.head-pill{border:1px solid var(--line);border-radius:30px;padding:10px 15px;background:transparent;color:var(--cream);font-size:11px;font-weight:bold}.head-pill{background:var(--gold);border-color:var(--gold);color:#20150d}.hamb{width:44px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}.hamb span{height:2px;width:19px;background:var(--gold);border-radius:2px}.nav-pop{display:none;position:absolute;right:max(22px,calc((100vw - 1180px)/2));top:70px;width:255px;padding:10px;background:#241a12;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px #0009}.nav-pop.open{display:grid}.nav-pop a{padding:13px 15px;border-radius:8px;font-size:13px}.nav-pop a:hover{background:#3a291d;color:var(--gold2)}.mobile-register-link{display:none;border:0;text-align:left;padding:13px 15px;border-radius:8px;background:transparent;color:var(--cream);font:inherit;font-size:13px;cursor:pointer}.mobile-register-link:hover{background:#3a291d;color:var(--gold2)}.nav-pop.open .mobile-register-link{display:block}
+.order-choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.order-choices .btn{margin:0}.page{display:none}.page.active{display:block}.hero{background:radial-gradient(ellipse at 75% 35%,#5a351d 0,transparent 42%),linear-gradient(100deg,#1c130c 0%,#21170f 50%,#17110c 100%);overflow:hidden}.hero-grid{min-height:570px;display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}.hero-copy{padding:65px 0}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:bold}.hero h1{font:clamp(60px,8vw,100px)/.9 Georgia,serif;letter-spacing:-.055em;margin:19px 0 22px}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{color:#d1c1ad;max-width:455px;line-height:1.85}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid var(--gold);border-radius:30px;padding:13px 21px;background:var(--gold);color:#24180f;font-size:12px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{background:var(--gold2);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--gold2)}.btn.dark{background:var(--panel2);border-color:var(--line);color:var(--cream)}.hero-visual{height:430px;position:relative}.hero-visual:before{content:"";position:absolute;inset:22px -60px 0 35px;border:1px solid #d8aa7055;border-radius:50%}.hero-visual img{position:absolute;inset:15px 0 0 20px;width:100%;height:390px;object-fit:cover;border-radius:48% 48% 8px 8px;box-shadow:0 28px 75px #0009}.hero-stamp{position:absolute;bottom:0;left:-18px;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:13px;background:var(--gold);color:#21150c;font:16px/1.1 Georgia,serif;transform:rotate(-9deg);border:5px solid #24180f}
+.benefitbar{background:#21170f;border-top:1px solid #4b3828;border-bottom:1px solid #4b3828;padding:18px 0}.benefits{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#dfc9ad;font-size:11px;letter-spacing:.04em}.benefits span:before{content:"✦";color:var(--gold);margin-right:9px}.section{padding:76px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:29px}.section h2,.page-title{font:clamp(36px,4vw,52px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:9px 0 0}.section-sub{color:var(--muted);font-size:13px;max-width:430px}.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.food{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s}.food:hover{transform:translateY(-4px);border-color:#9c744b;box-shadow:0 14px 35px #0004}.food img{width:100%;height:240px;object-fit:contain;display:block;background:#fff;padding:0;box-sizing:border-box}.food-media{height:240px;background:#fff;overflow:hidden}.food-foot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}.food-foot .price{align-self:center}.food-foot .plus{width:44px;height:44px;display:grid;place-items:center;font-size:27px;line-height:1}.food-body{padding:17px}.food-meta{display:flex;justify-content:space-between;gap:10px;align-items:start}.food h3{font:22px Georgia,serif;margin:0}.tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:bold;white-space:nowrap}.food p{color:var(--muted);font-size:12px;min-height:36px;margin:9px 0 16px}.food-foot{display:flex;justify-content:space-between;align-items:center}.price{font:25px Georgia,serif;color:var(--gold2)}.plus{width:38px;height:38px;border:1px solid #8a6746;border-radius:50%;background:#3a281a;color:var(--gold2);font-size:24px}.plus:hover{background:var(--gold);color:#21150c}
+.promo{background:linear-gradient(120deg,#302116,#21170f);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.promo img{width:100%;height:340px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.promo-copy{padding:30px 0}.promo h2{font:clamp(35px,4vw,52px)/1.04 Georgia,serif;margin:12px 0}.promo p{color:#c6b39d;max-width:450px}.promo .btn{margin-top:13px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.feature strong{display:block;color:var(--gold2);font:21px Georgia,serif;margin:7px 0}.feature p{font-size:12px;color:var(--muted);margin:0}.feature-icon{font-size:22px;color:var(--gold)}
+.page-intro{padding:55px 0 25px}.page-intro p{color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 25px}.filter{border:1px solid var(--line);border-radius:30px;padding:9px 17px;background:transparent;color:#d1bea5;font-size:11px;font-weight:bold}.filter.active{background:var(--gold);border-color:var(--gold);color:#20150d}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:25px}.stars{color:var(--gold);letter-spacing:3px}.review blockquote{margin:17px 0 18px;font:19px/1.45 Georgia,serif}.review small{color:var(--muted)}.notice{font-size:11px;color:#a8957e;margin-top:20px;line-height:1.6}
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:27px;max-width:780px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:6px;margin-bottom:13px}.field.full{grid-column:1/-1}.field label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c3ad92;font-weight:bold}.field input,.field select,.field textarea{width:100%;border:1px solid #57412d;background:#17110c;padding:12px 13px;border-radius:6px;outline:none;color:var(--cream)}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}.field textarea{min-height:85px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin:10px 0}.delivery-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:start}.cart-panel,.profile-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:23px}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-line button{border:0;background:transparent;color:var(--gold);font-weight:bold}.cart-total{display:flex;justify-content:space-between;padding:18px 0;font:22px Georgia,serif}.loyalty-box{margin:18px 0;padding:16px;border:1px solid #80613f;border-radius:9px;background:#21170f}.loyalty-box> b{font:20px Georgia,serif;color:var(--gold2)}.loyalty-box .field input{width:100%;border:1px solid #57412d;background:#17110c;padding:12px;border-radius:6px;color:var(--cream)}.reward-mode{display:grid;gap:8px;margin:15px 0}.reward-mode label{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:13px}.reward-mode label:has(input:checked){border-color:var(--gold);background:#302116;color:var(--gold2)}.reward-mode input{accent-color:var(--gold)}.reward-mode[hidden],.reward-mode label[hidden]{display:none}.profile-panel{margin-bottom:17px}.balance{font:50px Georgia,serif;color:var(--gold2);margin:10px 0}.order-row{padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;font-size:12px}.empty{padding:25px 0;color:var(--muted);font-size:13px}
+footer{background:#100c08;border-top:1px solid var(--line);color:#d5c4ad;padding:38px 0}.footer-row{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}.footer-note{font-size:11px;color:#a8957e;line-height:1.8}.footer-links{display:flex;gap:16px;flex-wrap:wrap;font-size:11px}.footer-links a:hover{color:var(--gold)}.modal-bg{display:none;position:fixed;inset:0;background:#080604e8;z-index:60;padding:18px;overflow:auto;align-items:center;justify-content:center}.modal-bg.open{display:flex}.modal{position:relative;width:min(460px,100%);background:#241a12;border:1px solid var(--line);padding:28px;border-radius:13px}.modal h2{font:32px Georgia,serif;margin:0 0 5px}.close{position:absolute;right:15px;top:12px;border:0;background:transparent;font-size:25px;color:var(--muted)}.tabs{display:flex;gap:8px;margin:18px 0}.tab{flex:1;padding:10px;border:1px solid var(--line);background:#17110c;color:var(--cream);border-radius:5px}.tab.active{background:var(--gold);color:#21150c}.modal .btn{width:100%}.auth-link{display:block;margin:14px auto 0;border:0;background:transparent;color:var(--gold2);font-size:12px;cursor:pointer}.auth-link:hover{text-decoration:underline}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:90;background:var(--gold);color:#20150c;border-radius:30px;padding:12px 19px;font-size:12px;display:none;box-shadow:0 6px 25px #0007}.toast.show{display:block}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:5px;padding-bottom:35px}.hero-copy{padding:48px 0 0}.hero-visual{height:350px;width:min(500px,90%);margin:auto}.hero-visual img{height:315px}.hero-visual:before{inset:10px -25px 0 30px}.hero-stamp{width:90px;height:90px;font-size:13px}.food-grid,.review-grid{grid-template-columns:repeat(2,1fr)}.promo-grid,.delivery-layout{grid-template-columns:1fr;gap:25px}.promo img{height:260px}.section{padding:58px 0}}
+@media(max-width:520px){.wrap{width:calc(100% - 30px)}header{height:70px}.logo{font-size:25px}.head-link{display:none}.head-pill{padding:9px 11px}.hero h1{font-size:61px}.hero-grid{min-height:0}.hero-visual{height:295px}.hero-visual img{height:265px}.benefits{display:grid;grid-template-columns:1fr 1fr}.section-top{display:block}.section-top .btn{margin-top:15px}.review-grid,.feature-grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.form-card{padding:18px}.promo-grid{gap:10px}.promo img{height:220px}.footer-row{align-items:flex-start}}
+
+/* Updated typography: a cleaner, slightly heavier Manrope throughout the site. */
+body, button, input, select, textarea { font-family: 'Manrope', Arial, sans-serif; font-weight: 600; }
+.logo, .logo-mark, .hero h1, .hero-stamp, .section h2, .page-title, .food h3, .price,
+.promo h2, .feature strong, .review blockquote, .cart-total, .loyalty-box > b,
+.balance, .modal h2 {
+  font-family: 'Manrope', Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.hero h1 { letter-spacing: -0.055em; }
+.logo { font-weight: 800; }
+.logo small { font-family: 'Manrope', Arial, sans-serif; font-weight: 700; }
+.nav-pop a, .head-link, .head-pill, .btn, .filter, .field label, .tag, .eyebrow,
+.footer-links, .benefits, .cart-line, .order-row { font-weight: 700; }
+.section-sub, .food p, .promo p, .feature p, .hero p, .page-intro p { font-weight: 600; }
+@media(min-width:1001px){.hamb,.nav-pop{display:none!important}.head{justify-content:space-between}.desktop-nav{display:flex}}
+@media(max-width:1000px){.desktop-nav{display:none}.hamb{display:flex}.head{justify-content:space-between}}
+.map-section{padding:76px 0;background:#1b130d;border-top:1px solid var(--line)}.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.map-section h2{color:#fff;font:clamp(36px,4vw,52px)/1.04 Georgia,serif;margin:10px 0 15px}.map-section p{color:#c6b39d;max-width:480px}.map-address{color:#d8c5ac;line-height:1.9;margin:20px 0 25px;font-size:13px}.map-address strong{font-size:17px;color:#fff}.map-address a{color:var(--gold2)}.map-preview{display:block;width:100%;height:360px;border:1px solid #6b5036;border-radius:16px;overflow:hidden;background:#241a12;box-shadow:0 12px 32px #0005}.map-preview #makoshMap{display:block;width:100%;height:100%;min-height:360px}.maplibregl-map{font-family:Manrope,Arial,sans-serif;background:#e8dfd2}.maplibregl-popup-content{background:#241a12;color:#f4ead9;border-radius:10px;padding:12px 16px;font-weight:700;box-shadow:0 8px 24px #0005}.maplibregl-popup-tip{border-top-color:#241a12!important;border-bottom-color:#241a12!important}.maplibregl-ctrl-group{border-radius:8px!important;overflow:hidden}.maplibregl-ctrl-attrib{font-size:9px!important}
+
+@media(max-width:760px){.map-grid{grid-template-columns:1fr}.map-preview{min-height:220px}}
+/* Larger loyalty banner */
+.promo-grid{padding-top:28px;padding-bottom:28px;gap:58px}
+.promo img{height:390px}
+.promo-copy{padding:38px 0}
+.promo h2{font-size:clamp(40px,4.6vw,60px);margin:16px 0}
+.promo p{font-size:15px;line-height:1.85;max-width:510px}
+.promo .btn{padding:15px 25px;font-size:13px;margin-top:18px}
+@media(max-width:800px){.promo-grid{gap:20px}.promo img{height:290px}.promo-copy{padding:18px 0}}
+@media(max-width:520px){.promo img{height:245px}.promo h2{font-size:39px}.promo p{font-size:14px}}
+
+/* UDS product photo refinement */
+.food .food-media{height:240px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.food .food-media img{width:100%;height:100%;object-fit:contain;background:#fff;padding:0}
+.food .food-body .food-foot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+.food .food-body .food-foot .price{align-self:center}
+.food .food-body .food-foot .plus{width:44px;height:44px;display:grid;place-items:center;font-size:27px;line-height:1}
+
+/* --- Макошь: обновлённая светлая ресторанная тема --- */
+:root{--bg:#f7f5ef;--panel:#fff;--panel2:#f0ede4;--cream:#252923;--muted:#777d72;--gold:#e85b35;--gold2:#d94b2b;--line:#e6e2d8;--rust:#b94a2e;--white:#fff}
+body{background:var(--bg);color:var(--cream);font-family:Manrope,Arial,sans-serif}
+header{height:78px;background:#ffffffed;border-bottom:1px solid var(--line);box-shadow:0 3px 18px #2529230a}
+.logo{font-family:Manrope,Arial,sans-serif;font-size:25px;font-weight:800;letter-spacing:-1.3px;color:#252923}
+.logo-mark{background:#e85b35;color:#fff;border:0;border-radius:13px;font-family:Georgia,serif;font-weight:bold}
+.logo small{color:#8b8d83;font-weight:800;letter-spacing:.17em}
+.desktop-nav a{color:#454b43;font-size:12px}
+.desktop-nav a:hover,.desktop-nav a.active{color:var(--gold)}
+.head-link,.head-pill{border-color:#e4e0d6;color:#343a32;background:#fff}
+.head-pill{background:#e85b35;color:#fff;border-color:#e85b35}
+.hamb{border-color:#e4e0d6}.hamb span{background:#e85b35}
+.nav-pop{background:#fff;border-color:var(--line);box-shadow:0 18px 50px #20251b1c}
+.nav-pop a:hover{background:#f7f3eb;color:#d94b2b}
+.hero{background:linear-gradient(110deg,#fff8ee 0%,#fff 57%,#f8e9dc 100%);color:#252923}
+.hero-grid{min-height:545px;grid-template-columns:1fr 1.05fr;gap:55px}
+.hero-copy{padding:68px 0}
+.eyebrow{color:#df5935;letter-spacing:.16em}
+.hero h1{font-family:Manrope,Arial,sans-serif;font-size:clamp(58px,7vw,88px);font-weight:800;letter-spacing:-.075em;line-height:.98;color:#222820}
+.hero h1 em{color:#e85b35}
+.hero p{color:#646b60;font-size:15px;line-height:1.85}
+.btn{background:#e85b35;border-color:#e85b35;color:#fff;border-radius:9px;padding:14px 21px;box-shadow:0 6px 16px #e85b3524}
+.btn:hover{background:#d94b2b;border-color:#d94b2b;color:#fff}
+.btn.outline{background:#fff;color:#d94b2b;border-color:#e8c2b5;box-shadow:none}
+.btn.dark{background:#26372c;border-color:#26372c;color:#fff;box-shadow:none}
+.hero-visual{height:425px}
+.hero-visual:before{inset:10px -30px 0 45px;border:0;border-radius:26px;background:#f2d5c4}
+.hero-visual img{inset:0 0 0 20px;width:calc(100% - 20px);height:390px;border-radius:24px;box-shadow:0 24px 55px #4e38221f}
+.hero-stamp{background:#26372c;color:#fff;border:5px solid #fff;border-radius:18px;font:700 15px/1.2 Manrope,Arial,sans-serif;transform:rotate(-5deg)}
+.benefitbar{background:#26372c;border:0;padding:17px 0}
+.benefits{color:#fff;font-size:11px}
+.benefits span:before{color:#f2a17e}
+.section{padding:74px 0}
+.section h2,.page-title{font-family:Manrope,Arial,sans-serif;font-weight:800;letter-spacing:-.055em;color:#252923}
+.section-sub{color:#777d72}
+.food-grid{gap:20px}
+.food{background:#fff;border:1px solid #ebe7de;border-radius:15px;box-shadow:0 5px 20px #20251b08}
+.food:hover{border-color:#edb19e;box-shadow:0 14px 35px #20251b12}
+.food-media{height:235px;background:#f5f2eb}
+.food img{height:235px;object-fit:contain}
+.food-body{padding:18px}
+.food h3{font-family:Manrope,Arial,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.food p{color:#7b8077;line-height:1.6}
+.tag{color:#df5935;background:#fff0e9;padding:5px 8px;border-radius:20px;font-size:8px}
+.price{font-family:Manrope,Arial,sans-serif;font-size:22px;font-weight:800;color:#252923}
+.plus{background:#e85b35;color:#fff;border:0;border-radius:10px;width:39px;height:39px;font-size:23px}
+.plus:hover{background:#26372c;color:#fff}
+.promo{background:#fff7f0;border-top:1px solid #f1e4d8;border-bottom:1px solid #f1e4d8}
+.promo img{border:0;border-radius:18px;box-shadow:0 14px 40px #6c3e2017}
+.promo h2{font-family:Manrope,Arial,sans-serif;font-weight:800;letter-spacing:-.05em;color:#252923}
+.promo p{color:#686e64}
+.feature{background:#fff;border:1px solid #ebe7de;border-radius:14px}
+.feature strong{font-family:Manrope,Arial,sans-serif;color:#d94b2b}
+.feature p{color:#777d72}
+.page-intro p{color:#777d72}
+.filter{border-color:#e3dfd5;background:#fff;color:#555c52;border-radius:9px}
+.filter.active{background:#26372c;border-color:#26372c;color:#fff}
+.review{background:#fff;border:1px solid #ebe7de;border-radius:14px}
+.review blockquote{font-family:Manrope,Arial,sans-serif;color:#343a32;font-size:17px}
+.review small{color:#777d72}.review-form-card{margin-top:22px;background:#fff;border:1px solid #ebe7de;border-radius:14px;padding:24px}.review-form-card h2{font:29px Georgia,serif;margin:0 0 16px;color:#26372c}.review-form-card textarea{min-height:120px}.review-stars{color:var(--gold);letter-spacing:2px}
+.form-card,.cart-panel,.profile-panel{background:#fff;border:1px solid #ebe7de;border-radius:15px;box-shadow:0 6px 24px #20251b08}
+.field label{color:#73796f}
+.field input,.field select,.field textarea,.loyalty-box .field input{background:#faf9f5;border:1px solid #e3dfd5;color:#252923;border-radius:8px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#e85b35}
+.cart-line{border-color:#eee9df}
+.cart-line button{color:#df5935}
+.cart-total{color:#252923}
+.loyalty-box{background:#fff7f0;border-color:#f0c7b6;border-radius:11px}
+.loyalty-box>b,.balance{color:#d94b2b}
+.order-row{border-color:#eee9df}
+.empty,.hint{color:#777d72}
+footer{background:#26372c;border:0;color:#fff}
+.footer-note{color:#c3d0c3}
+.footer-links a:hover{color:#ffb397}
+.modal-bg{background:#182019bb}
+.modal{background:#fff;border:1px solid #e8e2d8;border-radius:16px;color:#252923;box-shadow:0 25px 80px #0003}
+.modal .hint{color:#777d72}
+.modal .field input{background:#faf9f5;color:#252923}
+.tab{background:#f6f3ed;color:#42483f;border-color:#e5e0d6;border-radius:8px}
+.tab.active{background:#26372c;color:#fff}
+.close{color:#777d72}
+.toast{background:#26372c;color:#fff;border-radius:10px}
+@media(max-width:800px){.hero-grid{gap:0}.hero-copy{padding:48px 0 8px}.hero-visual{height:340px}.hero-visual img{height:305px}.hero-visual:before{inset:5px -15px 0 28px}}
+@media(max-width:520px){header{height:68px}.logo{font-size:23px}.hero h1{font-size:59px}.hero-visual{height:285px}.hero-visual img{height:255px}.head-pill{border-radius:8px}.section{padding:52px 0}}
+
+
+/* Keep the footer at the bottom on short pages (Reviews and Profile),
+   while letting it follow the content on longer pages. */
+html, body { min-height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; display: flex; flex-direction: column; }
+.page.active { display: block; flex: 1 0 auto; }
+footer { margin-top: auto; flex-shrink: 0; }
+
+
+.news-list{display:grid;gap:18px;margin-top:22px}
+.news-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;gap:10px}
+.news-card h3{font:26px/1.2 Georgia,serif;margin:0;color:var(--cream)}
+.news-card .news-meta{color:#a8957e;font-size:12px}
+.news-card p{color:#d1c1ad;line-height:1.7;margin:0;white-space:pre-wrap}
+.news-card picture{display:block}.news-card img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:12px;margin-top:6px;background:#1a120c}
+.admin-panel{margin-top:22px;display:grid;gap:18px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.admin-tabs button{border:1px solid var(--line);background:var(--panel2);color:var(--cream);border-radius:20px;padding:10px 16px;font-size:12px;cursor:pointer}
+.admin-tabs button.active{background:var(--gold);color:#24180f;border-color:var(--gold);font-weight:bold}
+.admin-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.admin-box h3{font:22px Georgia,serif;margin:0 0 14px}
+.admin-form{display:grid;gap:10px;margin-bottom:16px}
+.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#1a120c;color:var(--cream);font:14px/1.4 Arial,sans-serif}
+.admin-form textarea{min-height:90px;resize:vertical}
+.admin-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #3a291d}
+.admin-row:last-child{border-bottom:none}
+.admin-row .meta{font-size:12px;color:#a8957e}
+.btn.danger{background:#5a1f1f;border-color:#8a3a3a;color:#f0cfcf}
+.btn.danger:hover{background:#7a2a2a}
+.btn.sm{padding:8px 14px;font-size:11px}
+.badge-admin{display:inline-block;background:var(--gold);color:#24180f;font-size:10px;font-weight:bold;padding:3px 8px;border-radius:8px;margin-left:8px;vertical-align:middle}
+.badge-banned{display:inline-block;background:#5a1f1f;color:#f0cfcf;font-size:10px;font-weight:bold;padding:3px 8px;border-radius:8px;margin-left:6px}
+
+
+.admin-stat{background:var(--panel2,#1a120c);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.admin-stat b{font:20px Georgia,serif;color:var(--gold2,#c68b45)}
+.admin-user-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:var(--panel,#21170f)}
+.admin-orders{margin-top:8px}
+.admin-orders summary{cursor:pointer;color:var(--gold2,#c68b45);font-size:12px;font-weight:bold}
+.admin-order-line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid #3a291d;font-size:13px}
+.admin-order-line:last-child{border-bottom:none}
+
+
+
+
+
+
+
+.admin-user-link{color:var(--gold2,#c68b45);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:bold}
+.admin-user-link:hover{color:var(--gold,#d4a574)}
+.admin-user-detail .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+
+
+.news-toast{position:fixed;right:18px;left:auto;bottom:108px;z-index:70;width:min(320px,calc(100vw - 36px));overflow:hidden;background:#fff;border:1px solid #d9d4cc;border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 55px #0003,0 0 0 1px #ffffffaa;color:#27221d;animation:newsToastIn .28s ease-out}
+.news-toast::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#d35d39,#e0a263,transparent);opacity:.9}.news-toast-image{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin:0 0 12px;background:#edf0f3}.news-toast-image[hidden]{display:none!important}
+.news-toast-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#d05a3b;font-weight:800;margin:0 0 9px}
+.news-toast-title{font:700 20px/1.18 Arial,sans-serif;letter-spacing:-.2px;margin:0 0 8px;color:#191715}
+.news-toast-body{font:13px/1.5 Arial,sans-serif;color:#6b625a;max-height:4.5em;overflow:hidden;margin:0 0 13px;white-space:pre-wrap}
+.news-toast-link{display:inline-flex;align-items:center;gap:4px;font:700 12px/1 Arial,sans-serif;color:#d05a3b;text-decoration:none}.news-toast-link:hover{color:#ae3f27}
+.news-toast-close{position:absolute;top:9px;right:9px;z-index:1;border:0;background:transparent;color:#827970;font:22px/1 Arial,sans-serif;cursor:pointer;padding:1px 5px}.news-toast-close:hover{color:#27221d;background:#f3f0eb}
+@keyframes newsToastIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.news-toast{right:12px;bottom:86px;width:min(330px,calc(100vw - 24px));padding:16px}.news-toast-image{height:140px}}
+
+
+.tab-count{display:inline-block;min-width:1.2em;padding:1px 7px;border-radius:10px;background:#5a351d;color:var(--gold2,#d4a574);font-size:11px;margin-left:4px}
+.admin-tabs button.active .tab-count{background:#24180f;color:var(--gold,#c68b45)}
+.order-card{background:var(--panel,#21170f);border:1px solid var(--line,#4b3828);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.order-card h3{font:20px Georgia,serif;margin:0 0 8px}
+.order-card .order-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.order-status-pill{display:inline-block;font-size:11px;font-weight:bold;padding:4px 10px;border-radius:999px;background:#3a291d;color:var(--gold2)}
+.order-status-pill.new{background:#3d2a12;color:#f0c878}
+.order-status-pill.in_progress{background:var(--status-in-progress-bg,#e8def8);color:var(--status-in-progress-color,#67459a)}
+.order-status-pill.delivering{background:var(--status-delivering-bg,#d8edf0);color:var(--status-delivering-color,#246978)}
+.order-status-pill.completed{background:#2a2a2a;color:#bdbdbd}
+.order-status-pill.returned{background:#5a1f1f;color:#f0cfcf}
+
+
+.orders-board{display:grid;gap:28px;margin-top:10px}
+.orders-section{background:var(--panel,#fff);border:1px solid var(--line,#ebe7de);border-radius:18px;padding:20px 22px 8px;box-shadow:0 6px 24px #20251b08}
+.orders-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line,#eee9df)}
+.orders-section-head h2{font:28px/1.1 Georgia,serif;margin:0;color:inherit}
+.orders-section-head .count-pill{min-width:2rem;text-align:center;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;background:#26372c;color:#fff}
+.orders-section.empty-sec .count-pill{background:#c5c2b8;color:#fff}
+.orders-section .order-card{margin-bottom:14px}
+.orders-section .empty-inline{color:#8a8f86;font-size:14px;padding:6px 0 16px}
+.orders-section.is-new .orders-section-head h2{color:#b45309}
+.orders-section.is-work .orders-section-head h2{color:#1f6b3a}
+.orders-section.is-deliv .orders-section-head h2{color:#1d4f91}
+.orders-section.is-done .orders-section-head h2{color:#5c5c5c}
+
+.orders-section.is-cancel .orders-section-head h2{color:#a33}
+.order-row .btn.sm{margin-top:6px}
+
+.orders-top-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line,#e4e0d6);margin:18px 0 16px;flex-wrap:wrap}
+.orders-top-tabs button{border:0;background:transparent;padding:12px 16px;font-size:14px;font-weight:700;color:#8a8f86;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.orders-top-tabs button.active{color:#252923;border-bottom-color:#e85b35}
+.orders-kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.orders-col{background:#f7f5f0;border:1px solid #ebe7de;border-radius:14px;min-height:280px;display:flex;flex-direction:column;overflow:hidden}
+.orders-col-head{padding:12px 14px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.orders-col.is-new .orders-col-head{background:#f8ead6;color:#8a5a12}
+.orders-col.is-work .orders-col-head{background:#f3efd4;color:#6b5a12}
+.orders-col.is-deliv .orders-col-head{background:#e4efd8;color:#3d6b1f}
+.orders-col.is-done .orders-col-head,.orders-col.is-cancel .orders-col-head{background:#eceae4;color:#5c5c5c}
+.orders-col-body{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.orders-col .empty-inline{color:#9aa094;font-size:13px;text-align:center;padding:28px 10px;line-height:1.5}
+.orders-col .order-card{margin:0;background:#fff;border:1px solid #ebe7de;border-radius:12px;padding:14px;box-shadow:0 4px 14px #20251b08}
+.orders-col .order-card h3{font:17px Georgia,serif;margin:0}
+.orders-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#fff;border:1px solid #e0dcd2;font-size:12px;font-weight:800;color:#555}
+.orders-board-single{display:grid;gap:12px}
+@media (max-width:900px){.orders-kanban{grid-template-columns:1fr}}
+
+
+/* Customer support: one fixed dock attached directly to body */
+#supportDock{
+  position:fixed !important; left:18px !important; right:auto !important;
+  top:auto !important; bottom:calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index:2147483646 !important; display:flex !important; flex-direction:column !important;
+  align-items:flex-start !important; gap:12px !important; width:max-content !important;
+  height:auto !important; margin:0 !important; padding:0 !important;
+  transform:none !important; pointer-events:none !important;
+}
+#supportDock #supportFloat{
+  position:relative !important; inset:auto !important; left:auto !important; right:auto !important;
+  top:auto !important; bottom:auto !important; z-index:1 !important; pointer-events:auto !important;
+  width:66px !important; height:66px !important; min-width:66px !important; min-height:66px !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  border:1px solid #e8e2d8 !important; border-radius:50% !important; padding:6px !important;
+  background:#fff !important; box-shadow:0 6px 24px rgba(0,0,0,.24) !important;
+  cursor:pointer !important; transform:none !important; overflow:hidden !important;
+}
+#supportDock #supportFloat img{display:block !important;width:100% !important;height:100% !important;object-fit:contain !important;}
+#supportDock #supportFloat[hidden], #supportDock #supportChat[hidden]{display:none !important;}
+#supportDock #supportChat{
+  position:relative !important; inset:auto !important; left:auto !important; right:auto !important;
+  top:auto !important; bottom:auto !important; z-index:2 !important; pointer-events:auto !important;
+  width:min(380px,calc(100vw - 36px)) !important; height:min(520px,calc(100dvh - 120px)) !important;
+  min-height:280px !important; margin:0 !important; border-radius:16px !important;
+  box-shadow:0 14px 48px rgba(0,0,0,.26) !important;
+}
+#supportDock #supportChat .support-chat-body{min-height:0 !important;}
+@media(max-width:600px){
+ #supportDock{left:12px !important;bottom:calc(12px + env(safe-area-inset-bottom, 0px)) !important;gap:10px !important;}
+ #supportDock #supportFloat{width:60px !important;height:60px !important;min-width:60px !important;min-height:60px !important;}
+ #supportDock #supportChat{width:calc(100vw - 24px) !important;height:min(70dvh,520px) !important;}
+}
+
+/* Обновлённое окно поддержки и нижняя панель сообщения. */
+#supportDock #supportChat{display:flex !important;flex-direction:column !important;overflow:hidden !important;background:#fffdf9 !important;border:1px solid #e8e2d8 !important;border-radius:22px !important;box-shadow:0 22px 70px #17201940 !important;color:#252923 !important;}
+#supportDock .support-chat-head{flex:0 0 auto !important;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:14px !important;padding:17px 18px !important;background:linear-gradient(135deg,#26372c,#3c5844) !important;color:#fff !important;border:0 !important;}
+#supportDock .support-chat-head strong{display:block !important;font-size:16px !important;line-height:1.2 !important;letter-spacing:-.02em !important;}
+#supportDock .support-chat-head small{display:block !important;margin-top:4px !important;color:#d7e3d6 !important;font-size:11px !important;font-weight:600 !important;}
+#supportDock .support-chat-close{width:32px !important;height:32px !important;display:grid !important;place-items:center !important;border:1px solid #ffffff3d !important;border-radius:50% !important;background:#ffffff14 !important;color:#fff !important;font-size:22px !important;line-height:1 !important;}
+#supportDock .support-chat-body{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;padding:14px !important;background:linear-gradient(#fffdf9,#f7f5ef) !important;overflow:hidden !important;}
+#supportDock #messageThread{height:100% !important;min-height:0 !important;display:flex !important;flex-direction:column !important;}
+#supportDock .support-message-list{flex:1 1 auto !important;min-height:0 !important;max-height:none !important;overflow-y:auto !important;display:flex !important;flex-direction:column !important;gap:9px !important;padding:3px 2px 12px !important;margin:0 !important;border:0 !important;scrollbar-width:thin !important;}
+#supportDock .support-message{max-width:86% !important;padding:10px 12px !important;border-radius:16px !important;background:#fff !important;border:1px solid #ece8df !important;box-shadow:0 4px 12px #2433280b !important;align-self:flex-start !important;}
+#supportDock .support-message-admin{align-self:flex-end !important;background:#e7f0e5 !important;border-color:#d5e5d2 !important;}
+#supportDock .support-message-meta{margin-bottom:3px !important;color:#7a8279 !important;font-size:10px !important;font-weight:700 !important;}
+#supportDock .support-message-text{color:#303830 !important;font-size:13px !important;line-height:1.45 !important;white-space:pre-wrap !important;overflow-wrap:anywhere !important;}
+#supportDock .support-message-empty{margin:auto !important;padding:18px 10px !important;color:#8a9187 !important;text-align:center !important;font-size:13px !important;}
+#supportDock .support-composer{flex:0 0 auto !important;display:grid !important;grid-template-columns:1fr auto !important;gap:8px !important;align-items:end !important;margin:0 !important;padding-top:10px !important;border-top:1px solid #ebe7de !important;}
+#supportDock .support-composer textarea{width:100% !important;min-height:46px !important;max-height:110px !important;resize:vertical !important;padding:12px 13px !important;border:1px solid #ddd9d0 !important;border-radius:14px !important;background:#fff !important;color:#252923 !important;font-size:13px !important;line-height:1.35 !important;outline:none !important;}
+#supportDock .support-composer textarea:focus{border-color:#e85b35 !important;box-shadow:0 0 0 3px #e85b3520 !important;}
+#supportDock .support-send{min-height:46px !important;padding:0 16px !important;border:0 !important;border-radius:14px !important;background:#e85b35 !important;color:#fff !important;font-size:12px !important;font-weight:800 !important;box-shadow:0 6px 14px #e85b3530 !important;}
+#supportDock .support-send:hover{background:#d94d2b !important;transform:translateY(-1px) !important;}
+#supportDock .support-admin-bar{flex:0 0 auto !important;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:8px !important;padding:0 0 10px !important;color:#566257 !important;font-size:11px !important;}
+#supportDock .support-admin-bar .btn{width:auto !important;padding:7px 10px !important;font-size:10px !important;}
+#messageCenter .support-message-list{max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px 0 14px;border:0;}
+#messageCenter .support-message{max-width:75%;padding:11px 13px;border:1px solid #e8e4da;border-radius:16px;background:#fff;box-shadow:0 4px 12px #2433280b;}
+#messageCenter .support-message-admin{align-self:flex-end;background:#e7f0e5;border-color:#d5e5d2;}
+#messageCenter .support-message-user{align-self:flex-start;}
+#messageCenter .support-composer{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;padding-top:12px;border-top:1px solid #ebe7de;}
+#messageCenter .support-composer textarea{min-height:48px;resize:vertical;border:1px solid #ddd9d0;border-radius:14px;padding:12px;background:#fff;color:#252923;}
+#messageCenter .support-message-meta{margin-bottom:3px;color:#7a8279;font-size:10px;font-weight:700}
+#messageCenter .support-message-text{color:#303830;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+#messageCenter .support-admin-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 12px;color:#566257;font-size:12px}
+#messageCenter .support-admin-bar .btn{width:auto;padding:7px 10px;font-size:10px}
+
+@media(max-width:600px){
+ #supportDock #supportChat{height:min(78dvh,620px) !important;min-height:360px !important;border-radius:20px !important;}
+ #supportDock .support-chat-body{padding:11px !important;}
+ #supportDock .support-composer{grid-template-columns:1fr !important;}
+ #supportDock .support-send{width:100% !important;min-height:44px !important;}
+ #supportDock .support-message{max-width:90% !important;}
+}
+
+
+.uds-admin-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:7px;margin:18px 0;padding:14px;background:#07135f;border-radius:12px}.uds-admin-nav a{display:flex;align-items:center;gap:7px;min-height:36px;padding:7px 10px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border-radius:7px}.uds-admin-nav a:hover{background:#172a91}.uds-new{background:#6879ff;color:white;border-radius:20px;padding:2px 8px;font-size:10px}.admin-box{margin-top:16px}
+.ob {
+  --ob-green: #1c5a45;
+  --ob-line: #dce4dd;
+  --ob-muted: #5f6e67;
+  min-width: 0;
+  color: #202f29;
+  text-align: left;
+  font: 14px/1.45 "Segoe UI", Arial, sans-serif;
+}
+.ob * { box-sizing: border-box }
+.ob .ob-head, .ob-tabs, .ob-line, .ob-title, .ob-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ob .ob-head { border-bottom: 1px solid var(--ob-line); flex-wrap: wrap; margin-bottom: 18px }
+.ob-tabs { gap: 22px; flex-wrap: wrap; justify-content: flex-start }
+.ob .ob-tabs button, .ob-line button, .ob summary, .ob-head a {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--ob-green);
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  font: 600 13px/1.5 "Segoe UI", Arial, sans-serif;
+}
+.ob .ob-tabs button {
+  color: var(--ob-muted);
+  font-size: 15px;
+  padding: 12px 0;
+  border-bottom: 3px solid transparent;
+  gap: 8px;
+  margin-bottom: -1px;
+}
+.ob .ob-tabs button[aria-pressed=true] { border-color: var(--ob-green); color: var(--ob-green) }
+.ob-tabs span, .ob-title b {
+  border-radius: 9px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #536158;
+  background: #e6ebe5;
+  font-variant-numeric: tabular-nums;
+}
+.ob-tabs [aria-pressed=true] span { background: var(--ob-green); color: #fff }
+.ob .ob-head a:hover, .ob summary:hover, .ob-line button:hover { text-decoration: underline }
+.ob-grid { display: grid; gap: 15px; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch }
+.ob-history { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.ob-completed { grid-template-columns: minmax(0,1fr) }
+.ob-lane {
+  --tone: #1c644d;
+  --light: #d4eadd;
+  background: #edf0ea;
+  border-radius: 15px;
+  padding: 0 11px 12px;
+  min-height: 256px;
+  min-width: 0;
+}
+.ob-lane[data-group=new] { --tone: #935909; --light: #f7e6c6 }
+.ob-lane[data-group=delivering] { --tone: #325f9a; --light: #dbe7f8 }
+.ob-lane[data-group=cancelled] { --tone: #a03d33; --light: #f7deda }
+.ob-lane[data-group=returned] { --tone: #755085; --light: #eadeef }
+.ob-title { padding: 16px 5px 14px }
+.ob .ob-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #203229;
+  font: 650 16px/1.4 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.3px;
+  text-transform: none;
+}
+.ob-title h2::before { content: ""; background: var(--tone); width: 9px; height: 9px; border-radius: 50% }
+.ob-title b { color: var(--tone); background: var(--light); font-size: 13px }
+.ob-ticket {
+  margin-bottom: 10px;
+  padding: clamp(12px,1.1vw,18px);
+  border: 1px solid var(--ob-line);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #20322905;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.ob-ticket:last-child { margin-bottom: 0 }
+.ob-line { flex-wrap: wrap }
+.ob-line time, .ob-phone, .ob-status span { font-size: 12px; color: var(--ob-muted) }
+.ob-guest { margin-top: 12px; font-size: 15px; font-weight: 600 }
+.ob-items, .ob details div { margin: 10px 0; color: #47574d; font-size: 13px; white-space: pre-line }
+.ob-value { border-top: 1px solid #e8ede7; padding-top: 10px; font-size: 16px }
+.ob-status { margin-top: 10px }
+.ob .ob-status select {
+  min-width: 0;
+  width: auto;
+  flex: 1;
+  max-width: 170px;
+  margin: 0;
+  border: 1px solid var(--ob-line);
+  border-radius: 8px;
+  padding: 8px;
+  background: #f8faf7;
+  font: 600 13px/1.4 "Segoe UI", Arial, sans-serif;
+  color: var(--ob-green);
+  cursor: pointer;
+}
+.ob select:disabled { opacity: .6; cursor: wait }
+.ob-empty { text-align: center; padding: 60px 10px; color: var(--ob-muted); font-size: 13px }
+.ob [data-more] { width: 100%; padding: 10px; border: 1px solid var(--ob-line); border-radius: 10px; background: #fff; cursor: pointer }
+.ob-alert:not([hidden]) { color: #962e23; padding: 10px 12px; background: #fff1ed; border-radius: 10px; margin-bottom: 12px }
+@media (max-width: 1060px) {
+  .ob-grid { gap: 8px }
+  .ob-lane { padding: 0 7px 8px }
+  .ob-status span { display: none }
+  .ob .ob-status select { max-width: none }
+}
+@media (max-width: 740px) {
+  .ob-grid { grid-template-columns: 1fr }
+  .ob-lane { min-height: 0; padding: 0 10px 10px }
+  .ob-empty { padding: 24px 8px }
+  .ob-tabs { gap: 12px }
+  .ob .ob-tabs button { font-size: 13px; gap: 4px }
+  .ob-head a { margin-bottom: 8px }
+  .ob-status span { display: inline }
+  .ob .ob-status select { max-width: 185px; min-height: 42px }
+}
+@media (max-width: 620px) {
+  .ob-summary .stats .tile { display: none }
+  .ob-summary .stats .card { display: flex; flex-direction: column; justify-content: space-between; padding: 11px 9px }
+  .ob-summary .stats .metric { font-size: clamp(16px,4.5vw,20px); margin-top: 6px }
+  .ob .ob-head a { margin-bottom: 0 }
+}
+
+.ob { --ob-green:#3c5734; --ob-line:#e4e3d9 }
+.ob .ob-lane { background:#f4f3ec }
+.ob .ob-ticket { text-align:left }
+.order-bell { display:flex; align-items:center; gap:5px; flex-wrap:wrap }
+.order-bell button {
+  border-radius:9px; color:#385849; font:600 13px/1.35 "Segoe UI",Arial,sans-serif;
+  background:#fff; border:1px solid #dce3db; padding:8px 11px; cursor:pointer;
+}
+.order-bell .bell-switch[aria-pressed=true] { color:#1c5a45; background:#e6f1e8 }
+.order-bell .bell-switch::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; background:#98a59d; vertical-align:1px }
+.order-bell .bell-switch[aria-pressed=true]::before { background:#21865e }
+.order-bell button:hover { border-color:#749883 }
+.order-bell .bell-test { background:transparent; border-color:transparent }
+@media (max-width:620px) {
+  .heading .order-bell { flex-basis:100% }
+  .order-bell button { min-height:40px }
+}
+
+
+.reviews-carousel{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:14px;align-items:center}
+#reviewList.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;align-items:stretch}
+#reviewList .review{min-height:235px;display:flex;flex-direction:column;justify-content:center;max-width:none;width:100%;margin:0;padding:26px}
+#reviewList .review blockquote{margin:14px 0;overflow-wrap:anywhere}
+#reviewList .review-photo{display:block;width:100%;height:145px;object-fit:cover;border-radius:9px;margin:0 0 14px}
+.review-photo-field input{padding:10px;background:#faf9f5;border:1px dashed #c9c1b2;border-radius:8px;width:100%}
+.review-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:30px;line-height:1;display:grid;place-items:center;transition:.2s}
+.review-arrow:hover:not(:disabled){background:var(--gold);color:#20150d}
+.review-arrow:disabled{opacity:.3;cursor:default}
+.review-pagination{text-align:center;color:var(--muted);font-size:12px;margin:16px 0 28px}
+.review-delete{align-self:flex-start;border:1px solid #9e4f32;background:transparent;color:#e9a18a;border-radius:20px;padding:6px 12px;font-size:12px;margin-top:12px}
+.review-delete:hover{background:#9e4f32;color:#fff}
+@media(max-width:600px){.reviews-carousel{grid-template-columns:34px minmax(0,1fr) 34px;gap:7px}.review-arrow{width:34px;height:34px;font-size:24px}#reviewList.review-grid{grid-template-columns:1fr}#reviewList .review{padding:22px;min-height:210px}}
+</style>
+<style id="image-layout-rules">
+/* Изображения заполняют свои области без искажения пропорций. */
+.hero-visual { aspect-ratio: 3 / 2; height: auto; min-height: 390px; }
+.hero-visual img { inset: 15px 0 0 20px; width: calc(100% - 20px); height: calc(100% - 25px); object-fit: cover; }
+.promo img { aspect-ratio: 8 / 5; height: auto; min-height: 0; object-fit: cover; }
+.news-card picture { display:block; }.news-card img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; background:#1a120c; }
+.food .food-media { aspect-ratio: 1 / 1; height: 240px; }
+.food .food-media img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 760px) {
+  .hero-visual { min-height: 295px; }
+  .hero-visual img { height: calc(100% - 25px); }
+  .promo img { aspect-ratio: 3 / 2; }
+  .news-card img { height: auto; }
+}
+
+html:not(.cms-ready) .hero-visual img,html:not(.cms-ready) .promo-grid>img{visibility:hidden}
+body.auth-open{overflow:hidden}
+body.auth-open #newsToast,body.auth-open #supportDock{visibility:hidden!important;pointer-events:none!important}
+body.auth-open .modal-bg{z-index:2147483645}
+#toast{pointer-events:none}
+#authModal .modal{max-height:calc(100dvh - 36px);overflow-y:auto}
+#authForm .field{margin-bottom:12px}
+#toast{width:max-content;max-width:calc(100% - 32px);font-size:15px;text-align:center;z-index:2147483647}
+#toast.closed{bottom:auto;top:50%;transform:translate(-50%,-50%);padding:20px 24px;font-weight:bold;pointer-events:none}
+
+@media(max-width:600px){
+ .modal-bg{align-items:flex-start;justify-content:center;padding:max(12px,env(safe-area-inset-top,12px)) 12px max(12px,env(safe-area-inset-bottom,12px));overflow-y:auto;-webkit-overflow-scrolling:touch;}
+ .modal-bg.open .modal{width:100%;max-width:460px;max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto 0;padding:24px 18px 18px;border-radius:18px;}
+ .modal h2{padding-right:28px;font-size:28px;line-height:1.15;}
+ .modal .field input{min-height:48px;font-size:16px;}
+ .modal .btn{min-height:48px;font-size:14px;}
+ .modal .hint{line-height:1.45;}
+}
+
+
+@media (min-width: 521px) and (max-width: 600px) {
+  header .head, header .head-actions, header .logo { gap: 7px; }
+  header .head-link, header .head-pill { padding-inline: 8px; }
+  header .logo small { letter-spacing: .08em; }
+}
+@media (max-width: 380px) {
+  header .head, header .head-actions, header .logo { gap: 6px; }
+  header .logo { font-size: 20px; }
+  header .logo small { font-size: 8px; letter-spacing: .08em; }
+  header .logo-mark { width: 36px; height: 36px; }
+  header .head-pill { padding-inline: 7px; }
+}
+@media (hover: none) {
+  #menuGrid .food:hover { transform: none; border-color: #ebe7de; }
+}
+
+/* В меню на телефонах у каждой карточки своя половина строки. */
+@media (max-width: 800px) {
+  #menuGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 3vw, 16px);
+  }
+  #menuGrid .food, #menuGrid .food-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #menuGrid .food-media {
+    width: 100%;
+    height: clamp(112px, 38vw, 200px);
+    aspect-ratio: auto;
+    flex: none;
+  }
+  #menuGrid .food-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  #menuGrid .food-body {
+    flex: 1;
+    padding: clamp(9px, 2.8vw, 15px);
+  }
+  #menuGrid .food-meta { flex-direction: column; gap: 6px; }
+  #menuGrid .food h3 { font-size: clamp(14px, 3.8vw, 17px); line-height: 1.28; }
+  #menuGrid .tag {
+    max-width: 100%;
+    white-space: normal;
+    padding: 3px 7px;
+    font-size: 9px;
+    letter-spacing: .06em;
+    line-height: 1.4;
+  }
+  #menuGrid .tag:empty, #menuGrid p:empty { display: none; }
+  #menuGrid .food p {
+    margin: 6px 0 0;
+    min-height: 0;
+    font-size: clamp(12px, 3vw, 14px);
+    line-height: 1.4;
+  }
+  #menuGrid .food label { font-size: 13px; line-height: 1.4; padding-top: 7px; }
+  #menuGrid .food-foot {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 10px;
+    gap: 5px;
+  }
+  #menuGrid .price { font-size: clamp(16px, 4.5vw, 20px); line-height: 1.2; min-width: 0; }
+  #menuGrid .plus { flex: 0 0 44px; height: 44px; }
+}
+.hero .eyebrow {
+  color: #153f30;
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .015em;
+  text-wrap: balance;
+}
+.hero-actions .btn:first-child { font-size: 15px; padding-inline: 28px; }
+#loyalty { scroll-margin-top: 80px; }
+/* Первый экран телефона. Сохраняем один источник изображения и текста из админки. */
+@media (max-width: 940px) {
+  .hero .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    min-height: 0;
+    gap: 0;
+    padding-block: clamp(20px, 5vw, 32px) 32px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .hero .hero-copy { display: contents; }
+  .hero .hero-copy h1 {
+    order: -2;
+    margin: 0 0 18px;
+    max-width: 100%;
+    font-size: clamp(48px, 14vw, 68px);
+    line-height: 1.06;
+  }
+  .hero .hero-visual {
+    order: -1;
+    display: grid;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 480px);
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    margin: 0 0 22px;
+  }
+  .hero .hero-visual::before, .hero .hero-stamp { display: none; }
+  .hero .hero-visual img {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 340px;
+    max-height: clamp(220px, 37svh, 380px);
+    object-fit: contain;
+    object-position: center;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px #4e38221a;
+  }
+  .hero .eyebrow {
+    max-width: 100%;
+    line-height: 1.5;
+    letter-spacing: .015em;
+    text-wrap: balance;
+  }
+  .hero .hero-copy p {
+    margin: 10px 0 0;
+    max-width: min(100%, 480px);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .hero .hero-actions {
+    display: grid;
+    width: min(100%, 420px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .hero .hero-actions .btn { min-height: 46px; padding: 12px 14px; }
+}
+@media (max-width: 940px) and (max-height: 480px) and (orientation: landscape) {
+  .hero .hero-grid { padding-top: 12px; }
+  .hero .hero-copy h1 { font-size: 40px; margin-bottom: 12px; }
+  .hero .hero-visual img {
+    max-height: calc(100vh - 160px);
+    max-height: calc(100svh - 160px);
+  }
+}
+/* Корзина */
+#cart .delivery-layout > * { min-width: 0; }
+#deliveryForm { width: 100%; }
+#deliveryForm [hidden] { display: none; }
+#deliveryForm h2 { font-size: clamp(22px, 2.2vw, 29px); line-height: 1.18; margin: 0 0 22px; }
+#deliveryForm .field { grid-template-columns: minmax(0, 1fr); margin: 0 0 16px; }
+#deliveryForm .field label, #deliveryForm legend {
+  color: #26372c; font-weight: 800; font-size: 14px; letter-spacing: 0; text-transform: none;
+}
+#deliveryForm .field input, #deliveryForm textarea { min-width: 0; font-size: 16px; }
+#deliveryForm textarea { min-height: 78px; }
+.checkout-group { min-width: 0; padding: 0; margin: 0 0 18px; border: 0; }
+.checkout-group legend { padding: 0 0 8px; }
+.checkout-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.checkout-options label { position: relative; display: flex; min-width: 0; cursor: pointer; }
+.checkout-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.checkout-options span {
+  flex: 1; min-height: 48px; display: flex; align-items: center; justify-content: center;
+  gap: 8px; border: 1px solid #dbdbd1; border-radius: 10px; padding: 8px 4px;
+  color: #53594f; font-size: 13px; font-weight: 800; line-height: 1.25;
+}
+.checkout-options span::before {
+  content: ""; flex: 0 0 14px; height: 14px; border-radius: 50%; box-sizing: border-box;
+  background: white; border: 1px solid #a2aa9e;
+}
+.checkout-options input:checked + span { background: #ecf4ec; border-color: #23513a; color: #173c2a; }
+.checkout-options input:checked + span::before { background: #23513a; border-color: #23513a; box-shadow: inset 0 0 0 3px white; }
+.checkout-options input:focus-visible + span { outline: 3px solid #e85b35; outline-offset: 2px; }
+#pickupInfo { margin: -3px 0 18px; padding: 12px 14px; font-size: 13px; background: #faf9f5; border-radius: 9px; overflow-wrap: anywhere; }
+#pickupInfo span { display: block; }
+#pickupHours { color: #62685f; }
+#deliveryForm .btn { width: 100%; font-size: 14px; }
+#deliveryForm .hint { margin-bottom: 0; text-align: center; font-size: 12px; }
+#publicLoyalty[hidden] { display: none; }
+#publicLoyalty h2 { margin: 0 0 15px; font: 29px Georgia, serif; }
+.public-certificate { border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-wrap: anywhere; }
+.public-certificate + .public-certificate { margin-top: 10px; }
+.public-certificate.active { border-color: #efb79f; background: #fff7f0; }
+.public-certificate .certificate-title { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
+.public-certificate strong { min-width: 0; font-size: 17px; color: var(--cream); }
+.public-certificate .certificate-title span { padding: 4px 10px; border-radius: 18px; font-size: 12px; color: #565c52; background: #eeefe9; }
+.public-certificate.active .certificate-title span { color: #fff; background: #326049; }
+#publicLoyalty p { font: 14px/1.5 Arial,sans-serif; margin: 7px 0 0; color: #454b40; }
+#publicLoyalty .certificate-conditions { color: #606559; font-size: 13px; }
+.public-certificate progress { display: block; width: 100%; height: 7px; margin-top: 10px; accent-color: var(--gold); }
+@media(max-width: 520px) { #publicLoyalty { padding: 15px; } .public-certificate { padding: 12px; } }
+#profileContent .order-row > span { min-width: 0; overflow-wrap: anywhere; }
+#profileContent .order-row > b { white-space: nowrap; }
+@media (max-width: 800px) {
+  #cart .delivery-layout { grid-template-columns: minmax(0, 1fr); }
+  #cart .cart-line, #cart .cart-total { overflow-wrap: anywhere; font-size: 15px; }
+  #cart .cart-line b, #cart .cart-total b { flex-shrink: 0; white-space: nowrap; }
+  #cart .cart-panel { padding: 18px; }
+}
+@media (max-width: 365px), (min-width: 801px) and (max-width: 915px) {
+  #deliveryForm { padding: 15px; }
+  .checkout-options span { gap: 5px; font-size: 12px; }
+}
+/* Управление категориями в обоих редакторах меню */
+.menu-categories { margin-bottom:24px; border-bottom:1px solid var(--line); padding-bottom:18px; min-width:0 }
+.menu-categories h3 { margin:0 0 4px }
+.menu-categories .category-note { margin:0 0 14px; font-size:14px; color:#60675d }
+.category-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line) }
+.category-info { flex:1; min-width:0; display:flex; align-items:center; gap:10px }
+.category-pos { color:#74796e; font-size:13px; font-variant-numeric:tabular-nums; min-width:2ch; text-align:center }
+.category-info b { font-size:15px; overflow-wrap:anywhere; line-height:1.35 }
+.category-count { color:#676f64; font-size:13px }
+.category-stop { margin-left:auto; padding:2px 9px; font-size:12px; font-weight:700; border-radius:12px; background:#fff0e9; color:#a53819; white-space:nowrap }
+.category-actions { display:flex; gap:6px; flex-wrap:wrap }
+.category-actions button { background:#fff; font:600 13px/1.2 Manrope,Arial,sans-serif; padding:8px 13px; min-height:40px; border:1px solid #dcded5; border-radius:9px; color:#26372c }
+.category-actions button:hover:enabled { background:#f4f4ed }
+.category-actions button:disabled { opacity:.38; cursor:default }
+.category-actions button:focus-visible { outline:3px solid #e85b35; outline-offset:2px }
+.category-actions .stop-action { min-width:108px; color:#b63817; border-color:#efcbbb }
+.category-actions .stop-action:hover:enabled { background:#fff3ec }
+.category-actions .resume-action { min-width:108px; background:#26372c; color:white; border-color:#26372c }
+.category-actions .resume-action:hover:enabled { background:#3c5734 }
+.category-status { font-size:13px; color:#385436; margin-top:6px; min-height:1.6em }
+.category-status.error { color:#ac3617 }
+.category-status button { color:inherit; border:0; background:none; text-decoration:underline }
+#adminMenuBoxPage, #adminMenuBox, .admin-panel { min-width:0 }
+#adminMenuBoxPage .admin-form input, #adminMenuBox .admin-form input { background:white; border-color:#dcded5; min-width:0 }
+#adminMenuList .admin-row { border-color:var(--line); overflow-wrap:anywhere }
+@media(max-width:680px) {
+  #adminMenuBoxPage, #adminMenuBox { padding:14px }
+  .category-row { align-items:stretch; flex-direction:column; gap:8px; padding:12px 0 }
+  .category-actions { display:grid; grid-template-columns:1fr 1fr 1.25fr }
+  .category-actions button, .category-actions .stop-action, .category-actions .resume-action { padding:6px 2px; min-width:0; min-height:44px; font-size:12px }
+  #adminMenuList .admin-row { grid-template-columns:minmax(0,1fr) }
+}
+</style>
+<link rel="stylesheet" href="/greetings.css">
+</head>
+<body>
+<div id="newsToast" class="news-toast" hidden>
+  <button type="button" class="news-toast-close" id="newsToastClose" aria-label="Закрыть">×</button>
+  <div class="news-toast-label">НОВОСТЬ</div>
+  <img id="newsToastImage" class="news-toast-image" alt="" hidden>
+  <div class="news-toast-title" id="newsToastTitle"></div>
+  <div class="news-toast-body" id="newsToastBody"></div>
+  <a class="news-toast-link" href="#news" id="newsToastLink">Читать все →</a>
+</div>
+<header><div class="wrap head">
+<a class="logo" href="#home"><span class="logo-mark">М</span><span>Макошь<small>КАФЕ · ЗЕРНОГРАД</small></span></a>
+<nav class="desktop-nav"><a href="#home">Главная</a><a href="#delivery">Меню</a><a href="#cart">Корзина</a><a href="#booking">Забронировать столик</a><a href="#news">Новости</a><a href="#reviews">Отзывы</a><a href="#support" id="supportNavLink" hidden>Сообщения</a></nav><div class="head-actions"><button class="head-link" id="profileShortcut">Зарегистрироваться</button><button class="head-pill" id="cartShortcut">Моя корзина · <span id="cartCount">0</span></button><button class="hamb" id="hamb" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button></div>
+<button class="support-float" id="supportFloat" type="button" aria-label="Тех. поддержка" title="Тех. поддержка" hidden onclick="toggleSupportChat(true)"><img src="support-headphones.png" alt="Наушники"></button>
+<section class="support-chat" id="supportChat" aria-label="Тех. поддержка" hidden><div class="support-chat-head"><div><strong>Тех. поддержка</strong><small>Напишите нам, мы поможем</small></div><button class="support-chat-close" type="button" aria-label="Закрыть" onclick="toggleSupportChat(false)">×</button></div><div class="support-chat-body" id="supportChatBody"><div id="messageThread"><p class="hint">Загрузка…</p></div></div></section><nav class="nav-pop" id="nav"><a href="#home">Главная</a><a href="#delivery">Меню</a><a href="#cart">Корзина</a><a href="#booking">Забронировать столик</a><a href="#news">Новости</a><a href="#reviews">Отзывы</a><a href="#support" id="supportMobileLink" hidden>Сообщения</a><button type="button" class="mobile-register-link" id="registerMobileLink">Зарегистрироваться</button></nav>
+</div></header>
+<main>
+<div id="siteNotice" hidden class="wrap" style="color:var(--gold);padding-block:14px"></div>
+<section class="page active" id="home">
+<div class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow" role="heading" aria-level="1">🔥 ГОТОВИМ С ПЫЛУ С ЖАРУ · ЗЕРНОГРАД</div><h1 hidden></h1><p>Пицца, стрит-фуд, WOK и любимые блюда на каждый день. Заходите к нам или заказывайте с доставкой — вкусный повод собраться вместе всегда найдётся.</p><div class="hero-actions"><a class="btn" href="#delivery">Перейти в меню <span aria-hidden="true">→</span></a><a class="btn outline" href="#loyalty">Условия бонусной программы</a><a class="btn dark" href="https://imakosh.uds.app/c" target="_blank" rel="noopener">Заказать в приложении UDS ↗</a></div></div><div class="hero-visual"><img src="assets/hero.jpg" alt="Блюда кафе Макошь"/><div class="hero-stamp">Вкусно<br>и по-нашему</div></div></div></div>
+</div>
+
+<section class="promo" id="loyalty"><div class="wrap promo-grid"><img src="assets/story.jpg" alt="Горячие блюда кафе Макошь"/><div class="promo-copy"><div class="eyebrow">Бонусная программа</div><h2>Условия бонусной<br><span style="color:var(--gold2)">программы</span></h2><p>Скидка действует на блюда. Кешбэк начисляется баллами после завершения заказа, если вы не списывали баллы. Напитки и доставка не участвуют.</p><a class="btn" href="https://imakosh.uds.app/" target="_blank" rel="noopener">Перейти в UDS →</a></div></div></section>
+<section class="map-section"><div class="wrap map-grid"><div><div class="eyebrow">Ждём вас в гости</div><h2>Как нас найти</h2><p>Кафе «Макошь» находится в Зернограде на улице Карла Маркса, 21. На карте можно приблизить район и посмотреть, как добраться.</p><div class="map-address"><strong>Макошь · кафе</strong><br><span data-map-contact="contactAddress">г. Зерноград, ул. Карла Маркса, 21</span><br><a data-map-contact="contactPhone" href="tel:+79996948388">+7 (999) 694-83-88</a><br><span data-map-contact="contactHours">Ежедневно · 10:00–22:00</span></div><a class="btn" href="https://www.openstreetmap.org/?mlat=46.847891&amp;mlon=40.312062#map=17/46.847891/40.312062" target="_blank" rel="noopener">Открыть карту отдельно ↗</a></div><div class="map-preview"><div id="makoshMap" role="application" aria-label="Карта расположения кафе Макошь"></div></div></div></section>
+
+</section>
+
+<section class="page" id="reviews"><div class="wrap page-intro"><div class="eyebrow">Нам важно ваше мнение</div><h1 class="page-title">Отзывы гостей</h1><p>Спасибо, что делитесь впечатлениями и возвращаетесь к нам снова.</p></div><div class="wrap section" style="padding-top:10px"><div class="reviews-carousel"><button class="review-arrow" id="reviewPrev" type="button" aria-label="Предыдущий отзыв">‹</button><div class="review-grid" id="reviewList" aria-live="polite"><p class="empty">Загружаем отзывы гостей…</p></div><button class="review-arrow" id="reviewNext" type="button" aria-label="Следующий отзыв">›</button></div><div class="review-pagination" id="reviewPagination" aria-live="polite"></div><div class="review-form-card"><h2>Оставить отзыв</h2><form id="reviewForm"><div class="fields"><div class="field"><label>Ваше имя</label><input name="name" required minlength="2" maxlength="80" placeholder="Имя"></div><div class="field"><label>Оценка</label><select name="rating"><option value="5">5 — отлично</option><option value="4">4 — хорошо</option><option value="3">3 — нормально</option><option value="2">2 — плохо</option><option value="1">1 — очень плохо</option></select></div><div class="field full"><label>Ваш отзыв</label><textarea name="body" required minlength="10" maxlength="1200" placeholder="Расскажите о визите"></textarea></div><div class="field full review-photo-field"><label>Фотография к отзыву (необязательно)</label><input id="reviewPhoto" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="hint">Можно добавить одну фотографию. Изображение будет автоматически уменьшено перед отправкой.</small></div></div><button class="btn" type="submit">Опубликовать отзыв</button><p class="hint" id="reviewStatus" aria-live="polite"></p></form></div><p class="notice">Отзыв появится на сайте сразу после отправки.</p><a class="btn outline" href="https://imakosh.uds.app/" target="_blank" rel="noopener">Открыть страницу «Макошь» →</a></div></section>
+<section class="page" id="booking"><div class="wrap page-intro"><div class="eyebrow">Планируете визит?</div><h1 class="page-title">Бронирование</h1><p>Оставьте пожелания — мы свяжемся с вами для подтверждения бронирования.</p></div><div class="wrap section" style="padding-top:10px"><form class="form-card" id="bookingForm"><div class="fields"><div class="field"><label>Ваше имя</label><input name="name" required placeholder="Имя"></div><div class="field"><label>Телефон</label><input name="phone" type="tel" required placeholder="+7 900 000-00-00"></div><div class="field"><label>Дата</label><input name="date" type="date" required></div><div class="field"><label>Время</label><input name="time" type="time" required></div><div class="field"><label>Гостей</label><select name="guests"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></div><div class="field"><label>Повод</label><select name="occasion"><option>Обычный визит</option><option>День рождения</option><option>Встреча с друзьями</option><option>Другое</option></select></div><div class="field full"><label>Комментарий</label><textarea name="comment" placeholder="Пожелания к визиту"></textarea></div></div><p class="hint">Для подтверждения позвоните по номеру +7 999 694-83-88 или отправьте заявку через форму.</p><button class="btn" type="submit">Отправить заявку</button><p class="hint" id="bookingStatus"></p></form></div></section>
+<section class="page" id="delivery"><div class="wrap page-intro"><div class="eyebrow">Любимые блюда — к вам</div><h1 class="page-title">Заказ на сайте</h1><p>Выберите блюда, а в корзине укажите доставку или самовывоз. Оплатить заказ можно наличными или картой при получении.</p></div><div class="wrap section" style="padding-top:10px"><div class="eyebrow">Выберите блюда</div><div class="filters" id="filters" style="margin-top:14px"></div><div class="food-grid" id="menuGrid" style="margin-bottom:34px"></div><div class="order-choices" style="margin-top:24px"><a class="btn" href="#cart">Перейти в корзину →</a><a class="btn outline" href="https://imakosh.uds.app/c" target="_blank" rel="noopener">Заказать в приложении UDS ↗</a></div></div></section>
+<section class="page" id="cart"><div class="wrap page-intro"><div class="eyebrow">Ваш заказ</div><h1 class="page-title">Корзина</h1><p>Проверьте состав заказа и выберите, как его получить и оплатить.</p></div><div class="wrap section" style="padding-top:10px"><div class="delivery-layout"><div class="cart-panel"><h2 style="font:30px Georgia,serif;margin:0">Ваша корзина</h2><div id="cartLines"></div><div class="cart-total"><span>Сумма блюд</span><b id="cartSubtotal">0 ₽</b></div><div class="cart-total" id="cartDiscountRow"><span id="cartDiscountLabel">Скидка</span><b id="cartDiscount">0 ₽</b></div><div class="cart-total" id="deliveryFeeRow"><span>Доставка</span><b id="deliveryFee">0 ₽</b></div><p class="hint" id="deliveryHint">Бесплатно при заказе от 800 ₽</p><div class="cart-total"><span>Итого</span><b id="cartTotal">0 ₽</b></div><div class="loyalty-box"><b>Бонусная программа «Макошь»</b><p class="hint">Выберите один вариант. Скидка и списание баллов одновременно не применяются. Кешбэк начисляется за блюда после скидки, если баллы не списывались.</p><div class="reward-mode" id="rewardMode" hidden><label id="rewardDiscountOption"><input type="radio" name="rewardMode" value="discount"><span>Скидка <b id="rewardDiscountRate">7%</b></span></label><label id="rewardPointsOption"><input type="radio" name="rewardMode" value="points"><span>Оплатить баллами</span></label></div><div class="cart-total"><span>Кешбэк после завершения заказа</span><b id="cashbackPoints">0 баллов</b></div><div class="hint" id="loyaltyInfo">Войдите в профиль, чтобы использовать баллы.</div><label class="field" id="redeemPointsField" style="margin:12px 0" hidden><span>Списать баллы</span><input id="redeemPoints" type="number" min="0" step="1" value="0" inputmode="numeric" disabled></label><div class="cart-total" id="pointsDiscountRow" hidden><span>Скидка баллами</span><b id="pointsDiscount">0 ₽</b></div><div class="cart-total"><span>К оплате</span><b id="payableTotal">0 ₽</b></div></div><div class="order-choices"><a class="btn outline" href="https://imakosh.uds.app/c" target="_blank" rel="noopener">Заказать в приложении UDS ↗</a></div></div><form class="form-card" id="deliveryForm">
+  <h2>Оформление заказа</h2>
+  <fieldset class="checkout-group">
+    <legend>Как получите заказ?</legend>
+    <div class="checkout-options">
+      <label><input type="radio" name="deliveryType" value="delivery" checked required><span>Доставка</span></label>
+      <label><input type="radio" name="deliveryType" value="pickup"><span>Самовывоз</span></label>
+    </div>
+  </fieldset>
+  <div class="field" id="deliveryAddress">
+    <label for="orderAddress">Адрес доставки</label>
+    <input id="orderAddress" name="address" required maxlength="300" autocomplete="street-address" placeholder="Улица, дом, квартира">
+  </div>
+  <div id="pickupInfo" hidden aria-live="polite">
+    <strong>Заберите заказ в кафе «Макошь»</strong>
+    <span id="pickupAddress">г. Зерноград, ул. Карла Маркса, 21</span>
+    <span id="pickupHours"></span>
+  </div>
+  <fieldset class="checkout-group">
+    <legend>Оплата при получении</legend>
+    <div class="checkout-options">
+      <label><input type="radio" name="paymentMethod" value="card" checked required><span>Картой</span></label>
+      <label><input type="radio" name="paymentMethod" value="cash"><span>Наличными</span></label>
+    </div>
+  </fieldset>
+  <div class="field">
+    <label for="orderName">Имя</label>
+    <input id="orderName" name="name" required autocomplete="name" placeholder="Как к вам обращаться">
+  </div>
+  <div class="field">
+    <label for="orderPhone">Телефон</label>
+    <input id="orderPhone" name="phone" type="tel" value="+7" required placeholder="+7 900 000-00-00" autocomplete="tel" inputmode="tel">
+  </div>
+  <div class="field">
+    <label for="orderComment">Комментарий к заказу</label>
+    <textarea id="orderComment" name="comment" maxlength="500" placeholder="Подъезд, этаж или пожелания"></textarea>
+  </div>
+  <button class="btn" type="submit">Оформить заказ →</button>
+  <p class="hint">Статус заказа можно посмотреть в профиле.</p>
+</form>
+</div></div></section>
+
+
+
+<section class="page" id="adminOrders">
+  <div class="wrap page-intro">
+    <div class="eyebrow">Панель администратора</div>
+    <h1 class="page-title">Заказы</h1>
+    <p><a class="btn dark" href="#adminDashboard">Дашборд</a></p>
+    <div id="adminOrdersList" class="orders-board"><p class="empty">Загрузка заказов…</p></div>
+  </div>
+</section>
+
+<section class="page" id="adminDashboard"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Дашборд</h1><div id="dashboardOrders" class="orders-board"></div><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminStatistics"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Статистика</h1><p class="hint">Раздел статистики будет наполнен отдельно.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminOperations"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Операции</h1><p class="hint">Журнал и управление операциями.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminFeedback"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Обратная связь</h1><p class="hint">Обращения и отзывы клиентов.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminRewards"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Баллы и кешбек</h1><div id="rewardSettings"></div><a class="btn dark" href="#profile">← Панель управления</a></div></section><section class="page" id="adminEmployees"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Сотрудники</h1><p class="hint">Управление сотрудниками.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminTraffic"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Источники трафика</h1><p class="hint">Аналитика источников переходов.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminSecurity"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Безопасность</h1><p class="hint">Настройки безопасности аккаунта.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminPromotion"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Продвижение</h1><p class="hint">Инструменты продвижения.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminAI"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Макошь ИИ</h1><div id="greetingStudio"></div></div></section><section class="page" id="adminExtensions"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Расширения</h1><p class="hint">Подключение дополнительных модулей.</p><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminSettings"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Настройки</h1><p class="hint">Во время паузы посетители смогут заказать через UDS. Возобновить работу можно в отдельной админке.</p><button class="btn" id="pauseSite" type="button">Приостановить работу сайта</button> <a class="btn dark" href="/admin/#adminSettings">Открыть админку →</a><p><a class="btn dark" href="#profile">← Панель управления</a></p></div></section><section class="page" id="adminClients"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Клиенты</h1><div id="adminUsersBoxPage" class="admin-box"></div></div></section>
+<section class="page" id="adminProducts"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Товары и услуги</h1><div id="adminMenuBoxPage" class="admin-box"></div></div></section>
+<section class="page" id="adminNews"><div class="wrap page-intro"><div class="eyebrow">Панель администратора</div><h1 class="page-title">Новости</h1><div id="adminNewsBoxPage" class="admin-box"></div></div></section>
+<section class="page" id="adminUser">
+  <div class="wrap page-intro">
+    <div class="eyebrow">Только для администратора</div>
+    <p><a href="#profile" class="btn dark sm" style="display:inline-flex;margin-bottom:12px">← Назад к списку</a></p>
+    <div id="adminUserContent"><p class="empty">Загрузка…</p></div>
+  </div>
+</section>
+
+<section class="page" id="news">
+  <div class="wrap page-intro">
+    <div class="eyebrow">Актуально</div>
+    <h1 class="page-title">Новости кафе</h1>
+    <p class="hint">Анонсы новых блюд, акции и важные сообщения от «Макошь».</p>
+    <div id="newsList" class="news-list"><p class="empty">Загрузка новостей…</p></div>
+  </div>
+</section>
+
+<section class="page" id="support"><div class="wrap page-intro"><div class="eyebrow">Помощь гостям</div><h1 class="page-title" id="supportPageTitle">Тех. поддержка</h1><p id="supportPageIntro">Напишите нам — администратор ответит в этом разделе.</p></div><div class="wrap section" style="padding-top:10px"><div class="profile-panel" id="messageCenter"><div id="messageCenterContent"><p class="hint">Загрузка…</p></div></div></div></section><section class="page" id="profile"><div class="wrap page-intro"><div class="eyebrow">Ваши бонусы и покупки</div><h1 class="page-title">Личный кабинет</h1><p>Войдите или зарегистрируйтесь, чтобы посмотреть профиль и историю заказов.</p></div><div class="wrap section" style="padding-top:10px"><div id="profileContent"></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><a class="logo" href="#home"><span class="logo-mark">М</span><span>Макошь<small>КАФЕ · ЗЕРНОГРАД</small></span></a><div class="footer-links"><a href="#home">Главная</a><a href="#reviews">Отзывы</a><a href="#booking">Бронирование</a><a href="#delivery">Заказать</a><a href="#news">Новости</a><a href="#cart">Корзина</a></div><div class="footer-note">Зерноград, ул. Карла Маркса, 21<br>Ежедневно · 10:00–22:00<br><a href="tel:+79996948388">+7 (999) 694-83-88</a></div><div class="footer-note"><a href="https://imakosh.uds.app/" target="_blank" rel="noopener">Официальный каталог UDS ↗</a><br>© 2026 «Макошь»</div></div></footer>
+<div class="modal-bg" id="authModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <button class="close" id="authClose" aria-label="Закрыть">×</button>
+  <h2 id="authTitle">Создать аккаунт</h2>
+  <p class="hint" id="authHint"></p>
+  <div class="tabs"><button class="tab active" id="regTab">Регистрация</button><button class="tab" id="loginTab">Вход</button></div>
+  <form id="authForm">
+    <div class="field" id="nameWrap"><label for="authName">Имя</label><input id="authName" maxlength="100" placeholder="Ваше имя" autocomplete="name"></div>
+    <div class="field" id="phoneWrap"><label for="authPhone">Телефон</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="7[0-9]{10}" placeholder="79996996456" autocomplete="tel" aria-describedby="authPhoneHint"><small class="hint" id="authPhoneHint">Ровно 11 цифр, начиная с 7. Например: 79996996456</small></div>
+    <div class="field"><label id="loginLabel" for="authEmail">Электронная почта</label><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
+    <div class="field" id="birthDateWrap"><label for="authBirthDate">Дата рождения</label><input id="authBirthDate" type="date" autocomplete="bday"></div>
+    <div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" minlength="6" maxlength="200" required placeholder="Минимум 6 символов" autocomplete="new-password"></div>
+    <button class="btn" id="authSubmit" type="submit">Зарегистрироваться</button>
+  </form>
+  <button type="button" class="auth-link" id="forgotPassword">Забыли пароль?</button>
+  <p class="hint" id="authNote"></p>
+</div></div>
+<div class="modal-bg" id="passwordResetModal"><div class="modal"><button class="close" id="passwordResetClose">×</button><h2>Восстановление пароля</h2><p class="hint">Ссылка для восстановления действует 30 минут.</p><form id="passwordRequestForm"><div class="field"><label>E-mail</label><input id="resetEmail" type="email" required placeholder="name@gmail.com" autocomplete="email"></div><button class="btn" type="submit">Отправить ссылку</button><p class="hint" id="resetRequestStatus" aria-live="polite"></p></form><form id="passwordChangeForm" hidden><input id="resetToken" type="hidden"><div class="field"><label>Новый пароль</label><input id="resetNewPassword" type="password" minlength="6" maxlength="200" required autocomplete="new-password" placeholder="Минимум 6 символов"></div><button class="btn" type="submit">Сохранить пароль</button><p class="hint" id="resetChangeStatus" aria-live="polite"></p></form></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/rewards.js"></script>
+<script src="/greetings.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+<script>
+let products=[];
+// Корзина живёт только в памяти текущей загрузки страницы.
+// Владелец корзины — активный аккаунт; после перезагрузки она намеренно пуста.
+let cart=[], cartOwnerId=(user()?.id || null), activeCat=null, register=true;
+function currentCartOwner(){const u=user();return u&&u.id?String(u.id):null}
+function ensureCartOwner(){const owner=currentCartOwner();if(owner!==cartOwnerId){cart=[];cartOwnerId=owner;const redeem=$("redeemPoints");if(redeem)redeem.value=0;renderCart();}}
+
+if(window.maplibregl && document.getElementById("makoshMap")){const map=new maplibregl.Map({container:"makoshMap",style:"https://tiles.openfreemap.org/styles/liberty",center:[40.3132,46.8476],zoom:15.5,scrollZoom:false,attributionControl:true});map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-left");const popup=new maplibregl.Popup({offset:28,closeButton:false}).setHTML("<strong>Макошь</strong><br>Зерноград, ул. Карла Маркса, 21");new maplibregl.Marker({color:"#c68b45"}).setLngLat([40.312062,46.847891]).setPopup(popup).addTo(map);}
+const $=id=>document.getElementById(id),rub=n=>n.toLocaleString("ru-RU")+" ₽";
+const ordersClosedText="В данный момент заказы не принимаются.";
+let toastTimer;
+function notify(text){
+ const box=$("toast");
+ clearTimeout(toastTimer);
+ box.textContent=text;
+ box.classList.toggle("closed", text===ordersClosedText);
+ box.classList.add("show");
+ toastTimer=setTimeout(()=>box.classList.remove("show"),3000);
+}
+const authMemory={user:null,token:""};
+function authRead(key){try{return localStorage.getItem(key)}catch(_){return key==="makoshUser"?(authMemory.user?JSON.stringify(authMemory.user):null):authMemory.token||null}}
+function authWrite(key,value){try{localStorage.setItem(key,value)}catch(_){if(key==="makoshUser")authMemory.user=JSON.parse(value);else if(key==="makoshToken")authMemory.token=value}}
+function authRemove(key){try{localStorage.removeItem(key)}catch(_){}if(key==="makoshUser")authMemory.user=null;if(key==="makoshToken")authMemory.token=""}
+function user(){try{return JSON.parse(authRead("makoshUser")||"null")}catch(_){return authMemory.user}}
+function updateStoredUser(next){if(!next||!next.id)return;const current=user();if(current?.id&&String(current.id)!==String(next.id))return;authWrite("makoshUser",JSON.stringify({...current,...next}));}
+function prefillCustomerForms(onlyForm){
+ const account=user();
+ if(!account)return;
+ for(const form of onlyForm?[onlyForm]:[$("bookingForm"),$("deliveryForm")]){
+   form.elements.namedItem("name").value=account.name||"";
+   form.elements.namedItem("phone").value=account.phone||"";
+ }
+}
+
+function authToken(){return authRead("makoshToken")||""}
+function authHeaders(json){const h={};if(json)h["Content-Type"]="application/json";const t=authToken();if(t)h["Authorization"]="Bearer "+t;return h}
+async function api(path,opts={}){const res=await fetch(path,{...opts,headers:{...authHeaders(!!opts.body),...(opts.headers||{})}});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||("Ошибка "+res.status));return data}
+const categoryPath="/api/menu-categories";
+let menuSettings=null, categoryWrite=false, menuLoadId=0;
+let categoryUnavailable=false;
+let adminMenuItems=[], adminMenuLoadId=0;
+const categoryOf=p=>String(p.cat??"").trim()||"Другое";
+
+// Сначала сохранённые категории, затем новые по порядку появления в меню.
+function groupMenu(items){
+  const groups=new Map();
+  for(const dish of items){
+    const name=categoryOf(dish);
+    if(!groups.has(name))groups.set(name,{name,stopped:false,dishes:[]});
+    groups.get(name).dishes.push(dish);
+  }
+  const result=[];
+  for(const {name,stopped} of menuSettings?.categories||[]){
+    if(!groups.has(name))continue;
+    result.push({...groups.get(name),stopped});
+    groups.delete(name);
+  }
+  return result.concat([...groups.values()]);
+}
+
+async function categoryRequest(options={}){
+  const response=await fetch(categoryPath,{
+    cache:"no-store",signal:AbortSignal.timeout?.(10000),...options,
+    headers:options.body?authHeaders(true):{}
+  });
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!Number.isSafeInteger(result?.revision)||!Array.isArray(result?.categories)){
+    const err=new Error(result?.error||"Настройки категорий недоступны. Проверьте подключение серверного модуля.");
+    err.status=response.status;
+    throw err;
+  }
+  return result;
+}
+
+function applyCategories(next){
+  if(menuSettings && next.revision<=menuSettings.revision)return;
+  menuSettings=next;
+  renderMenu();
+  renderCategoryPanel();
+}
+async function refreshCategories(){
+  if(categoryWrite)return;
+  const next=await categoryRequest();
+  if(!categoryWrite)applyCategories(next);
+}
+async function loadMenu(){
+  const id=++menuLoadId;
+  const [data]=await Promise.all([
+    api("/api/menu",{cache:"no-store"}),
+    refreshCategories().catch(e=>{
+      // При сбое используем последнее состояние. До подключения модуля оставляем исходное меню.
+      categoryUnavailable=!menuSettings && e.status!==404 && e.status!==200;
+    })
+  ]);
+  if(id!==menuLoadId)return;
+  products=data.items||[];
+  renderMenu();
+}
+function escapeHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function newsImageUrl(value){const raw=String(value||"").trim();if(!raw)return"";if(raw.startsWith("data:image/")||raw.startsWith("/api/")||raw.startsWith("assets/")||raw.startsWith("/assets/"))return raw;try{const u=new URL(raw,location.origin);if(u.origin===location.origin)return u.href;if(["http:","https:"].includes(u.protocol))return "/api/news-image?url="+encodeURIComponent(u.href)}catch(_){ }return""}
+function formatDate(iso){if(!iso)return"";try{return new Date(iso).toLocaleString("ru-RU",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(_){return iso}}
+async function renderNews(){const box=$("newsList");if(!box)return;box.innerHTML="<p class=\"empty\">Загрузка…</p>";try{const data=await api("/api/news");const items=data.items||[];if(!items.length){box.innerHTML="<p class=\"empty\">Пока нет новостей. Скоро здесь появятся анонсы новых блюд и акций.</p>";return}box.innerHTML=items.map(n=>`<article class="news-card">${n.image?`<picture>${n.mobileImage?`<source media="(max-width: 800px)" srcset="${escapeHtml(newsImageUrl(n.mobileImage))}">`:""}<img src="${escapeHtml(newsImageUrl(n.image))}" alt=""></picture>`:""}<h3>${escapeHtml(n.title)}</h3><div class="news-meta">${formatDate(n.createdAt)}${n.author?" · "+escapeHtml(n.author):""}</div><p>${escapeHtml(n.body)}</p></article>`).join("")}catch(e){box.innerHTML="<p class=\"empty\">Не удалось загрузить новости.</p>"}}
+let reviewItems=[],reviewIndex=0;
+const REVIEWS_PER_PAGE=2;
+function paintReviews(){
+ const box=$("reviewList"),pagination=$("reviewPagination");if(!box)return;
+ const total=reviewItems.length;
+ if(!total){box.innerHTML='<article class="review"><blockquote>Пока отзывов нет. Будьте первым, кто поделится впечатлениями!</blockquote></article>';if(pagination)pagination.textContent="";$("reviewPrev").disabled=true;$("reviewNext").disabled=true;return}
+ const lastStart=Math.floor((total-1)/REVIEWS_PER_PAGE)*REVIEWS_PER_PAGE;
+ reviewIndex=Math.max(0,Math.min(reviewIndex,lastStart));
+ const admin=!!(user()&&user().role==="admin");
+ const visible=reviewItems.slice(reviewIndex,reviewIndex+REVIEWS_PER_PAGE);
+ box.innerHTML=visible.map(r=>{const rating=Math.max(1,Math.min(5,Number(r.rating)||5));return `<article class="review" data-user-review="${escapeHtml(r.id)}">${r.image?`<img class="review-photo" src="${escapeHtml(r.image)}" alt="Фотография к отзыву" loading="lazy">`:''}<div class="stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div><blockquote>${escapeHtml(r.body)}</blockquote><small>${escapeHtml(r.name)} · ${formatDate(r.createdAt)}</small>${admin?'<button type="button" class="review-delete" data-delete-review="'+escapeHtml(r.id)+'">Удалить отзыв</button>':''}</article>`}).join("");
+ if(pagination)pagination.textContent=`${reviewIndex+1}–${Math.min(reviewIndex+visible.length,total)} из ${total}`;
+ $("reviewPrev").disabled=total<=REVIEWS_PER_PAGE;$("reviewNext").disabled=total<=REVIEWS_PER_PAGE;
+}
+async function renderReviews(){const box=$("reviewList");if(!box)return;try{const data=await api("/api/reviews");reviewItems=data.items||[];reviewIndex=Math.floor(reviewIndex/REVIEWS_PER_PAGE)*REVIEWS_PER_PAGE;paintReviews()}catch(e){box.innerHTML='<p class="empty">Не удалось загрузить отзывы.</p>';console.warn(e)}}
+async function compressReviewPhoto(file){if(!file)return "";if(!file.type.startsWith("image/"))throw new Error("Выберите файл изображения.");if(file.size>12*1024*1024)throw new Error("Размер фотографии не должен превышать 12 МБ.");const source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Не удалось прочитать фотографию."));reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error("Не удалось открыть фотографию."));image.src=source});const scale=Math.min(1,1400/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL("image/jpeg",.78)}
+async function submitReview(e){e.preventDefault();const form=e.currentTarget,status=$("reviewStatus");const button=form.querySelector('button[type="submit"]');button.disabled=true;if(status)status.textContent="Подготавливаем отзыв…";try{const values=Object.fromEntries(new FormData(form));const file=$("reviewPhoto")?.files?.[0];values.image=await compressReviewPhoto(file);if(status)status.textContent="Отправляем…";await api("/api/reviews",{method:"POST",body:JSON.stringify(values)});form.reset();if(status)status.textContent="Спасибо! Отзыв опубликован.";reviewIndex=0;await renderReviews()}catch(err){if(status)status.textContent=err.message}finally{button.disabled=false}return false}
+$("reviewPrev")?.addEventListener("click",()=>{if(reviewItems.length>REVIEWS_PER_PAGE){reviewIndex=(reviewIndex-REVIEWS_PER_PAGE+reviewItems.length)%reviewItems.length;reviewIndex=Math.floor(reviewIndex/REVIEWS_PER_PAGE)*REVIEWS_PER_PAGE;paintReviews()}});
+$("reviewNext")?.addEventListener("click",()=>{if(reviewItems.length>REVIEWS_PER_PAGE){reviewIndex=(reviewIndex+REVIEWS_PER_PAGE)%reviewItems.length;reviewIndex=Math.floor(reviewIndex/REVIEWS_PER_PAGE)*REVIEWS_PER_PAGE;paintReviews()}});
+$("reviewList")?.addEventListener("click",async e=>{const btn=e.target.closest("[data-delete-review]");if(!btn)return;const id=btn.dataset.deleteReview;if(!confirm("Удалить этот отзыв? Это действие нельзя отменить."))return;btn.disabled=true;try{await api("/api/admin/reviews/"+encodeURIComponent(id),{method:"DELETE"});reviewItems=reviewItems.filter(r=>String(r.id)!==String(id));reviewIndex=Math.floor(reviewIndex/REVIEWS_PER_PAGE)*REVIEWS_PER_PAGE;paintReviews()}catch(err){alert(err.message);btn.disabled=false}});
+
+function renderCards(target,list){
+ $(target).innerHTML=list.map(p=>`<article class="food"><picture class="food-media">
+ ${p.mobileImg ? `<source media="(max-width: 800px)" srcset="${escapeHtml(p.mobileImg)}">` : ""}
+ <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async"></picture>
+ <div class="food-body"><div class="food-meta"><h3>${escapeHtml(p.name)}</h3><span class="tag">${escapeHtml(p.tag)}</span></div><p>${escapeHtml(p.desc)}</p>
+ ${(p.modifiers||[]).map((m,i)=>`<label style="display:block"><input type="checkbox" value="${i}"> ${escapeHtml(m.name)} +${rub(m.price)}</label>`).join("")}
+ <div class="food-foot"><span class="price">${rub(p.price)}</span><button class="plus" aria-label="Добавить ${escapeHtml(p.name)}">+</button></div></div></article>`).join("")
+ $(target).querySelectorAll(".food").forEach((el,i)=>{
+  const p=list[i], selected=()=>Array.from(el.querySelectorAll("input:checked"),input=>p.modifiers[input.value])
+  el.onchange=()=>el.querySelector(".price").textContent=rub(selected().reduce((s,m)=>s+m.price,p.price))
+  el.querySelector(".plus").onclick=()=>add(p,selected())
+ })
+}
+function renderMenu(){
+  if(categoryUnavailable && !menuSettings){
+    $("filters").replaceChildren();
+    $("menuGrid").innerHTML='<div class="empty" style="grid-column:1/-1">Не удалось загрузить меню. Повторяем попытку…</div>';
+    return;
+  }
+  const visible=groupMenu(products).filter(group=>!group.stopped);
+  if(!visible.some(group=>group.name===activeCat))activeCat=null;
+  const filters=$("filters");
+  filters.replaceChildren();
+  if(!visible.length){
+    $("menuGrid").innerHTML='<div class="empty" style="grid-column:1/-1">Пока нет доступных блюд.</div>';
+    return;
+  }
+  const selection=[null,...visible.map(group=>group.name)];
+  selection.forEach(name=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="filter"+(activeCat===name?" active":"");
+    button.setAttribute("aria-pressed",String(activeCat===name));
+    button.textContent=name===null?"Все":name==="Все"?"Все (категория)":name;
+    button.onclick=()=>{activeCat=name;renderMenu()};
+    filters.append(button);
+  });
+  renderCards("menuGrid",visible.filter(g=>activeCat===null||g.name===activeCat).flatMap(g=>g.dishes));
+}
+function add(p,mods){
+ // Гость может собрать корзину. Регистрация нужна только при оформлении заказа.
+ ensureCartOwner()
+ const modifiers=mods.map(m=>m.name),price=mods.reduce((sum,m)=>sum+m.price,p.price)
+ const key=JSON.stringify([p.id,modifiers,price]),line=cart.find(x=>x.key===key)
+ if(line)line.qty++
+ else cart.push({key,id:p.id,modifiers,name:p.name+(mods.length?" + "+modifiers.join(", "):""),price,qty:1,cat:p.cat})
+ saveCart();notify(ordersClosed?ordersClosedText:"Добавлено в корзину")
+}
+function saveCart(){renderCart();}
+function isDrink(x){return /напит|drink|вода|сок|лимонад|кофе|чай/i.test((x.cat||"")+" "+(x.name||""))}
+let shopRates=null, rewardMode="discount";
+function rewardRatesForCart(){
+ const u=user(), defaults=window.MakoshRewards.defaults||{};
+ const source=shopRates || (u?.discountPercent!=null ? u : defaults);
+ return {
+  discountPercent:Math.max(0,Number(source?.discountPercent ?? defaults.discountPercent ?? 7)||0),
+  cashbackPercent:Math.max(0,Number(source?.cashbackPercent ?? defaults.cashbackPercent ?? 0)||0),
+  redemptionPercent:Math.max(0,Number(source?.redemptionPercent ?? u?.redemptionPercent ?? defaults.redemptionPercent ?? 7)||0)
+ };
+}
+function rewardAvailability(eligible,balance,rates){
+ return {discount:eligible>0 && rates.discountPercent>0,points:eligible>0 && balance>0 && rates.redemptionPercent>0};
+}
+function normalizeRewardMode(eligible,balance,rates){
+ const available=rewardAvailability(eligible,balance,rates);
+ if(!available[rewardMode]) rewardMode=available.discount?"discount":available.points?"points":null;
+ if(rewardMode!=="points"){const input=$("redeemPoints");if(input)input.value=0;}
+ return available;
+}
+function cartTotals(){
+ const subtotal=cart.reduce((a,x)=>a+x.price*x.qty,0);
+ const eligible=cart.reduce((a,x)=>a+(isDrink(x)?0:x.price*x.qty),0);
+ const deliveryType=document.querySelector("#deliveryForm input[name=deliveryType]:checked")?.value||"delivery";
+ const deliveryFee=deliveryType==="delivery"&&subtotal<800?100:0;
+ const total=subtotal+deliveryFee;
+ const u=user(),balance=u?Math.max(0,Number(u.points)||0):0;
+ const rates=rewardRatesForCart();
+ const available=normalizeRewardMode(eligible,balance,rates);
+ const calculated=window.MakoshRewards.calculate(eligible,rates,0,rates.redemptionPercent);
+ const max=available.points?Math.min(balance,Math.max(0,Number(calculated.maxRedemption)||0)):0;
+ const input=$("redeemPoints"),requested=input?Math.max(0,Math.floor(Number(input.value)||0)):0;
+ const redeemed=rewardMode==="points"?Math.min(requested,max):0;
+ const discount=rewardMode==="discount"&&available.discount?Math.max(0,Number(calculated.discount)||0):0;
+ return {subtotal,total,eligible,deliveryType,deliveryFee,balance,redemptionPercent:rates.redemptionPercent,cashbackPercent:rates.cashbackPercent,discountPercent:rates.discountPercent,discount,max,redeemed,cashback:redeemed>0?0:Math.max(0,Number(calculated.cashback)||0),payable:total-discount-redeemed,available,rewardMode};
+}
+function renderCart(){
+ ensureCartOwner();
+ let n=cart.reduce((a,x)=>a+x.qty,0);
+ $("cartCount").textContent=n;
+ $("cartLines").innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-line"><span>${escapeHtml(x.name)} × ${x.qty}${isDrink(x)?" · без бонусов":""}</span><b>${rub(x.price*x.qty)}</b><button onclick="removeLine(${i})">×</button></div>`).join(""):"<div class='empty'>Корзина пуста. Добавьте блюда из меню.</div>";
+ const actual=cartTotals(),input=$("redeemPoints"),modeBox=$("rewardMode"),discountOption=$("rewardDiscountOption"),pointsOption=$("rewardPointsOption"),discountRow=$("cartDiscountRow"),pointsRow=$("pointsDiscountRow"),pointsField=$("redeemPointsField");
+ if(input){
+  input.disabled=!user()||actual.rewardMode!=="points"||actual.max===0;
+  input.max=actual.max;
+  if(Number(input.value)>actual.max)input.value=actual.max;
+ }
+ if(modeBox){
+  modeBox.hidden=!actual.available.discount&&!actual.available.points;
+  if(discountOption){discountOption.hidden=!actual.available.discount;discountOption.querySelector("input").checked=actual.rewardMode==="discount";}
+  if(pointsOption){pointsOption.hidden=!actual.available.points;pointsOption.querySelector("input").checked=actual.rewardMode==="points";}
+ }
+ if(pointsField)pointsField.hidden=actual.rewardMode!=="points"||!actual.available.points;
+ if(discountRow)discountRow.hidden=actual.rewardMode!=="discount"||!actual.available.discount;
+ if(pointsRow)pointsRow.hidden=actual.rewardMode!=="points"||!actual.available.points;
+ const discountRate=$("rewardDiscountRate");if(discountRate)discountRate.textContent=actual.discountPercent+"%";
+ $("cartSubtotal").textContent=rub(actual.subtotal);
+ $("deliveryFee").textContent=rub(actual.deliveryFee);
+ $("deliveryHint").textContent=actual.deliveryType==="pickup"?"Самовывоз — бесплатно":actual.deliveryFee?"Доставка 100 ₽ для заказов до 800 ₽":"Бесплатная доставка от 800 ₽";
+ $("cartDiscountLabel").textContent="Скидка на блюда "+actual.discountPercent+"%";
+ $("cartDiscount").textContent="−"+rub(actual.discount);
+ $("cartTotal").textContent=rub(actual.total-actual.discount);
+ $("pointsDiscount").textContent=rub(actual.redeemed);
+ $("payableTotal").textContent=rub(actual.payable);
+ const cashbackNode=$("cashbackPoints");if(cashbackNode)cashbackNode.textContent=actual.cashback+" баллов";
+ $("loyaltyInfo").textContent=user()?`Кешбэк ${actual.cashbackPercent}% · списание до ${actual.max} баллов из ${actual.balance}.` :"Войдите в профиль, чтобы использовать баллы.";
+}
+function chooseRewardMode(mode){
+ const next=mode==="points"?"points":"discount";
+ const t=cartTotals();
+ if(!t.available[next])return;
+ rewardMode=next;
+ if(rewardMode!=="points")$("redeemPoints").value=0;
+ renderCart();
+}
+function removeLine(index){cart.splice(index,1);saveCart()}
+$("redeemPoints").addEventListener("input",()=>{let t=cartTotals();if(Number($("redeemPoints").value)>t.max)$("redeemPoints").value=t.max;renderCart()});
+document.querySelectorAll('input[name="rewardMode"]').forEach(input=>input.addEventListener("change",()=>chooseRewardMode(input.value)));
+async function refreshCartLoyalty(){
+ const u=user();
+ if(!u||!authToken())return;
+ try{
+  const data=await api("/api/orders/me");
+  if(user()?.id!==u.id)return;
+  if(data.user){
+   shopRates={discountPercent:data.user.discountPercent,cashbackPercent:data.user.cashbackPercent,redemptionPercent:data.user.redemptionPercent};
+   updateStoredUser(data.user);
+   renderCart();
+  }
+ }catch(_){/* Корзина продолжает работать с последними сохранёнными данными. */}
+}
+function openRewards(){
+ const root=document.createElement("div");
+ $("rewardSettings").replaceChildren(root);
+ window.MakoshRewards.mount(root,(body,rev)=>api("/api/admin/reward-rates",{
+  method:body?"POST":"GET",headers:rev?{"If-Match":'"'+rev+'"'}:{},body:body?JSON.stringify(body):undefined
+ }));
+}
+function openGreetings(){
+ const container=$("greetingStudio");
+ const root=document.createElement("div");
+ container.replaceChildren(root);
+ window.mountGreetings(root,(path,body,rev)=>api("/api/admin/"+path,{
+  method:body?"POST":"GET",headers:rev?{"If-Match":'"'+rev+'"'}:{},body:body?JSON.stringify(body):undefined
+ }));
+}
+function showGiftBalance(u){
+ const box=$("giftBalance");
+ if(!box)return;
+ box.textContent="";
+ for(const gift of u.expiringGifts||[]){
+  const p=document.createElement("p");
+  p.className="hint";
+  p.textContent="Подарочные баллы — "+gift.points+". Действуют до "+new Date(gift.expires).toLocaleString("ru-RU",{timeZone:"Europe/Moscow",dateStyle:"short",timeStyle:"short"})+" МСК.";
+  box.append(p);
+ }
+ if($("accountPoints"))$("accountPoints").textContent=String(u.points||0);
+}
+setInterval(()=>{
+ if(document.hidden||!authToken())return;
+ if(location.hash==="#cart")refreshCartLoyalty();
+},30000);
+function routeHeaderAuthState(){const u=user();const b=$("profileShortcut");if(b)b.textContent=u?"Мой профиль":"Зарегистрироваться";const m=$("registerMobileLink");if(m){m.hidden=false;m.textContent=u?"Мой профиль":"Зарегистрироваться";m.setAttribute("aria-label",u?"Открыть мой профиль":"Зарегистрироваться")}}
+function route(){let raw=location.hash.slice(1)||"home";const resetMatch=raw.match(/^reset\/(.+)$/);if(resetMatch){openPasswordReset(decodeURIComponent(resetMatch[1]));raw="home"}let id=raw.split("/")[0];const adminUserMatch=raw.match(/^adminUser\/(.+)$/);if(adminUserMatch)id="adminUser";const adminRoutes=["adminDashboard","adminStatistics","adminOperations","adminClients","adminFeedback","adminProducts","adminNews","adminRewards","adminEmployees","adminTraffic","adminSecurity","adminPromotion","adminAI","adminExtensions","adminSettings"];if(!["home","reviews","booking","delivery","cart","profile","news","support","adminUser","adminOrders",...adminRoutes].includes(id))id="home";const u=user();const isAdmin=!!(u&&u.role==="admin");const profileShortcut=$("profileShortcut");if(profileShortcut)profileShortcut.textContent=u?"Мой профиль":"Зарегистрироваться";const mobileRegister=$("registerMobileLink");if(mobileRegister){mobileRegister.hidden=false;mobileRegister.textContent=u?"Мой профиль":"Зарегистрироваться";}["supportNavLink","supportMobileLink"].forEach(k=>{const a=$(k);if(a){a.hidden=!isAdmin;a.textContent="Сообщения"}});const supportFloat=$("supportFloat");if(supportFloat)supportFloat.hidden=isAdmin;if(id==="support"&&!u){openAuth(false);location.hash="profile";return}if((id==="adminUser"||id==="adminOrders"||adminRoutes.includes(id))&&(!u||u.role!=="admin")){location.hash="profile";return}document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));$("nav").classList.remove("open");$("hamb").setAttribute("aria-expanded","false");if(id==="adminAI")openGreetings();if(id==="adminRewards")openRewards();if(id==="profile")renderProfile();if(id==="reviews")renderReviews();if(id==="support"){ $("supportPageTitle").textContent=u&&u.role==="admin"?"Сообщения":"Тех. поддержка";$("supportPageIntro").textContent=u&&u.role==="admin"?"Обращения покупателей и ответы в личных диалогах.":"Напишите нам — администратор ответит в этом разделе.";loadMessageCenter()}if(id==="delivery"){renderMenu();if(menuLoadId)refreshCategories().catch(()=>{})}if(id==="news"){renderNews()}if(id==="cart"){syncCheckout();renderCart();refreshCartLoyalty()}if(id==="adminUser"&&adminUserMatch){renderAdminUserPage(decodeURIComponent(adminUserMatch[1]))}if(id==="adminOrders"||id==="adminDashboard"){startOrdersPolling()}else{stopOrdersPolling()}if(id==="adminClients")loadAdminUsers();if(id==="adminProducts")loadAdminMenu();if(id==="adminNews")loadAdminNews();if(raw==="loyalty")$("loyalty").scrollIntoView();else window.scrollTo(0,0);checkNewNews()}
+function openAuth(isRegister=true){
+ register=isRegister;
+ document.body.classList.add("auth-open");
+ $("authModal").classList.add("open");
+ $("regTab").classList.toggle("active",register);
+ $("loginTab").classList.toggle("active",!register);
+ for(const id of ["nameWrap","phoneWrap","birthDateWrap"]){
+   $(id).style.display=register?"grid":"none";
+   $(id).querySelector("input").disabled=!register;
+ }
+ $("authName").required=$("authBirthDate").required=register;
+ const login=$("authEmail");
+ if(register && login.value && !login.value.includes("@")){
+   $("authPhone").value=login.value;
+   login.value="";
+ }else if(!register && !login.value)login.value=$("authPhone").value;
+ login.type=register?"email":"text";
+ login.required=!register;
+ login.autocomplete=register?"email":"username";
+ login.placeholder=register?"name@example.com":"+7 900 000-00-00 или name@example.com";
+ $("loginLabel").textContent=register?"Электронная почта":"Телефон или электронная почта";
+ $("authTitle").textContent=register?"Создать аккаунт":"С возвращением";
+ $("authHint").textContent=register?"Укажите телефон или почту. Можно заполнить оба поля.":"Введите телефон или почту и пароль.";
+ $("authNote").textContent=register?"Телефон пригодится для заказов и бронирования, почта — для восстановления пароля. Дату рождения изменить нельзя.":"Восстановить пароль можно через почту, указанную при регистрации.";
+ $("forgotPassword").style.display=register?"none":"block";
+ $("authSubmit").textContent=register?"Зарегистрироваться":"Войти";
+ $("authPassword").autocomplete=register?"new-password":"current-password";
+ $("authPassword").value="";
+}
+const authPhoneInput=$("authPhone");
+authPhoneInput.addEventListener("input",()=>{
+  let digits=authPhoneInput.value.replace(/\D/g,"").slice(0,11);
+  if(digits && digits[0]!=="7") digits="7"+digits.slice(1);
+  authPhoneInput.value=digits;
+  authPhoneInput.setCustomValidity(digits.length===11 && digits[0]==="7" ? "" : "Введите ровно 11 цифр, начиная с 7.");
+});
+authPhoneInput.addEventListener("paste",event=>{
+  event.preventDefault();
+  const pasted=(event.clipboardData||window.clipboardData).getData("text");
+  let digits=pasted.replace(/\D/g,"");
+  if(digits.startsWith("8") && digits.length===11)digits="7"+digits.slice(1);
+  if(digits.startsWith("+7") && digits.length===11)digits="7"+digits.slice(1);
+  authPhoneInput.value=(digits.startsWith("7")?digits:"7"+digits).slice(0,11);
+  authPhoneInput.dispatchEvent(new Event("input",{bubbles:true}));
+});
+function openPasswordReset(token=""){document.body.classList.add("auth-open");$("passwordResetModal").classList.add("open");const request=$("passwordRequestForm"),change=$("passwordChangeForm");request.hidden=!!token;change.hidden=!token;if(token){$("resetToken").value=token;$("resetNewPassword").focus()}else{$("resetEmail").focus()}}
+function renderProfile(){let u=user(),orders=[];if(!u){$("profileContent").innerHTML=`<div class="profile-panel"><h2 style="font:30px Georgia,serif">Войдите в личный кабинет</h2><p class="hint">После завершения заказа вы получите кешбэк баллами, если не списывали их при оплате. Зарегистрируйтесь или войдите, чтобы видеть баланс и использовать его в корзине.</p><button class="btn" onclick="openAuth(true)">Создать аккаунт</button> <button class="btn dark" onclick="openAuth(false)">Войти</button> <a class="btn outline" href="https://imakosh.uds.app/" target="_blank" rel="noopener">Бонусы UDS</a></div>`;return}
+const adminBadge=u.role==="admin"?'<span class="badge-admin">ADMIN</span>':"";
+let html=`<div class="profile-panel"><div class="eyebrow">Ваш аккаунт</div><h2 style="font:34px Georgia,serif">${escapeHtml(u.name)}${adminBadge}</h2><p class="hint">${[u.email,u.phone].filter(Boolean).map(escapeHtml).join(" · ")}${u.birthDate?" · Дата рождения: "+escapeHtml(u.birthDate):""}</p><div class="balance"><span id="accountPoints">${Number(u.points)||0}</span> <span style="font:14px Arial">баллов</span></div><div id="giftBalance"></div><p class="hint">Баллы можно потратить в корзине. При списании баллов кешбэк за заказ не начисляется.</p><a class="btn" href="https://imakosh.uds.app/" target="_blank" rel="noopener">Открыть UDS →</a> <button class="btn dark" onclick="logout()">Выйти</button></div><section id="publicLoyalty" class="profile-panel" aria-label="Сертификаты и статусы" hidden></section><div id="recentOrders" class="profile-panel"><h2 style="font:29px Georgia,serif">Недавние заказы</h2>${orders.length?orders.slice().reverse().map(o=>`<div class="order-row"><span><b>${escapeHtml(o.date)}</b><br><span style="color:#a8957e">${escapeHtml(o.items)}<br><strong style="color:#26372c">${escapeHtml(orderSummary(o))}</strong><br>${o.pickupAddress?escapeHtml(o.pickupAddress)+"<br>":""}${o.redeemedPoints?"Списано: "+o.redeemedPoints+" баллов · ":""}К оплате: ${rub(o.payable??o.total)}</span></span><b>${rub(o.payable??o.total)}</b></div>`).join(""):"<p class='empty'>Здесь появятся ваши заказы.</p>"}</div>`;
+if(u.panelUrl&&["admin","editor","operator"].includes(u.role))html+='<div class="profile-panel"><a class="btn" target="_blank" rel="noopener" id="staffPanel">Открыть отдельную панель управления ↗</a></div>';
+if(u.role==="admin"){html+=`<div class="profile-panel admin-panel"><div class="eyebrow">Панель администратора</div><h2 style="font:29px Georgia,serif">Управление сайтом</h2><nav class="uds-admin-nav" aria-label="Разделы администратора">
+<a href="#adminDashboard">Дашборд</a><a href="#adminStatistics">Статистика</a><a href="#adminOperations">Операции</a><a href="#adminClients">Клиенты</a><a href="#adminOrders">Заказы</a><a href="#support">Сообщения</a><a href="#adminProducts">Товары и услуги</a><a href="#adminNews">Новости</a><a href="#adminRewards">Баллы и кешбек</a><a href="#adminSecurity">Безопасность</a><a href="#adminAI">Макошь ИИ</a><a href="#adminExtensions">Расширения</a><a href="#adminSettings">Настройки</a>
+</nav><div class="admin-tabs"><button type="button" class="active" data-admin-tab="menu" onclick="switchAdminTab(this)">Меню</button><button type="button" data-admin-tab="news" onclick="switchAdminTab(this)">Новости</button><button type="button" data-admin-tab="users" onclick="switchAdminTab(this)">Пользователи</button></div><p style="margin:12px 0 0"><a class="btn" href="#support">Сообщения →</a> <a class="btn" href="#adminOrders">Открыть заказы: Новые / В работе / В доставке →</a></p><div id="adminMenuBox" class="admin-box"></div><div id="adminNewsBox" class="admin-box" style="display:none"></div><div id="adminUsersBox" class="admin-box" style="display:none"></div></div>`}
+if(u.role==="user")html+='<div id="subscriptionBox" class="profile-panel" hidden></div>';
+$("profileContent").innerHTML=html;subscriptionPanel();if($("staffPanel"))$("staffPanel").href=u.panelUrl;if(u.role==="admin"){loadAdminMenu();loadAdminNews();loadAdminUsers()}refreshProfileOrders();
+}
+function switchAdminTab(btn){document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.toggle("active",b===btn));const tab=btn.getAttribute("data-admin-tab");$("adminMenuBox").style.display=tab==="menu"?"":"none";$("adminNewsBox").style.display=tab==="news"?"":"none";$("adminUsersBox").style.display=tab==="users"?"":"none"}
+
+function renderPublicLoyalty(loyalty){
+ const box=$("publicLoyalty");
+ if(!box)return;
+ const items=Array.isArray(loyalty?.certificates)?loyalty.certificates:[];
+ if(!items.length){
+  box.hidden=true;
+  box.replaceChildren();
+  return;
+ }
+ const number=value=>(Number(value)||0).toLocaleString("ru-RU");
+ function conditionText(condition){
+  const label={purchase_sum:"Сумма покупок",orders_count:"Количество заказов",points:"Баллы"}[condition.type];
+  const op={gte:"≥",gt:">",lte:"≤",lt:"<"}[condition.operator];
+  return escapeHtml(label+" "+op+" "+number(condition.value)+(condition.type==="purchase_sum"?" ₽":""));
+ }
+ const active=items.find(item=>item.id===loyalty.currentId);
+ const ordered=active?[active,...items.filter(item=>item!==active)]:items;
+ const cards=ordered.map(item=>{
+  const current=item===active;
+  const status=current?"Текущий статус":item.achieved?"Получен":item.id===loyalty.nextId?"Следующий уровень":"Пока не получен";
+  const progress=Math.max(0,Math.min(100,Math.floor((Number(item.progress)||0)*100)));
+  const conditions=(item.conditions||[]).map(conditionText).join(" или ");
+  return `<article class="public-certificate${current?" active":""}">
+   <div class="certificate-title"><strong>${escapeHtml(item.name)}</strong><span>${status}</span></div>
+   <p>Скидка ${number(item.discountPercent)}% · Кешбэк ${number(item.cashbackPercent)}% · Списание до ${number(item.redemptionPercent)}%</p>
+   ${!current&&!item.achieved&&conditions?`<p class="certificate-conditions">${conditions}</p>
+   <progress aria-label="Прогресс до получения сертификата" value="${progress}" max="100">${progress}%</progress>`:""}
+  </article>`;
+ }).join("");
+ box.innerHTML='<h2>Сертификаты и статусы</h2>'+cards;
+ box.hidden=false;
+}
+async function refreshProfileOrders(){const u=user();if(!u||!authToken())return;try{const data=await api("/api/orders/me");if(user()?.id!==u.id)return;if(data.user){updateStoredUser(data.user);showGiftBalance(data.user)}renderPublicLoyalty(data.loyalty);const orders=data.orders||[];if(!orders.length)return;const local=orders.map(o=>({id:o.id,date:formatDate(o.date||o.createdAt),items:o.items,total:o.total,redeemedPoints:o.redeemedPoints,payable:o.payable,address:o.address,deliveryType:o.deliveryType,pickupAddress:o.pickupAddress,paymentMethod:o.paymentMethod,paymentType:o.paymentType,status:statusLabel(o.status),statusRaw:o.status}));try{localStorage.setItem("makoshOrders",JSON.stringify(local))}catch(_){}const panel=$("recentOrders");if(!panel)return;panel.innerHTML=`<h2 style="font:29px Georgia,serif">Недавние заказы</h2>${local.length?local.map(o=>{const canCancel=["новый","в работе"].includes(String(o.status||""))||["new","pending","in_progress","confirmed"].includes(String(o.statusRaw||""));const cancelBtn=canCancel&&o.id?`<br><button class="btn sm dark" type="button" onclick='cancelMyOrder(${JSON.stringify(String(o.id))})'>Отменить заказ</button>`:"";return `<div class="order-row"><span><b>${escapeHtml(o.date)}</b><br><span style="color:#a8957e">${escapeHtml(o.items)}<br><strong style="color:#26372c">${escapeHtml(orderSummary(o))}</strong><br>${o.pickupAddress?escapeHtml(o.pickupAddress)+"<br>":""}${o.redeemedPoints?"Списано: "+o.redeemedPoints+" баллов · ":""}К оплате: ${rub(o.payable??o.total)} · <span class="order-status-pill ${escapeHtml(o.statusRaw||"")}">${escapeHtml(o.status||"")}</span></span>${cancelBtn}</span><b>${rub(o.payable??o.total)}</b></div>`}).join(""):"<p class='empty'>Здесь появятся заказы.</p>"}`}catch(e){console.warn(e)}}
+async function cancelMyOrder(orderId){if(!orderId)return;if(!confirm("Отменить этот заказ?"))return;try{const result=await api("/api/orders/cancel",{method:"POST",body:JSON.stringify({orderId})});if(result.user)updateStoredUser(result.user);notify("Заказ отменён");await refreshProfileOrders();if(typeof loadAdminOrdersPage==="function"&&location.hash==="#adminOrders")loadAdminOrdersPage()}catch(err){notify(err.message||"Не удалось отменить")}}
+
+function currentMenuBox(){
+  if(user()?.role!=="admin")return null;
+  if(location.hash==="#adminProducts")return $("adminMenuBoxPage");
+  if(location.hash==="#profile")return $("adminMenuBox");
+  return null;
+}
+function renderCategoryPanel(message="",error=false,focusName=null,action=""){
+  const host=currentMenuBox()?.querySelector(".menu-categories");
+  if(!host)return;
+  const previousError=host.querySelector(".category-status.error");
+  if(!message && previousError && previousError.dataset.saveError){
+    message=previousError.textContent;
+    error=true;
+  }
+  const groups=groupMenu(adminMenuItems);
+  host.innerHTML=`<h3>Категории меню</h3>
+    <p class="category-note">Порядок такой же, как на сайте. «В стоп» скрывает категорию и все её блюда. Изменения сохраняются сразу.</p>
+    <div class="category-list"></div>
+    <div class="category-status" role="status" aria-live="polite"></div>`;
+  const list=host.querySelector(".category-list");
+  if(!groups.length)list.textContent="Добавьте первое блюдо, чтобы появилась категория.";
+  let focusTarget=null;
+  groups.forEach(({name,stopped,dishes},index)=>{
+    const row=document.createElement("div");
+    row.className="category-row";
+    row.innerHTML=`<div class="category-info"><span class="category-pos">${index+1}</span>
+      <b>${escapeHtml(name)}</b><span class="category-count" title="Блюд в категории">${dishes.length}</span>
+      ${stopped?'<span class="category-stop">В стопе</span>':""}</div>
+      <div class="category-actions" role="group">
+        <button type="button" data-action="up" ${index===0?"disabled":""}>↑ Выше</button>
+        <button type="button" data-action="down" ${index===groups.length-1?"disabled":""}>↓ Ниже</button>
+        <button type="button" data-action="toggle" class="${stopped?"resume":"stop"}-action">${stopped?"Вернуть":"В стоп"}</button>
+      </div>`;
+    row.querySelector(".category-actions").setAttribute("aria-label",name);
+    row.querySelectorAll("button").forEach(button=>{
+      if(!menuSettings||categoryWrite)button.disabled=true;
+      button.onclick=()=>changeCategory(name,button.dataset.action);
+    });
+    if(name===focusName)focusTarget=row.querySelector('button[data-action="'+action+'"]:enabled')||row.querySelector("button:enabled");
+    list.append(row);
+  });
+  const status=host.querySelector(".category-status");
+  if(error&&menuSettings)status.dataset.saveError="true";
+  status.classList.toggle("error",error||!menuSettings);
+  status.textContent=message||(!menuSettings?"Серверные настройки категорий недоступны. ":"");
+  if(!menuSettings){
+    const retry=document.createElement("button");
+    retry.type="button";
+    retry.textContent="Повторить";
+    retry.onclick=()=>refreshCategories().catch(e=>renderCategoryPanel(e.message,true));
+    status.append(retry);
+  }
+  if(focusTarget){
+    focusTarget.focus({preventScroll:true});
+    focusTarget.closest(".category-row").scrollIntoView({block:"nearest"});
+  }
+}
+async function changeCategory(name,action){
+  const box=currentMenuBox();
+  if(!box||categoryWrite||!menuSettings)return;
+  const categories=groupMenu(adminMenuItems).map(({name,stopped})=>({name,stopped}));
+  const index=categories.findIndex(c=>c.name===name);
+  if(index<0)return;
+  let message="Порядок категорий сохранён";
+  if(action==="toggle"){
+    const category=categories[index];
+    category.stopped=!category.stopped;
+    message=category.stopped?`«${name}» в стопе`:`«${name}» снова в меню`;
+  }else{
+    const to=index+(action==="up"?-1:1);
+    if(!categories[to])return;
+    [categories[index],categories[to]]=[categories[to],categories[index]];
+  }
+  categoryWrite=true;
+  renderCategoryPanel("Сохраняем…");
+  let error=false;
+  try{
+    const next=await categoryRequest({method:"POST",body:JSON.stringify({revision:menuSettings.revision,categories})});
+    applyCategories(next);
+  }catch(e){
+    error=true;
+    message=e.status?e.message:"Не удалось подтвердить сохранение. Проверьте подключение и обновите страницу.";
+    if(e.status===409){
+      await loadAdminMenu(true);
+    }
+  }finally{
+    categoryWrite=false;
+    renderCategoryPanel(message,error,name,action);
+    notify(message);
+  }
+}
+async function loadAdminMenu(preserveForm=false){
+  const box=currentMenuBox();
+  if(!box)return;
+  const requestId=++adminMenuLoadId;
+  // Не оставляем второй экземпляр формы с такими же id в скрытом профиле.
+  const other=$(box.id==="adminMenuBoxPage"?"adminMenuBox":"adminMenuBoxPage");
+  other?.replaceChildren();
+  if(!preserveForm)box.innerHTML="<p class='hint'>Загрузка меню…</p>";
+  try{
+    const [data,settings]=await Promise.all([
+      api("/api/admin/menu",{cache:"no-store"}),
+      categoryRequest().catch(()=>null)
+    ]);
+    if(requestId!==adminMenuLoadId||box!==currentMenuBox())return;
+    if(settings)applyCategories(settings);
+    adminMenuItems=data.items||[];
+    if(!preserveForm||!box.querySelector("#menuForm")){
+      box.innerHTML=`<section class="menu-categories" aria-label="Категории меню"></section>
+        <h3>Редактирование меню</h3><form class="admin-form" id="menuForm" onsubmit="saveMenuItem(event);return false"><input type="hidden" id="menuEditId" value=""><input id="menuName" placeholder="Название блюда" required><input id="menuDesc" maxlength="400" placeholder="Описание"><input id="menuPrice" type="number" min="0" step="1" placeholder="Цена ₽" required><input id="menuCat" placeholder="Категория (Шаурма, Бургеры…)"><input id="menuImg" placeholder="URL картинки (assets/...)"><input id="menuTag" placeholder="Тег (Из UDS, Комбо…)"><button class="btn dark" type="button" onclick="checkSiteText('menuDesc')">Проверить правописание</button><button class="btn dark" type="button" onclick="generateDishDescription()">✨ Сгенерировать описание с ИИ</button><div id="menuAiStatus" class="hint" aria-live="polite"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit">Сохранить</button><button class="btn dark" type="button" onclick="resetMenuForm()">Сбросить</button></div></form>
+        <div id="adminMenuList"></div>`;
+    }
+    renderCategoryPanel();
+    const list=box.querySelector("#adminMenuList");
+    list.replaceChildren();
+    if(!adminMenuItems.length)list.innerHTML="<p class='empty'>Меню пусто</p>";
+    for(const p of adminMenuItems){
+      const row=document.createElement("div");
+      row.className="admin-row";
+      row.innerHTML=`<div><b>${escapeHtml(p.name)}</b> — ${rub(p.price)}
+        <div class="meta">${escapeHtml(categoryOf(p))} · ${escapeHtml(p.tag||"")}</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn sm dark" type="button">Изменить</button>
+        <button class="btn sm danger" type="button">Удалить</button></div>`;
+      row.querySelector(".dark").onclick=()=>editMenuItem(p.id);
+      row.querySelector(".danger").onclick=()=>deleteMenuItem(p.id);
+      list.append(row);
+    }
+  }catch(e){
+    if(requestId!==adminMenuLoadId)return;
+    if(preserveForm)notify(e.message);
+    else box.innerHTML="<p class='hint'>"+escapeHtml(e.message)+"</p>";
+  }
+}
+function resetMenuForm(){$("menuEditId").value="";$("menuName").value="";$("menuDesc").value="";$("menuPrice").value="";$("menuCat").value="";$("menuImg").value="";$("menuTag").value=""}
+async function editMenuItem(id){try{const {items}=await api("/api/admin/menu");const item=items.find(p=>String(p.id)===String(id));if(item)fillMenuForm(item)}catch(e){notify(e.message)}}
+function fillMenuForm(p){$("menuEditId").value=p.id;$("menuName").value=p.name||"";$("menuDesc").value=p.desc||"";$("menuPrice").value=p.price;$("menuCat").value=p.cat||"";$("menuImg").value=p.img||"";$("menuTag").value=p.tag||"";$("menuName").focus()}
+async function suggestText(field, box, generate, sendAI) {
+  if (box.getAttribute("aria-busy") === "true") return;
+  const before = field.value;
+  const form = field.form;
+  const dish = () => {
+    const read = (name, id) => (form.elements.namedItem(name) || form.elements.namedItem(id))?.value || "";
+    return { name: read("name","menuName"), category: read("cat","menuCat"), description: field.value,
+      tag: read("tag","menuTag"), price: read("price","menuPrice") };
+  };
+  const payload = generate ? dish() : { text: before };
+  box.hidden = false;
+  if (!(generate ? payload.name : before).trim()) {
+    box.textContent = generate ? "Сначала укажите название блюда." : "Сначала введите текст для проверки.";
+    return;
+  }
+  box.setAttribute("aria-busy", "true");
+  box.textContent = "ИИ готовит вариант… Это может занять до полутора минут.";
+  try {
+    const { result } = await sendAI(generate ? "menu-description" : "news-review", payload);
+    const variant = generate ? result.description : result.corrected;
+    const maxLength = field.maxLength > 0 ? field.maxLength : 4000;
+    if (variant.length > maxLength || (field.tagName === "INPUT" && /[\r\n]/.test(variant))) {
+      box.textContent = "Предложенный вариант не помещается в поле. Попробуйте сократить исходный текст.";
+      return;
+    }
+    const note = document.createElement("div");
+    note.textContent = generate ? "Проверьте состав и описание перед сохранением." :
+      ["Оценка ИИ " + result.score + "/100", result.summary, ...result.issues].filter(Boolean).join(" · ");
+    box.replaceChildren(note);
+    if (variant === before) {
+      box.append("Изменений нет.");
+      return;
+    }
+    const preview = document.createElement("p");
+    preview.style.whiteSpace = "pre-wrap";
+    preview.style.overflowWrap = "anywhere";
+    preview.textContent = variant;
+    const apply = document.createElement("button");
+    apply.type = "button";
+    apply.className = "btn";
+    apply.textContent = "Применить вариант";
+    apply.onclick = () => {
+      if (field.value !== before || (generate && JSON.stringify(payload) !== JSON.stringify(dish()))) {
+        box.textContent = "Поля изменились. Запустите проверку снова.";
+        return;
+      }
+      field.value = variant;
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      box.textContent = "Вариант применён. Для публикации сохраните изменения.";
+    };
+    box.append(preview, apply);
+  } catch (e) {
+    box.textContent = e.message;
+  } finally {
+    box.removeAttribute("aria-busy");
+  }
+}
+
+function checkSiteText(id, generate = false) {
+  const box = $(id.startsWith("news") ? "newsAiResult" : "menuAiStatus");
+  return suggestText($(id), box, generate, (method, body) =>
+    api("/api/admin/ai/" + method, { method: "POST", body: JSON.stringify(body) }));
+}
+function generateDishDescription() { return checkSiteText("menuDesc", true); }
+function reviewNewsWithAI() { return checkSiteText("newsBody"); }
+async function saveMenuItem(e){e.preventDefault();const payload={id:$("menuEditId").value||undefined,name:$("menuName").value.trim(),desc:$("menuDesc").value.trim(),price:Number($("menuPrice").value),cat:$("menuCat").value.trim()||"Другое",img:$("menuImg").value.trim()||"assets/menu/uds_fixed/uds-01.webp",tag:$("menuTag").value.trim()};try{await api("/api/admin/menu",{method:"POST",body:JSON.stringify(payload)});notify("Меню обновлено");resetMenuForm();await loadMenu();loadAdminMenu()}catch(err){notify(err.message)}return false}
+async function deleteMenuItem(id){if(!confirm("Удалить это блюдо из меню?"))return;try{await api("/api/admin/menu/"+encodeURIComponent(id),{method:"DELETE"});notify("Блюдо удалено");await loadMenu();loadAdminMenu()}catch(err){notify(err.message)}}
+function toggleSupportChat(force){const panel=$("supportChat"),u=user();if(!panel)return;if(!u){openAuth(false);return}const show=typeof force==="boolean"?force:panel.hidden;panel.hidden=!show;if(show){openMessageThread(u.id);}}
+async function loadMessageCenter(){
+ const box=$("messageCenterContent"); if(!box||!user()) return;
+ try{
+  if(user().role==="admin"){
+   const data=await api("/api/admin/conversations");
+   const rows=data.items||[];
+   box.innerHTML=`<p class="hint">Диалоги с покупателями. Можно открыть чат или удалить переписку.</p>${rows.map(x=>`<div class="admin-row"><div><b>${escapeHtml(x.name)}</b><div class="meta">${escapeHtml(x.email)} · ${escapeHtml(x.lastMessage||"")}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" type="button" onclick='openMessageThread(${JSON.stringify(String(x.userId))})'>Открыть</button><button class="btn sm danger" type="button" onclick='deleteSupportChat(${JSON.stringify(String(x.userId))})'>Удалить чат</button></div></div>`).join("")||"<p class='empty'>Пока нет сообщений от покупателей.</p>"}<div id="messageThread"></div>`;
+  }else{
+   box.innerHTML=`<p class="hint">Здесь вы можете написать администратору кафе.</p><div id="messageThread"></div>`;
+   await openMessageThread(user().id);
+  }
+ }catch(e){box.innerHTML=`<p class="hint">${escapeHtml(e.message)}</p>`}
+}
+async function deleteSupportChat(userId){
+ if(!user()||user().role!=="admin"){notify("Только администратор");return}
+ if(!userId)return;
+ if(!confirm("Удалить весь чат с этим покупателем? Сообщения исчезнут безвозвратно."))return;
+ try{
+  await api("/api/admin/conversations?userId="+encodeURIComponent(userId),{method:"DELETE"});
+  notify("Чат удалён");
+  const host=$("messageThread");
+  if(host&&host.dataset.userId===String(userId)){host.innerHTML="";host.dataset.signature="";host.dataset.userId=""}
+  await loadMessageCenter();
+ }catch(e){notify(e.message||"Не удалось удалить чат")}
+}
+async function openMessageThread(userId){
+ const target=user().role==="admin"?userId:user().id;
+ const host=$("messageThread"); if(!host)return;
+ try{
+  const fieldBefore=$("privateMessageBody"), draft=fieldBefore?fieldBefore.value:"";
+  const oldScroll=host.querySelector("[data-message-list]")?.scrollTop||0;
+  const data=await api("/api/messages"+(user().role==="admin"?"?userId="+encodeURIComponent(target):""));
+  const items=data.items||[]; host.dataset.userId=String(target); const signature=items.map(m=>m.id).join(",");
+  if(host.dataset.signature===signature && $("privateMessageBody")) return;
+  host.dataset.signature=signature;
+const adminBar= user().role==="admin"?`<div class="support-admin-bar"><div>Чат с ${escapeHtml((data.user&&data.user.name)||"покупателем")}</div><button class="btn sm danger" type="button" onclick='deleteSupportChat(${JSON.stringify(String(target))})'>Удалить чат</button></div>`:"";
+  host.innerHTML=`${adminBar}<div class="support-message-list" data-message-list>${items.map(m=>`<article class="support-message ${m.senderRole==="admin"?"support-message-admin":"support-message-user"}"><div class="support-message-meta">${m.senderRole==="admin"?"Администратор":(user().role==="admin"?"Покупатель":"Вы")} · ${formatDate(m.createdAt)}</div><div class="support-message-text">${escapeHtml(m.body)}</div></article>`).join("")||'<p class="support-message-empty">Начните переписку.</p>'}</div><form class="support-composer" onsubmit='return sendPrivateMessage(event,${JSON.stringify(String(target))})'><textarea id="privateMessageBody" maxlength="3000" placeholder="Напишите сообщение…" required>${escapeHtml(draft)}</textarea><button class="support-send" type="submit">Отправить</button></form>`;
+  const list=host.querySelector("[data-message-list]"); if(list){list.scrollTop=oldScroll||list.scrollHeight;}
+ }catch(e){host.innerHTML=`<p class="hint">${escapeHtml(e.message)}</p>`}
+}
+async function sendPrivateMessage(e,userId){e.preventDefault();const field=$("privateMessageBody");const body=field?field.value.trim():"";if(!body)return false;try{await api("/api/messages",{method:"POST",body:JSON.stringify({userId,body})});await openMessageThread(userId);if(user().role==="admin")loadMessageCenter();}catch(err){notify(err.message)}return false;}
+async function loadAdminNews(){const box=$(location.hash==="#adminNews"?"adminNewsBoxPage":"adminNewsBox");if(!box)return;box.innerHTML="<p class='hint'>Загрузка…</p>";try{const data=await api("/api/news");const items=data.items||[];box.innerHTML=`<h3>Новости и анонсы</h3><form class="admin-form" id="newsForm" onsubmit="return saveNews(event)"><input id="newsTitle" maxlength="160" placeholder="Заголовок (например: Вышло новое блюдо!)" required><textarea id="newsBody" placeholder="Текст новости…" required></textarea><button class="btn dark" type="button" onclick="checkSiteText('newsTitle')">Проверить заголовок</button><button class="btn dark" type="button" onclick="reviewNewsWithAI()">✨ Проверить текст с ИИ</button><div id="newsAiResult" class="hint" aria-live="polite"></div><label style="display:block;margin:8px 0 4px">Фотография новости</label><input id="newsImageFile" type="file" accept="image/*"><input id="newsImage" type="text" inputmode="url" placeholder="Ссылка на фото или страницу, например пин Pinterest" aria-label="Ссылка на фото или страницу"><small class="hint">Для ПК рекомендуемый размер 1200×675 px (16:9). Сайт автоматически подготовит мобильную версию 720×405 px.</small><button class="btn" type="submit">Опубликовать</button></form><div id="adminNewsList">${items.map(n=>`<div class="admin-row"><div><b>${escapeHtml(n.title)}</b><div class="meta">${formatDate(n.createdAt)}</div></div><button class="btn sm danger" type="button" onclick='deleteNewsItem(${JSON.stringify(String(n.id))})'>Удалить</button></div>`).join("")||"<p class='empty'>Новостей пока нет</p>"}</div>`}catch(e){box.innerHTML="<p class='hint'>"+escapeHtml(e.message)+"</p>"}}
+async function newsSource(file){
+ if(!file?.size)return $("newsImage").value.trim();
+ if(file.size>4194304)throw Error("Фотография должна быть не больше 4 МБ.");
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(Error("Не удалось прочитать фото."));
+  reader.readAsDataURL(file);
+ });
+}
+async function saveNews(e){e.preventDefault();const file=$("newsImageFile")&&$("newsImageFile").files[0];try{const image=await newsSource(file);const payload={title:$("newsTitle").value.trim(),body:$("newsBody").value.trim(),image};await api("/api/admin/news",{method:"POST",body:JSON.stringify(payload)});notify("Новость опубликована");$("newsTitle").value="";$("newsBody").value="";if($("newsImageFile"))$("newsImageFile").value="";loadAdminNews();if(location.hash==="#news")renderNews();localStorage.removeItem("makoshNewsToastDismissed");lastShownNewsId="";checkNewNews()}catch(err){notify(err.message)}return false}
+async function deleteNewsItem(id){if(!confirm("Удалить новость?"))return;try{await api("/api/admin/news/"+encodeURIComponent(id),{method:"DELETE"});notify("Новость удалена");loadAdminNews();if(location.hash==="#news")renderNews()}catch(err){notify(err.message)}}
+async function loadAdminUsers(){const box=$(location.hash==="#adminClients"?"adminUsersBoxPage":"adminUsersBox");if(!box)return;box.innerHTML="<p class='hint'>Загрузка пользователей…</p>";try{const data=await api("/api/admin/users");const users=data.users||[];const site=data.site||{};const siteBlock=`<div class="admin-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px"><div class="admin-stat"><div class="meta">Оборот (доход)</div><b>${rub(site.turnover||0)}</b></div><div class="admin-stat"><div class="meta">Покупок</div><b>${site.purchases||0}</b></div><div class="admin-stat"><div class="meta">Возвратов</div><b>${site.returns||0}</b></div><div class="admin-stat"><div class="meta">Сумма возвратов</div><b>${rub(site.returnedSum||0)}</b></div><div class="admin-stat"><div class="meta">Всего заказов</div><b>${site.orderCount||0}</b></div></div>`;box.innerHTML=`<h3>Пользователи</h3><p class="hint" style="margin-bottom:12px">Нажмите на имя пользователя, чтобы открыть карточку: телефон, оборот, заказы и возвраты. Карточки администраторов недоступны.</p>${siteBlock}<div>${users.map(u=>{const isAdmin=u.role==="admin";const nameHtml=isAdmin?`<b>${escapeHtml(u.name)}</b><span class="badge-admin">ADMIN</span>`:`<a class="admin-user-link" href="#adminUser/${encodeURIComponent(u.id)}">${escapeHtml(u.name)}</a>${u.banned?'<span class="badge-banned">БАН</span>':""}`;return `<div class="admin-user-card"><div class="admin-row" style="border:0;padding:4px 0"><div>${nameHtml}<div class="meta">${isAdmin?"Служебный аккаунт":"Нажмите на имя → подробности"}</div></div>${isAdmin?"":`<button class="btn sm ${u.banned?"dark":"danger"}" type="button" onclick='toggleBan(${JSON.stringify(String(u.id))},${u.banned?"false":"true"})'>${u.banned?"Разбанить":"Забанить"}</button>`}</div></div>`}).join("")||"<p class='empty'>Нет пользователей</p>"}</div>`}catch(e){box.innerHTML="<p class='hint'>"+escapeHtml(e.message)+"</p>"}}
+
+async function renderAdminUserPage(userId){const box=$("adminUserContent");if(!box)return;const me=user();if(!me||me.role!=="admin"){box.innerHTML="<p class='empty'>Доступ только для администратора.</p>";return}box.innerHTML="<p class='empty'>Загрузка карточки…</p>";try{const data=await api("/api/admin/users");const u=(data.users||[]).find(x=>String(x.id)===String(userId));if(!u){box.innerHTML="<p class='empty'>Пользователь не найден.</p>";return}if(u.role==="admin"){box.innerHTML="<p class='empty'>Карточка администратора скрыта. Обороты и заказы по служебному аккаунту не отображаются.</p>";return}const st=u.stats||{};const ordersHtml=(u.lastOrders&&u.lastOrders.length)?u.lastOrders.map(o=>`<div class="admin-order-line"><span><b>${formatDate(o.createdAt)}</b> · ${statusLabel(o.status)}<br><span class="meta">${escapeHtml(o.items||"")}</span><br>${escapeHtml(orderSummary(o))}${o.pickupAddress?"<br>"+escapeHtml(o.pickupAddress):""}${o.address?`<br><span class="meta">Адрес: ${escapeHtml(o.address)}</span>`:""}</span><span style="text-align:right"><b>${rub(o.payable||0)}</b><br>${o.status==="returned"?"":`<button class="btn sm dark" type="button" onclick='setOrderStatus(${JSON.stringify(String(o.id))},"returned").then(()=>renderAdminUserPage(${JSON.stringify(String(userId))}))'>Возврат</button>`}${o.status!=="completed"?` <button class="btn sm" type="button" onclick='setOrderStatus(${JSON.stringify(String(o.id))},"completed").then(()=>renderAdminUserPage(${JSON.stringify(String(userId))}))'>Выполнен</button>`:""}</span></div>`).join(""):"<p class='empty'>Заказов пока нет</p>";box.innerHTML=`<div class="profile-panel admin-user-detail"><div class="eyebrow">Карточка пользователя</div><h1 class="page-title" style="margin:8px 0 6px">${escapeHtml(u.name)}${u.banned?'<span class="badge-banned">БАН</span>':""}</h1><p class="hint">${escapeHtml(u.email)}</p><p class="hint">Телефон: <b>${u.phone?escapeHtml(u.phone):"не указан"}</b> · Баллы на сайте: <b>${u.points||0}</b> · Регистрация: ${u.createdAt?formatDate(u.createdAt):"—"}${u.birthDate?" · Дата рождения: "+escapeHtml(u.birthDate):""}</p><div class="stat-grid"><div class="admin-stat"><div class="meta">Оборот</div><b>${rub(st.turnover||0)}</b></div><div class="admin-stat"><div class="meta">Покупок</div><b>${st.purchases||0}</b></div><div class="admin-stat"><div class="meta">Возвратов</div><b>${st.returns||0}</b></div><div class="admin-stat"><div class="meta">Сумма возвратов</div><b>${rub(st.returnedSum||0)}</b></div><div class="admin-stat"><div class="meta">Последний заказ</div><b style="font-size:14px">${st.lastOrderAt?formatDate(st.lastOrderAt):"нет"}</b></div></div><p style="margin-top:8px">${u.banned?`<button class="btn dark" type="button" onclick='toggleBan(${JSON.stringify(String(u.id))},false).then(()=>renderAdminUserPage(${JSON.stringify(String(userId))}))'>Разбанить</button>`:`<button class="btn danger" type="button" onclick='toggleBan(${JSON.stringify(String(u.id))},true).then(()=>renderAdminUserPage(${JSON.stringify(String(userId))}))'>Забанить</button>`}</p></div><div class="profile-panel"><h2 style="font:29px Georgia,serif">Последние заказы</h2>${ordersHtml}</div>`}catch(e){box.innerHTML="<p class='empty'>"+escapeHtml(e.message)+"</p>"}}
+
+function newsToastDismissedId(){return localStorage.getItem("makoshNewsToastDismissed")||""}
+function dismissNewsToast(id){if(id)localStorage.setItem("makoshNewsToastDismissed",String(id));hideNewsToast()}
+function hideNewsToast(){const b=$("newsToast");if(b)b.hidden=true;if(newsToastTimer){clearTimeout(newsToastTimer);newsToastTimer=null}}
+function showNewsToast(item){const b=$("newsToast");if(!b||!item)return;const age=Date.now()-new Date(item.createdAt||0).getTime();if(!Number.isFinite(age)||age<0||age>86400000){hideNewsToast();return}const dismissed=newsToastDismissedId();if(dismissed&&dismissed===String(item.id))return;if(lastShownNewsId===String(item.id)&&!b.hidden)return;lastShownNewsId=String(item.id);$("newsToastTitle").textContent=item.title||"Новость";$("newsToastBody").textContent=item.body||"";const im=$("newsToastImage");if(im){im.hidden=!item.image;if(item.image)im.src=newsImageUrl((item.mobileImage&&matchMedia("(max-width: 800px)").matches)?item.mobileImage:item.image);}b.hidden=false;b.dataset.newsId=item.id||"";if(newsToastTimer)clearTimeout(newsToastTimer);newsToastTimer=setTimeout(()=>dismissNewsToast(item.id),10000)}
+async function checkNewNews(){try{const data=await api("/api/news");const items=data.items||[];if(!items.length){hideNewsToast();return}showNewsToast(items[0])}catch(e){}}
+$("pauseSite").onclick=async event=>{
+ if(!confirm("Приостановить работу сайта и перейти в админку?"))return;
+ const button=event.currentTarget;
+ button.disabled=true;
+ try{
+  const {revision}=await api("/api/admin/settings");
+  await api("/api/admin/settings",{method:"POST",headers:{"If-Match":'"'+revision+'"'},body:JSON.stringify({sitePaused:true})});
+  location.assign("/admin/#adminSettings");
+ }catch(error){notify(error.message);button.disabled=false}
+};
+let previousSite={},checking=false,ordersClosed=false
+async function syncSite(){
+ if(checking||document.hidden)return
+ checking=true
+ try{
+  const state=await api('/api/site')
+  if(state.sitePaused){location.reload();return}
+  ordersClosed=state.acceptOrders===false || state.ordersOpen===false;
+  const root=document.documentElement;
+  if(state.statusColors?.in_progress){root.style.setProperty('--status-in-progress-bg',state.statusColors.in_progress.background);root.style.setProperty('--status-in-progress-color',state.statusColors.in_progress.color)}
+  if(state.statusColors?.delivering){root.style.setProperty('--status-delivering-bg',state.statusColors.delivering.background);root.style.setProperty('--status-delivering-color',state.statusColors.delivering.color)}
+  if(state.rewardRates && JSON.stringify(shopRates)!==JSON.stringify(state.rewardRates)){
+   shopRates=state.rewardRates;
+   renderCart();
+  }
+  const banner=$('siteNotice')
+  banner.textContent=[state.notice,ordersClosed?ordersClosedText:""].filter(Boolean).join(" ")
+  banner.hidden=!banner.textContent
+  const menuChanged=state.menuRev!==previousSite.menuRev;
+  if(menuChanged||!menuLoadId){
+    await loadMenu();
+    if(menuChanged && previousSite.menuRev!==undefined && currentMenuBox() && !categoryWrite)await loadAdminMenu(true);
+  }else if(["#delivery","#adminProducts","#profile"].includes(location.hash)){
+    await refreshCategories().catch(()=>{});
+  }
+  if(state.newsRev!==previousSite.newsRev){
+   if(location.hash==='#news')await renderNews()
+   hideNewsToast();await checkNewNews()
+  }
+  if(location.hash==='#profile'&&user())await refreshProfileOrders()
+  previousSite=state
+ }catch(e){console.warn(e)}finally{checking=false}
+}
+async function subscriptionPanel(){
+ const host=$('subscriptionBox')
+ if(!host)return
+ try{
+  const s=await api('/api/subscription')
+  if(s.status==='off'&&!(await api('/api/site')).mailEnabled)return
+  host.hidden=false
+  host.innerHTML=`<h2>Письма «Макоши»</h2>${s.status==='active'?'Подписка оформлена · '+escapeHtml(s.email):`<form class="field">${s.status==='pending'?'<p>Подтвердите адрес по ссылке из письма. Ссылка действует сутки.</p>':''}<input type="email" placeholder="Email" value="${escapeHtml(s.email)}" required><label><input style="width:auto" type="checkbox" required> Хочу получать новости и предложения кафе по email</label><button class="btn">${s.status==='pending'?'Отправить ещё раз':'Подписаться'}</button></form>`}${s.status!=='off'?' <button class="btn dark" id="optOut">Отписаться</button>':''}`
+  async function submit(consent){
+   try{await api('/api/subscription',{method:'POST',body:JSON.stringify({consent,email:host.querySelector('input')?.value})});subscriptionPanel()}catch(e){notify(e.message)}
+  }
+  host.onsubmit=e=>{e.preventDefault();submit(true)}
+  if($('optOut'))$('optOut').onclick=()=>submit(false)
+ }catch(e){console.warn(e)}
+}
+function startLiveUpdates(){if(newsLiveTimer)clearInterval(newsLiveTimer);syncSite();document.addEventListener("visibilitychange",syncSite);newsLiveTimer=setInterval(syncSite,4000);if(messageLiveTimer)clearInterval(messageLiveTimer);messageLiveTimer=setInterval(()=>{const u=user();if(!u)return;const chat=$("supportChat"),supportPage=$("support");const visible=(chat&&!chat.hidden)||(supportPage&&supportPage.classList.contains("active"));if(visible){if(u.role==="admin"){const activeThread=$("messageThread");if(activeThread&&activeThread.dataset.userId)openMessageThread(activeThread.dataset.userId);else loadMessageCenter()}else openMessageThread(u.id)}else if(u.role==="admin"&&location.hash==="#support")loadMessageCenter()},1800)}
+
+
+
+
+const orderGroups = {
+  active: [["new", "Новые", "Новых заказов нет"], ["in_progress", "В работе", "Нет заказов в работе"], ["delivering", "В доставке", "Нет заказов в доставке"]],
+  history: [["cancelled", "Отменённые", "Нет отменённых заказов"], ["returned", "Возвраты", "Возвратов нет"]],
+  completed: [["completed", "Завершённые", "Нет завершённых заказов"]]
+};
+const boardTabs = { active: "Основное", history: "Отменена и возврат", completed: "Завершённые" };
+const boardLabels = { new: "Новый", in_progress: "В работе", delivering: "В доставке", completed: "Завершён", cancelled: "Отменён", returned: "Возврат" };
+const boardTotal = (counts, key) => orderGroups[key].reduce((n, [status]) => n + counts[status], 0);
+function orderSummary(order) {
+  const receive = order.deliveryType === "pickup" ? "Самовывоз" : "Доставка";
+  const payment = order.paymentMethod === "cash" ? "Наличными" :
+    order.paymentMethod === "card" ? "Картой" : order.paymentType;
+  return [receive, payment].filter(Boolean).join(" · ");
+}
+function orderStatuses(order) {
+  if (order.deliveryType !== "pickup") return boardLabels;
+  const { delivering, ...pickupStatuses } = boardLabels;
+  return pickupStatuses;
+}
+function orderBoard(data, view, limit, esc, panel, archive) {
+  const { counts, orders } = data;
+  const tabs = (archive ? ["active", "history", "completed"] : ["active", "history"]).map(key =>
+    `<button type="button" data-view="${key}" aria-pressed="${key === view}">${boardTabs[key]}<span>${boardTotal(counts, key)}</span></button>`
+  ).join("");
+  const card = (o) => {
+    const number = esc(String(o.id).slice(0, 8));
+    const time = new Date(o.createdAt);
+    const stamp = Number.isNaN(time.getTime()) ? "—" : time.toLocaleString("ru-RU", {
+      day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+    });
+    const details = panel
+      ? `<button type="button" data-action="order" data-id="${esc(o.id)}" aria-label="Открыть заказ № ${number}">Подробнее</button>`
+      : `<details><summary>Подробнее</summary><div>${esc(o.userEmail)}<br>${esc(o.pickupAddress || o.address || "Адрес не указан")}<br>${esc(o.comment)}${o.redeemedPoints ? "<br>Списано баллов " + esc(o.redeemedPoints) : ""}</div></details>`;
+    return `<article class="ob-ticket" data-order="${esc(o.id)}">
+      <div class="ob-line"><strong>№ ${number}</strong><time>${esc(stamp)}</time></div>
+      <div class="ob-guest">${esc(o.userName || "Гость")}</div>
+      ${o.phone ? `<div class="ob-phone">${esc(o.phone)}</div>` : ""}
+      <div><strong>${esc(orderSummary(o))}</strong></div>
+      <div class="ob-items">${esc(o.items || "Состав не указан")}</div>
+      <div class="ob-line ob-value"><strong>${esc(rub(o.payable ?? o.total ?? 0))}</strong>${panel ? details : ""}</div>
+      ${panel ? "" : details}
+      <label class="ob-status"><span>Статус</span>
+      <select aria-label="Статус заказа № ${number}" data-current="${o.status}">
+        ${Object.entries(orderStatuses(o)).map(([key, name]) =>
+          `<option value="${key}"${key === o.status ? " selected" : ""}>${name}</option>`).join("")}
+      </select></label>
+    </article>`;
+  };
+  const columns = orderGroups[view].map(([key, title, empty]) => {
+    const list = orders.filter(o => o.status === key);
+    const count = counts[key];
+    return `<section class="ob-lane" data-group="${key}" aria-label="${title}">
+      <div class="ob-title"><h2>${title}</h2><b>${count}</b></div>
+      ${list.length ? list.map(card).join("") : `<div class="ob-empty">${empty}</div>`}
+      ${count > list.length ? `<button type="button" data-more="${limit + 50}">Показать ещё · ${count - list.length}</button>` : ""}
+    </section>`;
+  }).join("");
+  return `<div class="ob">
+    <div class="ob-head"><div class="ob-tabs" role="group" aria-label="Группы заказов">${tabs}</div>
+    ${archive ? "" : '<a href="#adminOrders">Все заказы →</a>'}</div>
+    <div class="ob-alert" role="alert" hidden></div>
+    <div class="ob-grid ob-${view}">${columns}</div>
+  </div>`;
+}
+function boardChange(select) {
+  const status = select.value;
+  const expectedStatus = select.dataset.current;
+  const orderId = select.closest("[data-order]").dataset.order;
+  select.value = expectedStatus;
+  select.blur();
+  if (status === expectedStatus) return;
+  if (["completed", "cancelled", "returned"].includes(status) &&
+      !confirm(`Изменить статус заказа № ${orderId.slice(0,8)} на «${boardLabels[status]}»?`)) return;
+  return { orderId, status, expectedStatus };
+}
+
+function makeOrderTone(rate) {
+  const pcm = new Float32Array(Math.round(rate * 1.08));
+  // Два коротких импульса и более длинный ответ.
+  for (const [at, hz, duration] of [[0, 987.77, .135], [.205, 987.77, .135], [.425, 1318.51, .28]]) {
+    for (let i = 0; i < (duration + .24) * rate; i++) {
+      const t = i / rate, phase = 2 * Math.PI * hz * t;
+      const envelope = Math.min(1, t / .006) * (.71 + .29 * Math.exp(-t * 35)) *
+        Math.exp(-Math.max(0, t - duration) * 32);
+      pcm[Math.round(at * rate) + i] += envelope * (
+        .55 * Math.sin(phase) + .13 * Math.sin(phase * 2) +
+        .07 * Math.sin(phase * 3) + .08 * Math.sin(phase * .5)
+      );
+    }
+  }
+  return pcm;
+}
+
+function createOrderBell(read, message, refresh) {
+  const key = "makosh:order-audio:v1";
+  let context, buffer, source, muted = false, previous, timer, generation = 0;
+  let active = false, offline = false;
+  const controls = document.createElement("div");
+  controls.className = "order-bell";
+  controls.innerHTML = '<button type="button" class="bell-switch"></button><button type="button" class="bell-test">Проверить</button>';
+  const [toggle, test] = controls.querySelectorAll("button");
+  function setting() {
+    try { muted = localStorage.getItem(key) === "off"; } catch {}
+  }
+  setting();
+  function draw() {
+    const on = !muted && context?.state === "running";
+    toggle.textContent = offline ? "Нет связи" : on ? "Звук вкл." : muted ? "Звук выкл." : "Включить звук";
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.title = on ? "Отключить звук новых заказов" : "Включить звук новых заказов";
+    test.title = "Прослушать сигнал нового заказа";
+  }
+  function prepare() {
+    try {
+      if (!context || context.state === "closed") {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        context = new Audio();
+        context.onstatechange = draw;
+        const samples = makeOrderTone(context.sampleRate);
+        buffer = context.createBuffer(1, samples.length, context.sampleRate);
+        buffer.copyToChannel(samples, 0);
+      }
+      if (context.state !== "running") context.resume().then(draw, draw);
+    } catch { context = null; }
+    draw();
+  }
+  function play() {
+    if (!context || !buffer || context.state !== "running") return false;
+    try {
+      source?.stop();
+      source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.start();
+      return true;
+    } catch { return false; }
+  }
+  function prime() {
+    if (!muted) prepare();
+  }
+  toggle.onclick = () => {
+    muted = !muted && context?.state === "running";
+    if (muted) source?.stop();
+    else prepare();
+    try { localStorage.setItem(key, muted ? "off" : "on"); } catch {}
+    draw();
+  };
+  test.onclick = () => {
+    prepare();
+    setTimeout(() => {
+      if (active && !play()) message("Разрешите звук для сайта в браузере.");
+    }, 100);
+  };
+  function unlock(e) {
+    if (active && !muted && context?.state !== "running" && !controls.contains(e.target)) prepare();
+  }
+  window.addEventListener("pointerdown", unlock);
+  window.addEventListener("keydown", unlock);
+  window.addEventListener("storage", (e) => {
+    if (e.key !== key) return;
+    setting();
+    if (muted) source?.stop();
+    draw();
+  });
+  async function check(version) {
+    if (!active || version !== generation) return;
+    try {
+      const { total, latest } = await read();
+      if (!active || version !== generation) return;
+      if (!Number.isSafeInteger(total) || total < 0) throw Error();
+      const delta = previous == null ? 0 : total - previous;
+      previous = total;
+      offline = false;
+      if (delta > 0) {
+        const label = delta === 1 ? "Новый заказ № " + String(latest).slice(0, 8) : "Новых заказов — " + delta;
+        const ring = () => {
+          if (!active || version !== generation || muted || context?.state !== "running") return;
+          // Не повторяем сигнал во второй вкладке того же браузера.
+          try { if (localStorage.getItem(key + ":last") === latest) return; } catch {}
+          if (play()) {
+            try { localStorage.setItem(key + ":last", latest); } catch {}
+          }
+        };
+        if (navigator.locks) navigator.locks.request(key, ring).catch(ring);
+        else ring();
+        message(label + (!muted && context?.state !== "running" ? " · Нажмите «Включить звук»" : ""));
+        refresh();
+      }
+    } catch {
+      if (!active || version !== generation) return;
+      offline = true;
+    }
+    draw();
+    timer = setTimeout(() => check(version), offline ? 8000 : 3000);
+  }
+  function stop() {
+    generation++;
+    active = false;
+    previous = undefined;
+    clearTimeout(timer);
+    controls.remove();
+    source?.stop();
+    source = null;
+  }
+  function start(container) {
+    container.append(controls);
+    if (active) return;
+    active = true;
+    offline = false;
+    draw();
+    check(++generation);
+  }
+  return { start, stop, prime };
+}
+
+const orderBell = createOrderBell(
+  () => api("/api/admin/orders?watch=1", { signal: AbortSignal.timeout(15000) }),
+  notify,
+  () => {
+    const box = currentBoard();
+    if (box && !ordersBusy && !box.querySelector("select:focus, details[open]")) loadAdminOrdersPage(true);
+  }
+);
+document.addEventListener("click", event => {
+  if (user()?.role === "admin" && event.target.closest('a[href="#adminOrders"],a[href="#adminDashboard"]'))
+    orderBell.prime();
+});
+let ordersBoardView = "active", ordersLimit = 50, ordersPollTimer = null;
+let ordersEpoch = 0, ordersBusy = false, previousBoard = "";
+const currentBoard = () => {
+  if (user()?.role !== "admin") return null;
+  if (location.hash === "#adminDashboard") return $("dashboardOrders");
+  if (location.hash === "#adminOrders") return $("adminOrdersList");
+  return null;
+};
+function stopOrdersPolling(keepSound = false) {
+  if (!keepSound) orderBell.stop();
+  ordersEpoch++;
+  clearInterval(ordersPollTimer);
+  ordersPollTimer = null;
+  ordersBusy = false;
+  previousBoard = "";
+  for (const id of ["adminOrdersList", "dashboardOrders"]) $(id).replaceChildren();
+}
+function startOrdersPolling() {
+  stopOrdersPolling(true);
+  const box = currentBoard();
+  if (!box) return;
+  orderBell.start(box.parentElement);
+  box.before(box.parentElement.querySelector(".order-bell"));
+  ordersBoardView = "active";
+  ordersLimit = 50;
+  loadAdminOrdersPage();
+  ordersPollTimer = setInterval(() => {
+    const box = currentBoard();
+    if (!box) return stopOrdersPolling();
+    if (!ordersBusy && !document.hidden && !box.querySelector("select:focus, details[open]"))
+      loadAdminOrdersPage(true);
+  }, 5000);
+}
+async function loadAdminOrdersPage(silent = false) {
+  const box = currentBoard();
+  if (!box) return;
+  const serial = ++ordersEpoch;
+  ordersBusy = true;
+  if (!silent) box.innerHTML = '<p class="hint">Загрузка заказов…</p>';
+  try {
+    const data = await api("/api/admin/orders?board=" + ordersBoardView + "&limit=" + ordersLimit);
+    if (serial !== ordersEpoch || box !== currentBoard()) return;
+    if (silent && box.querySelector("select:focus, details[open]")) return;
+    const html = orderBoard(data, ordersBoardView, ordersLimit, escapeHtml, false, location.hash === "#adminOrders");
+    if (!silent || previousBoard !== html) box.innerHTML = html;
+    previousBoard = html;
+    box.querySelector(".ob-alert").hidden = true;
+  } catch (err) {
+    if (serial !== ordersEpoch || box !== currentBoard()) return;
+    const alert = box.querySelector(".ob-alert");
+    if (alert) {
+      alert.hidden = false;
+      alert.textContent = "Обновление не удалось. " + err.message;
+    } else {
+      previousBoard = "";
+      box.innerHTML = '<p role="alert">' + escapeHtml(err.message) + '</p><button class="btn" data-retry>Повторить</button>';
+    }
+  } finally {
+    if (serial === ordersEpoch) ordersBusy = false;
+  }
+}
+for (const box of [$("dashboardOrders"), $("adminOrdersList")]) {
+  box.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-view], [data-more], [data-retry]");
+    if (!button || button.disabled) return;
+    if (button.dataset.view) {
+      ordersBoardView = button.dataset.view;
+      ordersLimit = 50;
+    } else if (button.dataset.more) ordersLimit = Number(button.dataset.more);
+    loadAdminOrdersPage();
+  });
+  box.addEventListener("change", async (event) => {
+    const select = event.target.closest(".ob select");
+    if (!select || box !== currentBoard()) return;
+    const payload = boardChange(select);
+    if (!payload) return;
+    const serial = ++ordersEpoch;
+    ordersBusy = true;
+    box.querySelectorAll("button, select").forEach(el => el.disabled = true);
+    try {
+      await api("/api/admin/orders/status", { method: "POST", body: JSON.stringify(payload) });
+      if (serial === ordersEpoch) notify("Статус изменён · " + boardLabels[payload.status]);
+    } catch (err) {
+      if (serial === ordersEpoch) notify(err.message);
+    } finally {
+      if (serial === ordersEpoch) await loadAdminOrdersPage();
+    }
+  });
+}
+
+let newsLiveTimer=null, messageLiveTimer=null, newsToastTimer=null, lastShownNewsId="";
+function statusLabel(s){return({new:"новый",pending:"новый",confirmed:"в работе",in_progress:"в работе",delivering:"в доставке",completed:"выполнен",returned:"возврат",cancelled:"отменён"})[s]||s||"новый"}
+async function setOrderStatus(orderId,status){try{await api("/api/admin/orders/status",{method:"POST",body:JSON.stringify({orderId,status})});notify(status==="returned"?"Заказ отмечен как возврат":"Статус заказа обновлён");if(typeof loadAdminUsers==="function")loadAdminUsers();if(location.hash==="#adminOrders"&&typeof loadAdminOrdersPage==="function")loadAdminOrdersPage()}catch(err){notify(err.message)}}
+async function toggleBan(userId,banned){try{await api("/api/admin/ban",{method:"POST",body:JSON.stringify({userId,banned})});notify(banned?"Пользователь заблокирован":"Пользователь разблокирован");loadAdminUsers()}catch(err){notify(err.message)}}
+
+function logout(){$("greetingStudio")?.replaceChildren();stopOrdersPolling();checkoutForm.reset();$("bookingForm").reset();$("bookingStatus").textContent="";$("authForm").reset();syncCheckout();const t=authToken();if(t)fetch("/api/logout",{method:"POST",headers:authHeaders()}).catch(()=>{});localStorage.removeItem("makoshOrders");authRemove("makoshUser");authRemove("makoshToken");cart=[];cartOwnerId=null;const redeem=$("redeemPoints");if(redeem)redeem.value=0;renderCart();renderProfile();routeHeaderAuthState();notify("Вы вышли из аккаунта; корзина очищена")}
+$("hamb").onclick=()=>{$("nav").classList.toggle("open");$("hamb").setAttribute("aria-expanded",$("nav").classList.contains("open"))};
+$("cartShortcut").onclick=()=>location.hash="cart";$("profileShortcut").onclick=()=>{if(!user()){openAuth(true);return}location.hash="profile"};$("registerMobileLink").onclick=()=>{$("nav").classList.remove("open");if(user()){location.hash="profile";return}openAuth(true)};
+$("authClose").onclick=()=>{$("authModal").classList.remove("open");document.body.classList.remove("auth-open")};$("regTab").onclick=()=>openAuth(true);$("loginTab").onclick=()=>openAuth(false);$("forgotPassword").onclick=()=>{$("authModal").classList.remove("open");openPasswordReset()};$("passwordResetClose").onclick=()=>{$("passwordResetModal").classList.remove("open");document.body.classList.remove("auth-open")};
+$("passwordRequestForm").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,status=$("resetRequestStatus"),button=form.querySelector("button");button.disabled=true;status.textContent="Отправляем…";try{const result=await api("/api/password/forgot",{method:"POST",body:JSON.stringify({email:$("resetEmail").value.trim()})});status.textContent=result.message||"Если аккаунт существует, письмо отправлено."}catch(error){status.textContent="Не удалось отправить запрос. Попробуйте позже."}finally{button.disabled=false}};
+$("passwordChangeForm").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,status=$("resetChangeStatus"),button=form.querySelector("button");button.disabled=true;try{const result=await api("/api/password/reset",{method:"POST",body:JSON.stringify({token:$("resetToken").value,password:$("resetNewPassword").value})});status.textContent=result.message||"Пароль изменён.";setTimeout(()=>{$("passwordResetModal").classList.remove("open");document.body.classList.remove("auth-open");location.hash="profile"},900)}catch(error){status.textContent=error.message}finally{button.disabled=false}};
+$("authForm").onsubmit=async e=>{
+ e.preventDefault();
+ const login=$("authEmail").value.trim();
+ const payload={password:$("authPassword").value};
+ const creating=register;
+ if(creating){
+   payload.name=$("authName").value.trim();
+   payload.birthDate=$("authBirthDate").value;
+   payload.phone=$("authPhone").value.trim();
+   if(payload.phone && !/^7\d{10}$/.test(payload.phone)){authPhoneInput.setCustomValidity("Введите ровно 11 цифр, начиная с 7.");authPhoneInput.reportValidity();authPhoneInput.focus();return;}
+   payload.email=login.toLowerCase();
+   if(!payload.phone&&!login){$("authPhone").focus();return notify("Укажите телефон или электронную почту.")}
+ }else payload.login=login;
+ const submit=$("authSubmit");
+ if(submit.disabled)return;
+ submit.disabled=true;
+ submit.textContent="Подождите…";
+ try{
+   const result=await api(creating?"/api/register":"/api/login",{method:"POST",body:JSON.stringify(payload)});
+   const u=result.user;
+   if(!u?.id||!result.token)throw Error("Сервер не вернул данные авторизации");
+   authWrite("makoshUser",JSON.stringify(u));
+   authWrite("makoshToken",result.token);
+   cartOwnerId=u.id;
+   $("redeemPoints").value=0;
+   renderCart();
+   notify(creating?(result.emailSent===true?"Аккаунт создан. Проверьте e-mail.":result.emailSent===false?"Аккаунт создан, но письмо не отправлено.":"Аккаунт создан"):"Вы вошли в аккаунт");
+   $("authForm").reset();
+   $("authClose").click();
+   routeHeaderAuthState();
+   prefillCustomerForms();
+   if(["#cart","#booking","#profile"].includes(location.hash))route();
+   else location.hash="profile";
+ }catch(error){notify(error.message||"Не удалось войти. Проверьте подключение.")}
+ finally{submit.disabled=false;submit.textContent=register?"Зарегистрироваться":"Войти"}
+};
+$("bookingForm").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,status=$("bookingStatus"),button=form.querySelector("button[type=submit]");button.disabled=true;status.textContent="Отправляем заявку…";try{await api("/api/bookings",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(form)))});form.reset();prefillCustomerForms(form);status.textContent="Заявка отправлена. Мы свяжемся с вами для подтверждения.";notify("Заявка на бронирование отправлена")}catch(err){status.textContent=err.message}finally{button.disabled=false}};
+$("reviewForm")?.addEventListener("submit",submitReview);
+const checkoutForm = $("deliveryForm");
+function syncCheckout() {
+  const pickup = checkoutForm.elements.deliveryType.value === "pickup";
+  $("deliveryAddress").hidden = pickup;
+  $("orderAddress").disabled = pickup;
+  $("orderAddress").required = !pickup;
+  $("pickupInfo").hidden = !pickup;
+  $("orderComment").placeholder = pickup ? "Пожелания к заказу" : "Подъезд, этаж или пожелания";
+  if (typeof renderCart === "function") renderCart();
+}
+checkoutForm.addEventListener("change", syncCheckout);
+window.addEventListener("pageshow", syncCheckout);
+syncCheckout();
+// Перехватываем нажатие до встроенной проверки обязательных полей.
+checkoutForm.querySelector('[type="submit"]').addEventListener("click", event=>{
+  if(ordersClosed){event.preventDefault();notify(ordersClosedText)}
+});
+checkoutForm.onsubmit = async (e) => {
+  e.preventDefault();
+  if (ordersClosed) return notify(ordersClosedText);
+  if (!user()) { notify("Для оформления заказа зарегистрируйтесь или войдите."); openAuth(true); return; }
+  if (!cart.length) return notify("Корзина пуста");
+  const f = new FormData(checkoutForm);
+  const deliveryType = f.get("deliveryType"), paymentMethod = f.get("paymentMethod");
+  const name = f.get("name").trim(), phone = f.get("phone").trim();
+  const address = deliveryType === "delivery" ? f.get("address").trim() : "";
+  const comment = f.get("comment").trim();
+  if (!name || !phone || phone === "+7") return notify("Укажите имя и телефон");
+  if (deliveryType === "delivery" && !address) {
+    $("orderAddress").focus();
+    return notify("Укажите адрес доставки");
+  }
+  const t = cartTotals();
+  const btn = checkoutForm.querySelector('button[type="submit"]');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  checkoutForm.dataset.pending = "true";
+  btn.textContent = "Отправка…";
+  try {
+    const result = await api("/api/orders", {method:"POST", body:JSON.stringify({
+      items:cart.map(x=>({id:x.id,modifiers:x.modifiers,name:x.name,price:x.price,qty:x.qty,cat:x.cat})),
+      total:t.total, payable:t.payable, redeemedPoints:t.redeemed, cashback:t.cashback, rewardMode:t.rewardMode,
+      name, phone, deliveryType, paymentMethod, address, comment
+    })});
+    if (result.user) updateStoredUser(result.user);
+    cart = [];
+    $("redeemPoints").value = 0;
+    renderCart();
+    checkoutForm.reset();
+    syncCheckout();
+    prefillCustomerForms(checkoutForm);
+    notify("Заказ №" + result.order.id.slice(0,8) + " принят! Статус заказа появится в профиле.");
+    if (user()) location.hash = "profile";
+  } catch(err) {
+    await refreshCartLoyalty();
+    notify(err.message || "Не удалось оформить заказ");
+  } finally {
+    delete checkoutForm.dataset.pending;
+    btn.disabled = false;
+    btn.textContent = "Оформить заказ →";
+  }
+};
+window.addEventListener("hashchange",route);renderCart();route();prefillCustomerForms();
+(function mountSupportDock(){
+  function mount(){
+    const button=document.getElementById('supportFloat');
+    const chat=document.getElementById('supportChat');
+    if(!button || !chat) return;
+    let dock=document.getElementById('supportDock');
+    if(!dock){dock=document.createElement('div');dock.id='supportDock';dock.setAttribute('aria-label','Тех. поддержка');}
+    // Keep the dock outside all page/header wrappers so transforms and layout rules
+    // cannot move it to the top of the page.
+    if(dock.parentElement!==document.body) document.body.appendChild(dock);
+    if(chat.parentElement!==dock) dock.appendChild(chat);
+    if(button.parentElement!==dock) dock.appendChild(button);
+    dock.style.setProperty('position','fixed','important');
+    dock.style.setProperty('left','12px','important');
+    dock.style.setProperty('right','auto','important');
+    dock.style.setProperty('top','auto','important');
+    dock.style.setProperty('bottom','calc(12px + env(safe-area-inset-bottom, 0px))','important');
+    dock.style.setProperty('z-index','2147483646','important');
+    dock.style.setProperty('display','flex','important');
+    dock.style.setProperty('flex-direction','column','important');
+    dock.style.setProperty('align-items','flex-start','important');
+    dock.style.setProperty('gap','10px','important');
+    dock.style.setProperty('width','max-content','important');
+    dock.style.setProperty('height','auto','important');
+    dock.style.setProperty('transform','none','important');
+  }
+  mount();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount,{once:true});
+  window.addEventListener('load',mount);
+  window.addEventListener('resize',mount);
+  window.addEventListener('pageshow',mount);
+})();
+(function setupNewsToast(){const cl=$("newsToastClose");if(cl)cl.onclick=()=>{const b=$("newsToast");dismissNewsToast(b&&b.dataset.newsId)};startLiveUpdates();checkNewNews()})();
+
+// Контент первого экрана и контакты редактируются в админке и применяются
+// без пересборки витрины. Карта и её виджет остаются статичными.
+async function applyCmsContent(){
+  const updateImage=async(selector,value)=>{
+    const node=document.querySelector(selector);
+    if(!node||!value||node.getAttribute("src")===value)return;
+    const preload=new Image();
+    preload.decoding="async";
+    preload.src=value;
+    try{if(preload.decode)await preload.decode();else await new Promise((resolve,reject)=>{preload.onload=resolve;preload.onerror=reject})}catch(_){/* покажем изображение после попытки загрузки */}
+    node.src=value;
+  };
+  try{
+    const response=await fetch("/api/site-content",{cache:"no-store"});
+    if(!response.ok)return;
+    const c=(await response.json()).content||{};
+    const text=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
+    const eyebrow=document.querySelector(".hero-copy .eyebrow");
+    const title=document.querySelector(".hero-copy h1");
+    if(c.heroTextVersion){
+      text(".hero-copy .eyebrow",c.heroEyebrow);
+      title.textContent=c.heroTitle||"";
+      title.hidden=!c.heroTitle;
+      if(title.hidden){
+        eyebrow.setAttribute("role","heading");
+        eyebrow.setAttribute("aria-level","1");
+      }else{
+        eyebrow.removeAttribute("role");
+        eyebrow.removeAttribute("aria-level");
+      }
+    }
+    text(".hero-copy p",c.heroDescription);
+    if(/^#[0-9a-f]{6}$/i.test(c.heroEyebrowColor||"")){const n=document.querySelector(".hero-copy .eyebrow");if(n)n.style.color=c.heroEyebrowColor}
+    if(/^#[0-9a-f]{6}$/i.test(c.heroTitleColor||"")){const n=document.querySelector(".hero-copy h1");if(n)n.style.color=c.heroTitleColor}
+    text(".promo-copy h2",c.loyaltyTitle);
+    text(".promo-copy p",c.loyaltyDescription);
+    $("pickupAddress").textContent = c.contactAddress || "г. Зерноград, ул. Карла Маркса, 21";
+    $("pickupHours").textContent = c.contactHours || "";
+    // Пустые настройки не должны стирать контакты, указанные в разметке.
+    document.querySelectorAll(".map-address [data-map-contact]").forEach(node=>{
+      const key=node.dataset.mapContact;
+      const value=typeof c[key]==="string" ? c[key].trim() : "";
+      node.dataset.originalText = node.dataset.originalText ?? node.textContent;
+      if(key==="contactPhone"){
+        node.dataset.originalHref = node.dataset.originalHref ?? node.getAttribute("href");
+        const number=value.replace(/[^+\d]/g,"");
+        const valid=/^\+?\d+$/.test(number);
+        node.textContent=valid ? value : node.dataset.originalText;
+        node.href=valid ? "tel:"+number : node.dataset.originalHref;
+      }else{
+        node.textContent=value || node.dataset.originalText;
+      }
+    });
+    const footerContact=document.querySelector("footer .footer-note");
+    if(footerContact)footerContact.textContent=[c.contactAddress,c.contactHours,c.contactPhone].filter(Boolean).join(" · ");
+    document.querySelectorAll("#bookingForm .hint:not(#bookingStatus)").forEach(n=>{if(c.bookingHint)n.textContent=c.bookingHint});
+    const phone=(c.contactPhone||"").replace(/[^+\d]/g,"");
+    document.querySelectorAll('a[href^="tel:"]:not([data-map-contact])').forEach(a=>{if(phone)a.href="tel:"+phone;if(c.contactPhone)a.textContent=c.contactPhone});
+    await Promise.all([updateImage(".hero-visual img",c.heroImage),updateImage(".promo-grid img",c.loyaltyImage)]);
+  }catch(_){/* сайт продолжает работать со встроенными значениями */}
+  finally{document.documentElement.classList.add("cms-ready")}
+}
+applyCmsContent();
+setInterval(applyCmsContent,30000);
+window.addEventListener("storage",e=>{if(e.key==="makosh:cms-updated")applyCmsContent()});
+if("BroadcastChannel" in window){const channel=new BroadcastChannel("makosh-cms");channel.onmessage=e=>{if(e.data?.type==="updated")applyCmsContent()}}
+
+</script>
+</body></html>

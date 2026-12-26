@@ -1,0 +1,20 @@
+{
+  "name": "makosh-restaurant-site",
+  "version": "1.2.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/integration.js",
+    "test:resend": "node scripts/test-resend.js"
+  },
+  "dependencies": {
+    "htmlparser2": "10.0.0",
+    "ipaddr.js": "^2.5.0",
+    "pg": "^8.13.1",
+    "resend": "^6.50.0",
+    "sharp": "^0.35.6"
+  }
+}
