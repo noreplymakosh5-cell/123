@@ -8,6 +8,7 @@ module.exports = async function createState({ db, dataDir, readJson, writeJson }
     orders: [],
     bookings: [],
     passwordResets: [],
+    flashcallVerifications: [],
     birthdayRewards: [],
     rewardRates: { ...require("./rewards").defaults },
     greetingTemplate: {

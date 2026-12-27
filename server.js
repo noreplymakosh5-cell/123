@@ -1189,6 +1189,110 @@ async function route(req, res, pathname) {
     return send(res, 200, { ok: true, message: "Пароль изменён. Войдите с новым паролем." });
   }
 
+  // FlashCall phone verification. The provider token never leaves this server.
+  if (pathname === "/api/verification/flashcall/start" && method === "POST") {
+    const token = String(process.env.FLASHCALL_TOKEN || "").trim();
+    if (!token) return send(res, 503, { error: "Подтверждение телефона временно не настроено. Попробуйте позже." });
+    const body = req.body || {};
+    const raw = String(body.phone || "").trim();
+    if (!/^7\d{10}$/.test(raw))
+      return send(res, 400, { error: "Введите российский номер из 11 цифр, начиная с 7." });
+    const ip = process.env.TRUST_PROXY === "1"
+      ? String(req.headers["x-forwarded-for"] || "").split(",").pop().trim()
+      : String(req.socket.remoteAddress || "unknown");
+    limit("flashcall-start:" + ip, 5);
+    const phone = "+7" + raw.slice(1);
+    let response;
+    try {
+      response = await fetch("https://flashcall.ru/api/v1/get-phone", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, phone }),
+        signal: AbortSignal.timeout(10000),
+      });
+    } catch {
+      return send(res, 502, { error: "Не удалось связаться с сервисом подтверждения. Попробуйте ещё раз." });
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.id || !data.phone || !Number.isFinite(Number(data.expiresIn))) {
+      const providerMessage = String(data.error || data.message || "").toLowerCase();
+      const message = response.status === 402 || /баланс|средств|недостат/.test(providerMessage)
+        ? "Недостаточно средств для проверки этого номера. Можно бесплатно проверить номер, добавленный в профиле FlashCall как тестовый."
+        : "Сервис не смог создать проверку. Проверьте баланс и настройки проекта FlashCall.";
+      return send(res, response.status === 429 ? 429 : 502, { error: message });
+    }
+    const verificationId = crypto.randomUUID();
+    const expiresIn = Math.max(1, Math.min(180, Math.floor(Number(data.expiresIn))));
+    const checks = state.read("flashcallVerifications");
+    const now = Date.now();
+    const active = checks.filter((item) => item.expiresAt > now && !item.consumedAt);
+    active.push({
+      id: verificationId,
+      flashcallId: String(data.id),
+      phone,
+      callTo: String(data.phone),
+      status: "PENDING",
+      createdAt: new Date(now).toISOString(),
+      expiresAt: now + expiresIn * 1000,
+      confirmedAt: null,
+      consumedAt: null,
+    });
+    await state.write("flashcallVerifications", active);
+    return send(res, 200, { verificationId, callTo: String(data.phone), expiresIn });
+  }
+
+  const flashcallStatusMatch = /^\/api\/verification\/flashcall\/([a-f0-9-]{36})$/.exec(pathname);
+  if (flashcallStatusMatch && method === "GET") {
+    const token = String(process.env.FLASHCALL_TOKEN || "").trim();
+    if (!token) return send(res, 503, { error: "Подтверждение телефона временно не настроено." });
+    const verificationId = flashcallStatusMatch[1];
+    const checks = state.read("flashcallVerifications");
+    const check = checks.find((item) => item.id === verificationId);
+    if (!check || check.consumedAt) return send(res, 404, { error: "Проверка не найдена. Начните заново." });
+    const ip = process.env.TRUST_PROXY === "1"
+      ? String(req.headers["x-forwarded-for"] || "").split(",").pop().trim()
+      : String(req.socket.remoteAddress || "unknown");
+    limit("flashcall-status:" + ip, 45);
+    if (check.status === "CONFIRMED")
+      return send(res, 200, { status: "CONFIRMED", expiresIn: 0 });
+    if (check.status === "EXPIRED" || Date.now() >= check.expiresAt) {
+      check.status = "EXPIRED";
+      await state.write("flashcallVerifications", checks);
+      return send(res, 200, { status: "EXPIRED", expiresIn: 0 });
+    }
+    let response;
+    try {
+      const query = new URLSearchParams({ token, id: check.flashcallId });
+      response = await fetch("https://flashcall.ru/api/v1/status?" + query.toString(), {
+        signal: AbortSignal.timeout(10000),
+      });
+    } catch {
+      return send(res, 502, { error: "Не удалось проверить звонок. Повторите проверку." });
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !["PENDING", "CONFIRMED", "EXPIRED"].includes(data.status))
+      return send(res, 502, { error: "Сервис подтверждения временно недоступен." });
+    if (data.status === "CONFIRMED") {
+      const caller = String(data.callerPhone || "").replace(/\D/g, "");
+      const expected = check.phone.replace(/\D/g, "");
+      if (caller && caller !== expected && caller !== expected.slice(1))
+        return send(res, 400, { error: "Номер звонящего не совпадает с проверяемым номером." });
+      check.status = "CONFIRMED";
+      check.confirmedAt = new Date().toISOString();
+      await state.write("flashcallVerifications", checks);
+      return send(res, 200, { status: "CONFIRMED", expiresIn: 0 });
+    }
+    if (data.status === "EXPIRED" || Date.now() >= check.expiresAt) {
+      check.status = "EXPIRED";
+      await state.write("flashcallVerifications", checks);
+      return send(res, 200, { status: "EXPIRED", expiresIn: 0 });
+    }
+    return send(res, 200, {
+      status: "PENDING",
+      expiresIn: Math.max(0, Math.ceil((check.expiresAt - Date.now()) / 1000)),
+    });
+  }
+
   // Auth: register / login
   if (req.method === "POST" && (pathname === "/api/register" || pathname === "/api/login")) {
     if (pathname === "/api/login" && req.body.staff === true) control.audit(req, res, pathname);
@@ -1205,6 +1309,20 @@ async function route(req, res, pathname) {
       if (pathname === "/api/register" && rawPhone && !/^7\d{10}$/.test(rawPhone))
         return send(res, 400, { error: "Номер должен содержать ровно 11 цифр и начинаться с 7. Пример: 79996996456." });
       const phone = normalizePhone(rawPhone);
+      let flashcallCheck = null;
+      if (pathname === "/api/register" && phone) {
+        const verificationId = String(body.flashcallVerificationId || "");
+        const checks = state.read("flashcallVerifications");
+        flashcallCheck = checks.find((item) =>
+          item.id === verificationId &&
+          item.phone === phone &&
+          item.status === "CONFIRMED" &&
+          !item.consumedAt &&
+          Date.now() - Date.parse(item.confirmedAt || 0) <= 10 * 60 * 1000
+        );
+        if (!flashcallCheck)
+          return send(res, 400, { error: "Сначала подтвердите номер телефона через звонок FlashCall." });
+      }
       const legacyEmail = submittedEmail.toLowerCase();
       const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(legacyEmail);
       const birthDate = normalizeBirthDate(body.birthDate);
@@ -1213,8 +1331,8 @@ async function route(req, res, pathname) {
         return send(res, 400, { error: "Укажите корректный номер телефона." });
       if (pathname === "/api/register" && submittedEmail && !validEmail)
         return send(res, 400, { error: "Проверьте адрес электронной почты." });
-      if (pathname === "/api/register" && !phone && !validEmail)
-        return send(res, 400, { error: "Укажите номер телефона или электронную почту." });
+      if (pathname === "/api/register" && !phone)
+        return send(res, 400, { error: "Для регистрации укажите российский номер телефона и подтвердите его звонком." });
       if (pathname === "/api/register" && (validEmail || body.birthDate) && !birthDate)
         return send(res, 400, { error: "Укажите корректную дату рождения." });
       if (pathname === "/api/login" && !phone && !validEmail)
@@ -1258,6 +1376,13 @@ async function route(req, res, pathname) {
         };
         users.push(user);
         await writeUsers(users);
+        if (flashcallCheck) {
+          const checks = state.read("flashcallVerifications");
+          const used = checks.find((item) => item.id === flashcallCheck.id && !item.consumedAt);
+          if (!used) return send(res, 409, { error: "Подтверждение уже использовано. Начните регистрацию заново." });
+          used.consumedAt = new Date().toISOString();
+          await state.write("flashcallVerifications", checks);
+        }
         await syncBirthdayBonuses();
         const token = createToken();
         const sessions = { ...readSessions() };
