@@ -899,7 +899,7 @@ body.auth-open .modal-bg{z-index:2147483645}
     <div class="field" id="nameWrap"><label for="authName">Имя</label><input id="authName" maxlength="100" placeholder="Ваше имя" autocomplete="name"></div>
     <div class="field" id="phoneWrap"><label for="authPhone">Телефон</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="7[0-9]{10}" placeholder="79996996456" autocomplete="tel" aria-describedby="authPhoneHint"><small class="hint" id="authPhoneHint">Ровно 11 цифр, начиная с 7. Например: 79996996456</small></div> 
     <div class="field" id="flashcallBox" hidden>
-      <button class="btn outline" type="button" id="flashcallStart" style="width:100%">Получить номер для звонка</button>
+      <button class="btn outline" type="button" id="flashcallStart" style="width:100%;display:none">Запросить номер повторно</button>
       <div id="flashcallStatus" class="hint" role="status" aria-live="polite" style="margin-top:10px">Для регистрации подтвердите номер телефона звонком.</div>
       <div id="flashcallCallPanel" hidden style="margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">
         <div class="hint">Позвоните с регистрируемого телефона на этот номер:</div>
@@ -908,7 +908,6 @@ body.auth-open .modal-bg{z-index:2147483645}
         <div class="hint" id="flashcallCountdown" style="margin-top:8px"></div>
       </div>
     </div>
-    <div class="field"><label id="loginLabel" for="authEmail">Электронная почта</label><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
     <div class="field" id="birthDateWrap"><label for="authBirthDate">Дата рождения</label><input id="authBirthDate" type="date" autocomplete="bday"></div>
     <div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" minlength="6" maxlength="200" required placeholder="Минимум 6 символов" autocomplete="new-password"></div>
     <button class="btn" id="authSubmit" type="submit">Зарегистрироваться</button>
@@ -1225,25 +1224,17 @@ function openAuth(isRegister=true){
  $("authModal").classList.add("open");
  $("regTab").classList.toggle("active",register);
  $("loginTab").classList.toggle("active",!register);
- for(const id of ["nameWrap","phoneWrap","birthDateWrap"]){
+ for(const id of ["nameWrap","birthDateWrap"]){
    $(id).style.display=register?"grid":"none";
    $(id).querySelector("input").disabled=!register;
  }
- $("flashcallBox").hidden=!register;
+ $("phoneWrap").style.display="grid";
+ $("authPhone").disabled=false;
+ $("flashcallBox").hidden=false;
  $("authName").required=$("authBirthDate").required=register;
- const login=$("authEmail");
- if(register && login.value && !login.value.includes("@")){
-   $("authPhone").value=login.value;
-   login.value="";
- }else if(!register && !login.value)login.value=$("authPhone").value;
- login.type=register?"email":"text";
- login.required=!register;
- login.autocomplete=register?"email":"username";
- login.placeholder=register?"name@example.com":"+7 900 000-00-00 или name@example.com";
- $("loginLabel").textContent=register?"Электронная почта":"Телефон или электронная почта";
  $("authTitle").textContent=register?"Создать аккаунт":"С возвращением";
- $("authHint").textContent=register?"Укажите телефон или почту. Можно заполнить оба поля.":"Введите телефон или почту и пароль.";
- $("authNote").textContent=register?"Телефон пригодится для заказов и бронирования, почта — для восстановления пароля. Дату рождения изменить нельзя.":"Восстановить пароль можно через почту, указанную при регистрации.";
+ $("authHint").textContent=register?"Укажите имя, российский номер телефона, дату рождения и пароль.":"Введите российский номер телефона и пароль.";
+ $("authNote").textContent=register?"После отправки формы подтвердите номер звонком FlashCall.":"Для входа также потребуется подтвердить номер звонком FlashCall.";
  $("forgotPassword").style.display=register?"none":"block";
  $("authSubmit").textContent=register?"Зарегистрироваться":"Войти";
  $("authPassword").autocomplete=register?"new-password":"current-password";
@@ -1259,7 +1250,7 @@ function clearFlashcall(){
   const panel=$("flashcallCallPanel"),status=$("flashcallStatus"),button=$("flashcallStart"),countdown=$("flashcallCountdown");
   if(panel)panel.hidden=true;
   if(status)status.textContent="Для регистрации подтвердите номер телефона звонком.";
-  if(button){button.disabled=false;button.textContent="Получить номер для звонка";}
+  if(button){button.disabled=false;button.textContent="Запросить номер повторно";button.style.display="none";}
   if(countdown)countdown.textContent="";
 }
 function flashcallCountdownTick(){
@@ -1282,6 +1273,8 @@ async function pollFlashcallStatus(){
       $("flashcallCountdown").textContent="";
       $("flashcallStart").disabled=true;
       $("flashcallStart").textContent="Номер подтверждён";
+      $("flashcallStart").style.display="none";
+      $("authForm").requestSubmit();
       return;
     }
     if(data.status==="EXPIRED"||Date.now()>=flashcallDeadline){
@@ -1290,6 +1283,7 @@ async function pollFlashcallStatus(){
       $("flashcallStatus").textContent="Время ожидания истекло. Запросите новый номер и повторите звонок.";
       $("flashcallStart").disabled=false;
       $("flashcallStart").textContent="Получить новый номер";
+      $("flashcallStart").style.display="block";
       return;
     }
     flashcallPoll=setTimeout(pollFlashcallStatus,2000);
@@ -1308,8 +1302,9 @@ async function startFlashcallVerification(){
   clearFlashcall();
   flashcallBusy=true;
   const button=$("flashcallStart");
-  button.disabled=true;button.textContent="Запрашиваем номер…";
+  button.disabled=true;button.style.display="none";button.textContent="Запрашиваем номер…";
   $("flashcallStatus").textContent="Создаём проверку FlashCall…";
+  $("flashcallCallPanel").hidden=true;
   try{
     const response=await fetch("/api/verification/flashcall/start",{
       method:"POST",headers:{"Content-Type":"application/json"},
@@ -1331,7 +1326,7 @@ async function startFlashcallVerification(){
     flashcallPoll=setTimeout(pollFlashcallStatus,1200);
   }catch(error){
     $("flashcallStatus").textContent=error.message||"Не удалось начать проверку.";
-    button.disabled=false;button.textContent="Повторить запрос";
+    button.disabled=false;button.textContent="Запросить номер повторно";button.style.display="block";
   }finally{flashcallBusy=false;}
 }
 $("flashcallStart").addEventListener("click",startFlashcallVerification);
@@ -2084,26 +2079,38 @@ $("passwordRequestForm").onsubmit=async e=>{e.preventDefault();const form=e.curr
 $("passwordChangeForm").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,status=$("resetChangeStatus"),button=form.querySelector("button");button.disabled=true;try{const result=await api("/api/password/reset",{method:"POST",body:JSON.stringify({token:$("resetToken").value,password:$("resetNewPassword").value})});status.textContent=result.message||"Пароль изменён.";setTimeout(()=>{$("passwordResetModal").classList.remove("open");document.body.classList.remove("auth-open");location.hash="profile"},900)}catch(error){status.textContent=error.message}finally{button.disabled=false}};
 $("authForm").onsubmit=async e=>{
  e.preventDefault();
- const login=$("authEmail").value.trim();
  const payload={password:$("authPassword").value};
  const creating=register;
+ const phone=$("authPhone").value.trim();
+ if(!/^7\\d{10}$/.test(phone)){
+   authPhoneInput.setCustomValidity("Введите ровно 11 цифр, начиная с 7.");
+   authPhoneInput.reportValidity();authPhoneInput.focus();return;
+ }
+ payload.phone=phone;
  if(creating){
    payload.name=$("authName").value.trim();
    payload.birthDate=$("authBirthDate").value;
-   payload.phone=$("authPhone").value.trim();
-   if(!/^7\d{10}$/.test(payload.phone)){authPhoneInput.setCustomValidity("Введите ровно 11 цифр, начиная с 7.");authPhoneInput.reportValidity();authPhoneInput.focus();return;}
-   if(!flashcallVerificationId||flashcallVerifiedPhone!==payload.phone||flashcallRequestedPhone!==payload.phone){
-     notify("Сначала подтвердите номер звонком FlashCall.");
-     $("flashcallBox").scrollIntoView({behavior:"smooth",block:"center"});
-     return;
-   }
-   payload.flashcallVerificationId=flashcallVerificationId;
-   payload.email=login.toLowerCase();
- }else payload.login=login;
+ }else{
+   payload.login=phone;
+ }
+ // После нажатия «Зарегистрироваться» или «Войти» сразу запрашиваем номер FlashCall.
+ // Авторизация не выполняется, пока сервер не подтвердит звонок с указанного телефона.
+ if(!flashcallVerificationId || flashcallRequestedPhone!==phone){
+   $("flashcallBox").hidden=false;
+   $("flashcallBox").scrollIntoView({behavior:"smooth",block:"center"});
+   await startFlashcallVerification();
+   return;
+ }
+ if(flashcallVerifiedPhone!==phone){
+   notify("Позвоните на номер FlashCall, показанный ниже. После подтверждения продолжим автоматически.");
+   $("flashcallBox").scrollIntoView({behavior:"smooth",block:"center"});
+   return;
+ }
+ payload.flashcallVerificationId=flashcallVerificationId;
  const submit=$("authSubmit");
  if(submit.disabled)return;
  submit.disabled=true;
- submit.textContent="Подождите…";
+ submit.textContent="Подтверждаем аккаунт…";
  try{
    const result=await api(creating?"/api/register":"/api/login",{method:"POST",body:JSON.stringify(payload)});
    const u=result.user;
@@ -2113,7 +2120,7 @@ $("authForm").onsubmit=async e=>{
    cartOwnerId=u.id;
    $("redeemPoints").value=0;
    renderCart();
-   notify(creating?(result.emailSent===true?"Аккаунт создан. Проверьте e-mail.":result.emailSent===false?"Аккаунт создан, но письмо не отправлено.":"Аккаунт создан"):"Вы вошли в аккаунт");
+   notify(creating?"Аккаунт создан":"Вы вошли в аккаунт");
    $("authForm").reset();
    clearFlashcall();
    $("authClose").click();

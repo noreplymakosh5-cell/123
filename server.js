@@ -1310,7 +1310,8 @@ async function route(req, res, pathname) {
         return send(res, 400, { error: "Номер должен содержать ровно 11 цифр и начинаться с 7. Пример: 79996996456." });
       const phone = normalizePhone(rawPhone);
       let flashcallCheck = null;
-      if (pathname === "/api/register" && phone) {
+      const needsFlashcall = pathname === "/api/register" || (pathname === "/api/login" && body.staff !== true);
+      if (needsFlashcall && phone) {
         const verificationId = String(body.flashcallVerificationId || "");
         const checks = state.read("flashcallVerifications");
         flashcallCheck = checks.find((item) =>
@@ -1335,7 +1336,11 @@ async function route(req, res, pathname) {
         return send(res, 400, { error: "Для регистрации укажите российский номер телефона и подтвердите его звонком." });
       if (pathname === "/api/register" && (validEmail || body.birthDate) && !birthDate)
         return send(res, 400, { error: "Укажите корректную дату рождения." });
-      if (pathname === "/api/login" && !phone && !validEmail)
+      if (pathname === "/api/login" && body.staff !== true && !phone)
+        return send(res, 400, { error: "Для входа укажите российский номер телефона и подтвердите его звонком." });
+      if (pathname === "/api/login" && body.staff !== true && !flashcallCheck)
+        return send(res, 400, { error: "Сначала подтвердите номер телефона через звонок FlashCall." });
+      if (pathname === "/api/login" && body.staff === true && !phone && !validEmail)
         return send(res, 400, { error: "Укажите электронную почту или номер телефона." });
       if (password.length < 6 || password.length > 200) {
         return send(res, 400, { error: "Пароль должен содержать минимум 6 символов." });
@@ -1417,6 +1422,13 @@ async function route(req, res, pathname) {
       }
       if (user.banned) {
         return send(res, 403, { error: "Аккаунт заблокирован. Обратитесь в кафе." });
+      }
+      if (pathname === "/api/login" && body.staff !== true && flashcallCheck) {
+        const checks = state.read("flashcallVerifications");
+        const used = checks.find((item) => item.id === flashcallCheck.id && !item.consumedAt && item.status === "CONFIRMED");
+        if (!used) return send(res, 409, { error: "Подтверждение уже использовано. Начните вход заново." });
+        used.consumedAt = new Date().toISOString();
+        await state.write("flashcallVerifications", checks);
       }
       const token = createToken();
       const sessions = { ...readSessions() };
