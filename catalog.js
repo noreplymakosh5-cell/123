@@ -372,6 +372,7 @@ module.exports = async function catalog({
     orderLines,
     serveImage: publishedImages.serve,
     publicMenu: () => view,
+    publicCategories: () => ({ categories: categories.map(({ id, name, sort, available }) => ({ id, name, sort, available })), revision: menuRev }),
     publicNews: () => feed,
     publicReviews,
     submitReview,

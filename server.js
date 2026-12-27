@@ -826,6 +826,25 @@ const server = http.createServer(async (req, res) => {
     } catch {
       fail(400, "Некорректный адрес.");
     }
+    // Render terminates TLS before forwarding requests to Node. Redirect
+    // plain HTTP requests to HTTPS using the original, validated host.
+    const forwardedProto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();
+    const requestHost = String(req.headers.host || "").toLowerCase();
+    const allowedHosts = new Set([
+      new URL(site).host.toLowerCase(),
+      new URL(panel).host.toLowerCase(),
+      "makosh.online",
+      "www.makosh.online",
+      ...(renderUrl ? [new URL(renderUrl).host.toLowerCase()] : []),
+      ...(process.env.RENDER_EXTERNAL_HOSTNAME ? [String(process.env.RENDER_EXTERNAL_HOSTNAME).toLowerCase()] : []),
+    ]);
+    if (production && forwardedProto === "http" && allowedHosts.has(requestHost)) {
+      res.writeHead(308, { Location: "https://" + requestHost + req.url, "Cache-Control": "no-store" });
+      return res.end();
+    }
+    if (production && forwardedProto === "https") {
+      res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
     let pathname;
     try {
       pathname = decodeURIComponent(url.pathname);
@@ -1020,9 +1039,12 @@ async function route(req, res, pathname) {
   if (method === "GET" && pathname.startsWith("/api/menu-image/"))
     return catalog.serveImage(res, pathname);
 
-  // Public menu
+  // Public menu and its category metadata.
   if (req.method === "GET" && pathname === "/api/menu") {
     return send(res, 200, { items: catalog.publicMenu() });
+  }
+  if (req.method === "GET" && pathname === "/api/menu-categories") {
+    return send(res, 200, catalog.publicCategories());
   }
 
   // Public news
