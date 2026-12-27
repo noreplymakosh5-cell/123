@@ -170,6 +170,7 @@ const pages = [
   ["support", "Сообщения", "MessagesSquare", "operator"],
   ["adminProducts", "Товары и услуги", "UtensilsCrossed", "editor", "Контент"],
   ["adminNews", "Новости", "Newspaper", "editor"],
+  ["adminReviews", "Отзывы", "Star", "admin", "Контент"],
   ["adminCertificates", "Сертификаты", "Ticket", "*"],
   ["adminRewards", "Баллы и кешбек", "Banknote", "admin"],
   ["adminAI", "Макошь ИИ", "Sparkles", "editor"],
@@ -323,6 +324,13 @@ async function remove(route, rev, label) {
 }
 const actions = {
   close: () => modal.close(),
+  deleteReview: async (id) => {
+    if (!confirm("Удалить этот отзыв? Это действие нельзя отменить.")) return;
+    await api("admin/reviews/" + encodeURIComponent(id), null, undefined, "DELETE");
+    state.items = (state.items || []).filter((item) => String(item.id) !== String(id));
+    paint();
+    toast("Отзыв удалён");
+  },
   tab: (id) => {
     tab = id;
     term = "";
@@ -886,6 +894,7 @@ async function load(silent = false) {
       }
     } else if (page === "adminUser") next = await get("users/" + encodeURIComponent(profileId));
     else if (page === "adminOrder") next = { order: await get("orders/" + encodeURIComponent(orderId)) };
+    else if (page === "adminReviews") next = await api("reviews");
     else if (endpoints[page]) {
       const route = page === "adminOrders"
         ? endpoints[page] + "?board=" + encodeURIComponent(boardView) + "&limit=" + boardLimit + "&period=all"
@@ -935,6 +944,25 @@ setInterval(() => {
     api("me").catch(error);
   else load(true);
 }, 10000);
+function reviews() {
+  const items = Array.isArray(state.items) ? state.items : [];
+  if (!items.length) return card(empty("Отзывов пока нет.", "Star"));
+  return `<div class="stack-list">${items.map((item) => `
+    <article class="item" style="padding:18px;margin-bottom:12px">
+      <div class="row" style="align-items:flex-start;gap:14px">
+        <div style="flex:1;min-width:0">
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <strong>${esc(item.name || "Гость")}</strong>
+            <span class="muted">${"★".repeat(Math.max(0, Math.min(5, Number(item.rating) || 0)))}${"☆".repeat(5-Math.max(0, Math.min(5, Number(item.rating) || 0)))}</span>
+            <small class="muted">${esc(date(item.createdAt))}</small>
+          </div>
+          <p style="white-space:pre-wrap;margin:10px 0">${esc(item.body || "")}</p>
+          ${item.image ? `<a href="${esc(item.image)}" target="_blank" rel="noopener"><img src="${esc(item.image)}" alt="Фото к отзыву" style="display:block;max-width:min(100%,360px);max-height:260px;object-fit:cover;border-radius:12px"></a>` : ""}
+        </div>
+        <button class="danger" type="button" data-action="deleteReview" data-id="${esc(item.id)}">Удалить</button>
+      </div>
+    </article>`).join("")}</div>`;
+}
 function paint() {
   const renderer = {
     adminDashboard: dashboard,
@@ -945,6 +973,7 @@ function paint() {
     adminBookings: bookings,
     adminProducts: products,
     adminNews: news,
+    adminReviews: reviews,
     adminClients: clients,
     adminAI: makoshAI,
     support: messages,
