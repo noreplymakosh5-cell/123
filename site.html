@@ -903,7 +903,7 @@ body.auth-open .modal-bg{z-index:2147483645}
       <div id="flashcallStatus" class="hint" role="status" aria-live="polite" style="margin-top:10px">Для регистрации подтвердите номер телефона звонком.</div>
       <div id="flashcallCallPanel" hidden style="margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">
         <div class="hint">Позвоните с регистрируемого телефона на этот номер:</div>
-        <a id="flashcallCallLink" href="#" style="display:block;font-size:26px;font-weight:800;color:var(--gold2);margin:8px 0;overflow-wrap:anywhere"></a>
+        <a id="flashcallCallLink" href="#" title="На телефоне откроется набор номера, на компьютере номер скопируется" style="display:block;font-size:26px;font-weight:800;color:var(--gold2);margin:8px 0;overflow-wrap:anywhere"></a>
         <button type="button" class="btn outline" id="flashcallCopy" style="margin-top:4px">Скопировать номер</button>
         <div class="hint" id="flashcallCountdown" style="margin-top:8px"></div>
       </div>
@@ -1339,6 +1339,24 @@ $("flashcallCopy").addEventListener("click",async()=>{
   const number=$("flashcallCallLink").textContent;
   try{await navigator.clipboard.writeText(number);notify("Номер скопирован");}
   catch(_){notify("Не удалось скопировать номер. Выделите его вручную.");}
+});
+$("flashcallCallLink").addEventListener("click",async(event)=>{
+  const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  if(isMobile)return; // На телефоне оставляем стандартное действие tel: — откроется приложение звонков.
+  event.preventDefault(); // На компьютере вместо открытия приложения копируем номер.
+  const number=$("flashcallCallLink").textContent.trim();
+  try{
+    await navigator.clipboard.writeText(number);
+    notify("Номер скопирован");
+  }catch(_){
+    const helper=document.createElement("textarea");
+    helper.value=number;helper.setAttribute("readonly","");
+    helper.style.position="fixed";helper.style.opacity="0";
+    document.body.appendChild(helper);helper.select();
+    const copied=document.execCommand("copy");helper.remove();
+    notify(copied?"Номер скопирован":"Не удалось скопировать номер. Выделите его вручную.");
+  }
 });
 const authPhoneInput=$("authPhone");
 authPhoneInput.addEventListener("input",()=>{
