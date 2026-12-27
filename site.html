@@ -897,7 +897,17 @@ body.auth-open .modal-bg{z-index:2147483645}
   <div class="tabs"><button class="tab active" id="regTab">Регистрация</button><button class="tab" id="loginTab">Вход</button></div>
   <form id="authForm">
     <div class="field" id="nameWrap"><label for="authName">Имя</label><input id="authName" maxlength="100" placeholder="Ваше имя" autocomplete="name"></div>
-    <div class="field" id="phoneWrap"><label for="authPhone">Телефон</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="7[0-9]{10}" placeholder="79996996456" autocomplete="tel" aria-describedby="authPhoneHint"><small class="hint" id="authPhoneHint">Ровно 11 цифр, начиная с 7. Например: 79996996456</small></div>
+    <div class="field" id="phoneWrap"><label for="authPhone">Телефон</label><input id="authPhone" type="tel" inputmode="numeric" maxlength="11" minlength="11" pattern="7[0-9]{10}" placeholder="79996996456" autocomplete="tel" aria-describedby="authPhoneHint"><small class="hint" id="authPhoneHint">Ровно 11 цифр, начиная с 7. Например: 79996996456</small></div> 
+    <div class="field" id="flashcallBox" hidden>
+      <button class="btn outline" type="button" id="flashcallStart" style="width:100%">Получить номер для звонка</button>
+      <div id="flashcallStatus" class="hint" role="status" aria-live="polite" style="margin-top:10px">Для регистрации подтвердите номер телефона звонком.</div>
+      <div id="flashcallCallPanel" hidden style="margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">
+        <div class="hint">Позвоните с регистрируемого телефона на этот номер:</div>
+        <a id="flashcallCallLink" href="#" style="display:block;font-size:26px;font-weight:800;color:var(--gold2);margin:8px 0;overflow-wrap:anywhere"></a>
+        <button type="button" class="btn outline" id="flashcallCopy" style="margin-top:4px">Скопировать номер</button>
+        <div class="hint" id="flashcallCountdown" style="margin-top:8px"></div>
+      </div>
+    </div>
     <div class="field"><label id="loginLabel" for="authEmail">Электронная почта</label><input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email"></div>
     <div class="field" id="birthDateWrap"><label for="authBirthDate">Дата рождения</label><input id="authBirthDate" type="date" autocomplete="bday"></div>
     <div class="field"><label for="authPassword">Пароль</label><input id="authPassword" type="password" minlength="6" maxlength="200" required placeholder="Минимум 6 символов" autocomplete="new-password"></div>
@@ -1209,6 +1219,7 @@ setInterval(()=>{
 function routeHeaderAuthState(){const u=user();const b=$("profileShortcut");if(b)b.textContent=u?"Мой профиль":"Зарегистрироваться";const m=$("registerMobileLink");if(m){m.hidden=false;m.textContent=u?"Мой профиль":"Зарегистрироваться";m.setAttribute("aria-label",u?"Открыть мой профиль":"Зарегистрироваться")}}
 function route(){let raw=location.hash.slice(1)||"home";const resetMatch=raw.match(/^reset\/(.+)$/);if(resetMatch){openPasswordReset(decodeURIComponent(resetMatch[1]));raw="home"}let id=raw.split("/")[0];const adminUserMatch=raw.match(/^adminUser\/(.+)$/);if(adminUserMatch)id="adminUser";const adminRoutes=["adminDashboard","adminStatistics","adminOperations","adminClients","adminFeedback","adminProducts","adminNews","adminRewards","adminEmployees","adminTraffic","adminSecurity","adminPromotion","adminAI","adminExtensions","adminSettings"];if(!["home","reviews","booking","delivery","cart","profile","news","support","adminUser","adminOrders",...adminRoutes].includes(id))id="home";const u=user();const isAdmin=!!(u&&u.role==="admin");const profileShortcut=$("profileShortcut");if(profileShortcut)profileShortcut.textContent=u?"Мой профиль":"Зарегистрироваться";const mobileRegister=$("registerMobileLink");if(mobileRegister){mobileRegister.hidden=false;mobileRegister.textContent=u?"Мой профиль":"Зарегистрироваться";}["supportNavLink","supportMobileLink"].forEach(k=>{const a=$(k);if(a){a.hidden=!isAdmin;a.textContent="Сообщения"}});const supportFloat=$("supportFloat");if(supportFloat)supportFloat.hidden=isAdmin;if(id==="support"&&!u){openAuth(false);location.hash="profile";return}if((id==="adminUser"||id==="adminOrders"||adminRoutes.includes(id))&&(!u||u.role!=="admin")){location.hash="profile";return}document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));$("nav").classList.remove("open");$("hamb").setAttribute("aria-expanded","false");if(id==="adminAI")openGreetings();if(id==="adminRewards")openRewards();if(id==="profile")renderProfile();if(id==="reviews")renderReviews();if(id==="support"){ $("supportPageTitle").textContent=u&&u.role==="admin"?"Сообщения":"Тех. поддержка";$("supportPageIntro").textContent=u&&u.role==="admin"?"Обращения покупателей и ответы в личных диалогах.":"Напишите нам — администратор ответит в этом разделе.";loadMessageCenter()}if(id==="delivery"){renderMenu();if(menuLoadId)refreshCategories().catch(()=>{})}if(id==="news"){renderNews()}if(id==="cart"){syncCheckout();renderCart();refreshCartLoyalty()}if(id==="adminUser"&&adminUserMatch){renderAdminUserPage(decodeURIComponent(adminUserMatch[1]))}if(id==="adminOrders"||id==="adminDashboard"){startOrdersPolling()}else{stopOrdersPolling()}if(id==="adminClients")loadAdminUsers();if(id==="adminProducts")loadAdminMenu();if(id==="adminNews")loadAdminNews();if(raw==="loyalty")$("loyalty").scrollIntoView();else window.scrollTo(0,0);checkNewNews()}
 function openAuth(isRegister=true){
+ clearFlashcall();
  register=isRegister;
  document.body.classList.add("auth-open");
  $("authModal").classList.add("open");
@@ -1218,6 +1229,7 @@ function openAuth(isRegister=true){
    $(id).style.display=register?"grid":"none";
    $(id).querySelector("input").disabled=!register;
  }
+ $("flashcallBox").hidden=!register;
  $("authName").required=$("authBirthDate").required=register;
  const login=$("authEmail");
  if(register && login.value && !login.value.includes("@")){
@@ -1237,12 +1249,104 @@ function openAuth(isRegister=true){
  $("authPassword").autocomplete=register?"new-password":"current-password";
  $("authPassword").value="";
 }
+let flashcallVerificationId="", flashcallVerifiedPhone="", flashcallRequestedPhone="";
+let flashcallDeadline=0, flashcallClock=null, flashcallPoll=null, flashcallBusy=false;
+function clearFlashcall(){
+  if(flashcallClock)clearInterval(flashcallClock);
+  if(flashcallPoll)clearTimeout(flashcallPoll);
+  flashcallClock=null;flashcallPoll=null;
+  flashcallVerificationId="";flashcallVerifiedPhone="";flashcallRequestedPhone="";flashcallDeadline=0;
+  const panel=$("flashcallCallPanel"),status=$("flashcallStatus"),button=$("flashcallStart"),countdown=$("flashcallCountdown");
+  if(panel)panel.hidden=true;
+  if(status)status.textContent="Для регистрации подтвердите номер телефона звонком.";
+  if(button){button.disabled=false;button.textContent="Получить номер для звонка";}
+  if(countdown)countdown.textContent="";
+}
+function flashcallCountdownTick(){
+  const left=Math.max(0,Math.ceil((flashcallDeadline-Date.now())/1000));
+  $("flashcallCountdown").textContent=left>0?("Номер действует ещё "+left+" сек."): "Время действия номера истекло.";
+  if(left<=0&&flashcallClock){clearInterval(flashcallClock);flashcallClock=null;}
+}
+async function pollFlashcallStatus(){
+  if(!flashcallVerificationId)return;
+  try{
+    const response=await fetch("/api/verification/flashcall/"+encodeURIComponent(flashcallVerificationId),{cache:"no-store"});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Не удалось проверить звонок.");
+    if(data.status==="CONFIRMED"){
+      if(flashcallClock)clearInterval(flashcallClock);
+      if(flashcallPoll)clearTimeout(flashcallPoll);
+      flashcallClock=flashcallPoll=null;
+      flashcallVerifiedPhone=$("authPhone").value.trim();
+      $("flashcallStatus").textContent="✓ Номер подтверждён. Теперь можно завершить регистрацию.";
+      $("flashcallCountdown").textContent="";
+      $("flashcallStart").disabled=true;
+      $("flashcallStart").textContent="Номер подтверждён";
+      return;
+    }
+    if(data.status==="EXPIRED"||Date.now()>=flashcallDeadline){
+      if(flashcallClock)clearInterval(flashcallClock);
+      flashcallClock=null;
+      $("flashcallStatus").textContent="Время ожидания истекло. Запросите новый номер и повторите звонок.";
+      $("flashcallStart").disabled=false;
+      $("flashcallStart").textContent="Получить новый номер";
+      return;
+    }
+    flashcallPoll=setTimeout(pollFlashcallStatus,2000);
+  }catch(error){
+    $("flashcallStatus").textContent=(error.message||"Ошибка проверки.")+" Повторяем проверку…";
+    flashcallPoll=setTimeout(pollFlashcallStatus,3000);
+  }
+}
+async function startFlashcallVerification(){
+  if(flashcallBusy)return;
+  const phone=$("authPhone").value.trim();
+  if(!/^7\d{10}$/.test(phone)){
+    $("authPhone").setCustomValidity("Введите ровно 11 цифр, начиная с 7.");
+    $("authPhone").reportValidity();$("authPhone").focus();return;
+  }
+  clearFlashcall();
+  flashcallBusy=true;
+  const button=$("flashcallStart");
+  button.disabled=true;button.textContent="Запрашиваем номер…";
+  $("flashcallStatus").textContent="Создаём проверку FlashCall…";
+  try{
+    const response=await fetch("/api/verification/flashcall/start",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({phone}),cache:"no-store"
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"FlashCall не смог выдать номер для звонка.");
+    if(!data.verificationId||!data.callTo)throw new Error("FlashCall не вернул номер для звонка. Проверьте ответ API.");
+    flashcallVerificationId=String(data.verificationId);
+    flashcallRequestedPhone=phone;
+    flashcallDeadline=Date.now()+Math.max(1,Number(data.expiresIn)||60)*1000;
+    $("flashcallCallLink").textContent=data.callTo;
+    $("flashcallCallLink").href="tel:"+String(data.callTo).replace(/[^+\d]/g,"");
+    $("flashcallCallPanel").hidden=false;
+    $("flashcallStatus").textContent="Позвоните на номер выше именно с телефона "+phone+". Код вводить не нужно.";
+    button.textContent="Ожидаем звонок…";
+    flashcallCountdownTick();
+    flashcallClock=setInterval(flashcallCountdownTick,1000);
+    flashcallPoll=setTimeout(pollFlashcallStatus,1200);
+  }catch(error){
+    $("flashcallStatus").textContent=error.message||"Не удалось начать проверку.";
+    button.disabled=false;button.textContent="Повторить запрос";
+  }finally{flashcallBusy=false;}
+}
+$("flashcallStart").addEventListener("click",startFlashcallVerification);
+$("flashcallCopy").addEventListener("click",async()=>{
+  const number=$("flashcallCallLink").textContent;
+  try{await navigator.clipboard.writeText(number);notify("Номер скопирован");}
+  catch(_){notify("Не удалось скопировать номер. Выделите его вручную.");}
+});
 const authPhoneInput=$("authPhone");
 authPhoneInput.addEventListener("input",()=>{
   let digits=authPhoneInput.value.replace(/\D/g,"").slice(0,11);
   if(digits && digits[0]!=="7") digits="7"+digits.slice(1);
   authPhoneInput.value=digits;
   authPhoneInput.setCustomValidity(digits.length===11 && digits[0]==="7" ? "" : "Введите ровно 11 цифр, начиная с 7.");
+  if((flashcallVerifiedPhone&&flashcallVerifiedPhone!==digits)||(flashcallVerificationId&&flashcallRequestedPhone!==digits))clearFlashcall();
 });
 authPhoneInput.addEventListener("paste",event=>{
   event.preventDefault();
@@ -1957,7 +2061,7 @@ async function toggleBan(userId,banned){try{await api("/api/admin/ban",{method:"
 function logout(){$("greetingStudio")?.replaceChildren();stopOrdersPolling();checkoutForm.reset();$("bookingForm").reset();$("bookingStatus").textContent="";$("authForm").reset();syncCheckout();const t=authToken();if(t)fetch("/api/logout",{method:"POST",headers:authHeaders()}).catch(()=>{});localStorage.removeItem("makoshOrders");authRemove("makoshUser");authRemove("makoshToken");cart=[];cartOwnerId=null;const redeem=$("redeemPoints");if(redeem)redeem.value=0;renderCart();renderProfile();routeHeaderAuthState();notify("Вы вышли из аккаунта; корзина очищена")}
 $("hamb").onclick=()=>{$("nav").classList.toggle("open");$("hamb").setAttribute("aria-expanded",$("nav").classList.contains("open"))};
 $("cartShortcut").onclick=()=>location.hash="cart";$("profileShortcut").onclick=()=>{if(!user()){openAuth(true);return}location.hash="profile"};$("registerMobileLink").onclick=()=>{$("nav").classList.remove("open");if(user()){location.hash="profile";return}openAuth(true)};
-$("authClose").onclick=()=>{$("authModal").classList.remove("open");document.body.classList.remove("auth-open")};$("regTab").onclick=()=>openAuth(true);$("loginTab").onclick=()=>openAuth(false);$("forgotPassword").onclick=()=>{$("authModal").classList.remove("open");openPasswordReset()};$("passwordResetClose").onclick=()=>{$("passwordResetModal").classList.remove("open");document.body.classList.remove("auth-open")};
+$("authClose").onclick=()=>{clearFlashcall();$("authModal").classList.remove("open");document.body.classList.remove("auth-open")};$("regTab").onclick=()=>openAuth(true);$("loginTab").onclick=()=>openAuth(false);$("forgotPassword").onclick=()=>{$("authModal").classList.remove("open");openPasswordReset()};$("passwordResetClose").onclick=()=>{$("passwordResetModal").classList.remove("open");document.body.classList.remove("auth-open")};
 $("passwordRequestForm").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,status=$("resetRequestStatus"),button=form.querySelector("button");button.disabled=true;status.textContent="Отправляем…";try{const result=await api("/api/password/forgot",{method:"POST",body:JSON.stringify({email:$("resetEmail").value.trim()})});status.textContent=result.message||"Если аккаунт существует, письмо отправлено."}catch(error){status.textContent="Не удалось отправить запрос. Попробуйте позже."}finally{button.disabled=false}};
 $("passwordChangeForm").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,status=$("resetChangeStatus"),button=form.querySelector("button");button.disabled=true;try{const result=await api("/api/password/reset",{method:"POST",body:JSON.stringify({token:$("resetToken").value,password:$("resetNewPassword").value})});status.textContent=result.message||"Пароль изменён.";setTimeout(()=>{$("passwordResetModal").classList.remove("open");document.body.classList.remove("auth-open");location.hash="profile"},900)}catch(error){status.textContent=error.message}finally{button.disabled=false}};
 $("authForm").onsubmit=async e=>{
@@ -1969,9 +2073,14 @@ $("authForm").onsubmit=async e=>{
    payload.name=$("authName").value.trim();
    payload.birthDate=$("authBirthDate").value;
    payload.phone=$("authPhone").value.trim();
-   if(payload.phone && !/^7\d{10}$/.test(payload.phone)){authPhoneInput.setCustomValidity("Введите ровно 11 цифр, начиная с 7.");authPhoneInput.reportValidity();authPhoneInput.focus();return;}
+   if(!/^7\d{10}$/.test(payload.phone)){authPhoneInput.setCustomValidity("Введите ровно 11 цифр, начиная с 7.");authPhoneInput.reportValidity();authPhoneInput.focus();return;}
+   if(!flashcallVerificationId||flashcallVerifiedPhone!==payload.phone||flashcallRequestedPhone!==payload.phone){
+     notify("Сначала подтвердите номер звонком FlashCall.");
+     $("flashcallBox").scrollIntoView({behavior:"smooth",block:"center"});
+     return;
+   }
+   payload.flashcallVerificationId=flashcallVerificationId;
    payload.email=login.toLowerCase();
-   if(!payload.phone&&!login){$("authPhone").focus();return notify("Укажите телефон или электронную почту.")}
  }else payload.login=login;
  const submit=$("authSubmit");
  if(submit.disabled)return;
@@ -1988,6 +2097,7 @@ $("authForm").onsubmit=async e=>{
    renderCart();
    notify(creating?(result.emailSent===true?"Аккаунт создан. Проверьте e-mail.":result.emailSent===false?"Аккаунт создан, но письмо не отправлено.":"Аккаунт создан"):"Вы вошли в аккаунт");
    $("authForm").reset();
+   clearFlashcall();
    $("authClose").click();
    routeHeaderAuthState();
    prefillCustomerForms();
