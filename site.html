@@ -2082,10 +2082,11 @@ $("authForm").onsubmit=async e=>{
  const payload={password:$("authPassword").value};
  const creating=register;
  const phone=$("authPhone").value.trim();
- if(!/^7\\d{10}$/.test(phone)){
+ if(!/^7\d{10}$/.test(phone)){
    authPhoneInput.setCustomValidity("Введите ровно 11 цифр, начиная с 7.");
    authPhoneInput.reportValidity();authPhoneInput.focus();return;
  }
+ authPhoneInput.setCustomValidity("");
  payload.phone=phone;
  if(creating){
    payload.name=$("authName").value.trim();
