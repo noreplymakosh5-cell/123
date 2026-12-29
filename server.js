@@ -1329,7 +1329,7 @@ async function route(req, res, pathname) {
         return send(res, 400, { error: "Номер должен содержать ровно 11 цифр и начинаться с 7. Пример: 79996996456." });
       const phone = normalizePhone(rawPhone);
       let flashcallCheck = null;
-      const needsFlashcall = pathname === "/api/register" || (pathname === "/api/login" && body.staff !== true);
+      const needsFlashcall = pathname === "/api/register";
       if (needsFlashcall && phone) {
         const verificationId = String(body.flashcallVerificationId || "");
         const checks = state.read("flashcallVerifications");
@@ -1357,8 +1357,6 @@ async function route(req, res, pathname) {
         return send(res, 400, { error: "Укажите корректную дату рождения." });
       if (pathname === "/api/login" && body.staff !== true && !phone)
         return send(res, 400, { error: "Для входа укажите российский номер телефона и подтвердите его звонком." });
-      if (pathname === "/api/login" && body.staff !== true && !flashcallCheck)
-        return send(res, 400, { error: "Сначала подтвердите номер телефона через звонок FlashCall." });
       if (pathname === "/api/login" && body.staff === true && !phone && !validEmail)
         return send(res, 400, { error: "Укажите электронную почту или номер телефона." });
       if (password.length < 6 || password.length > 200) {
@@ -1410,7 +1408,8 @@ async function route(req, res, pathname) {
         await syncBirthdayBonuses();
         const token = createToken();
         const sessions = { ...readSessions() };
-        sessions[token] = { userId: user.id, expires: Date.now() + 30 * 24 * 60 * 60 * 1000 };
+        // Сохраняем авторизацию на год: повторный визит не требует нового FlashCall.
+        sessions[token] = { userId: user.id, expires: Date.now() + 365 * 24 * 60 * 60 * 1000 };
         await writeSessions(sessions);
         let emailSent = null;
         if (verificationToken) {
@@ -1442,19 +1441,13 @@ async function route(req, res, pathname) {
       if (user.banned) {
         return send(res, 403, { error: "Аккаунт заблокирован. Обратитесь в кафе." });
       }
-      if (pathname === "/api/login" && body.staff !== true && flashcallCheck) {
-        const checks = state.read("flashcallVerifications");
-        const used = checks.find((item) => item.id === flashcallCheck.id && !item.consumedAt && item.status === "CONFIRMED");
-        if (!used) return send(res, 409, { error: "Подтверждение уже использовано. Начните вход заново." });
-        used.consumedAt = new Date().toISOString();
-        await state.write("flashcallVerifications", checks);
-      }
       const token = createToken();
       const sessions = { ...readSessions() };
       sessions[token] = {
         userId: user.id,
         panel: body.staff === true,
-        expires: Date.now() + (staff(user) ? 8 : 720) * 3600000,
+        // Клиентская сессия обычного пользователя действует год; сессия сотрудника — 8 часов.
+        expires: Date.now() + (staff(user) ? 8 * 3600000 : 365 * 24 * 60 * 60 * 1000),
       };
       await writeSessions(sessions);
       return send(res, 200, { user: publicUser(user), token });

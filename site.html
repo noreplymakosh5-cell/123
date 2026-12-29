@@ -2101,20 +2101,22 @@ $("authForm").onsubmit=async e=>{
  }else{
    payload.login=phone;
  }
- // После нажатия «Зарегистрироваться» или «Войти» сразу запрашиваем номер FlashCall.
- // Авторизация не выполняется, пока сервер не подтвердит звонок с указанного телефона.
- if(!flashcallVerificationId || flashcallRequestedPhone!==phone){
-   $("flashcallBox").hidden=false;
-   $("flashcallModal").classList.add("open");
-   await startFlashcallVerification();
-   return;
+ // FlashCall нужен при создании аккаунта. Для обычного входа достаточно телефона и пароля:
+ // это позволяет возвращаться на сайт без повторных платных звонков.
+ if(creating){
+   if(!flashcallVerificationId || flashcallRequestedPhone!==phone){
+     $("flashcallBox").hidden=false;
+     $("flashcallModal").classList.add("open");
+     await startFlashcallVerification();
+     return;
+   }
+   if(flashcallVerifiedPhone!==phone){
+     notify("Позвоните на номер FlashCall, показанный ниже. После подтверждения продолжим автоматически.");
+     $("flashcallModal").classList.add("open");
+     return;
+   }
+   payload.flashcallVerificationId=flashcallVerificationId;
  }
- if(flashcallVerifiedPhone!==phone){
-   notify("Позвоните на номер FlashCall, показанный ниже. После подтверждения продолжим автоматически.");
-   $("flashcallModal").classList.add("open");
-   return;
- }
- payload.flashcallVerificationId=flashcallVerificationId;
  const submit=$("authSubmit");
  if(submit.disabled)return;
  submit.disabled=true;
