@@ -1150,6 +1150,25 @@ async function route(req, res, pathname) {
   }
   if (req.method === "POST" && pathname === "/api/password/forgot") {
     const body = req.body || {};
+    const phone = normalizePhone(String(body.phone || "").trim());
+    const verificationId = String(body.flashcallVerificationId || "");
+    if (!phone) return send(res, 400, { error: "Введите корректный номер телефона." });
+    const checks = state.read("flashcallVerifications");
+    const check = checks.find((item) => item.id === verificationId && item.phone === phone && item.status === "CONFIRMED" && !item.consumedAt && Date.now() - Date.parse(item.confirmedAt || 0) <= 10 * 60 * 1000);
+    if (!check) return send(res, 400, { error: "Сначала подтвердите номер телефона через звонок FlashCall." });
+    check.consumedAt = new Date().toISOString();
+    await state.write("flashcallVerifications", checks);
+    const users = readUsers();
+    const user = users.find((item) => item.phone && normalizePhone(item.phone) === phone && customer(item) && !item.banned);
+    if (!user) return send(res, 202, { message: "Если аккаунт с таким номером существует, подтверждение принято." });
+    const resetToken = createToken();
+    const resets = state.read("passwordResets").filter((item) => item.userId !== user.id && Date.parse(item.expiresAt || 0) > Date.now());
+    resets.push({ id: crypto.randomUUID(), userId: user.id, tokenHash: hashToken(resetToken), createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 30 * 60000).toISOString() });
+    await state.write("passwordResets", resets);
+    return send(res, 200, { resetToken, message: "Номер подтверждён. Теперь задайте новый пароль." });
+  }
+  if (req.method === "POST" && pathname === "/api/password/forgot") {
+    const body = req.body || {};
     const address = String(body.email || "").trim().toLowerCase();
     const users = readUsers();
     const user = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)

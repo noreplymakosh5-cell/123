@@ -26,21 +26,9 @@
             >Пароль<input type="password" name="password" required autocomplete="current-password"
           /></label>
           <button type="submit" class="primary">Войти</button>
-          <button type="button" id="adminForgotToggle" class="plain" style="margin-top:12px">Забыли пароль?</button>
           <div role="alert" id="authError"></div>
         </form>
-        <section id="adminRecovery" hidden style="padding:18px 0 0">
-          <h2 style="font-size:20px">Восстановление доступа</h2>
-          <p>Код будет отправлен на noreplymakosh@gmail.com. Он действует 10 минут.</p>
-          <button type="button" class="primary" id="adminSendCode">Отправить код</button>
-          <form id="adminResetForm" hidden style="margin-top:14px">
-            <label>Код из письма<input id="adminResetCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required /></label>
-            <label>Новый пароль<input id="adminResetPassword" type="password" minlength="12" maxlength="200" autocomplete="new-password" required /></label>
-            <button type="submit" class="primary">Изменить пароль</button>
-          </form>
-          <p id="adminRecoveryStatus" role="status" aria-live="polite"></p>
-          <button type="button" id="adminRecoveryBack" class="plain">Вернуться ко входу</button>
-        </section>
+      </section>
       </section>
     </div>
     <div id="shell" hidden>
